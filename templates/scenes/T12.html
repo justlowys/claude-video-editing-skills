@@ -1,0 +1,61 @@
+<!--SPEC {"id": "T12", "title": "Document With Ticks", "duration": 4.6,
+ "fields": {"cap_big": "We Keep", "cap_small": "Things Tidy", "doc_lead": "Your Project", "doc_hero": "Organized", "pl": "Every Single Week"},
+ "spoken": ["cap_big", "cap_small", "doc_hero", "pl"],
+ "timing": {"cap_big": 0.25, "cap_small": 0.75, "doc_hero": 1.6, "pl": 3.1},
+ "entrances": ["doc_hero"]} -->
+<style>
+  #c1 { top: 1040px; }
+  #s1 .glow { left: -100px; top: 300px; width: 1280px; height: 1280px; }
+  #doc { left: 150px; top: 380px; width: 780px; height: 1010px; border-radius: 34px; opacity: 0; }
+  #doc .hd { position: absolute; left: 64px; top: 58px; }
+  #doc .hd .lead { font-size: 70px; color: var(--ink-2); display: block; }
+  #doc .hd .hero { font-size: 104px; letter-spacing: -.05em; display: block; margin-top: -2px; color: var(--ink); }
+  #badge { position: absolute; right: 64px; top: 92px; width: 108px; height: 108px; border-radius: 50%; background: var(--green); display: flex; align-items: center; justify-content: center; opacity: 0; }
+  #badge svg { width: 60px; height: 60px; }
+  #doc .hr { position: absolute; left: 64px; right: 64px; top: 268px; height: 3px; background: var(--line); }
+  .lr { position: absolute; left: 64px; right: 64px; height: 84px; display: flex; align-items: center; gap: 24px; border-bottom: 2px solid #eef0f3; }
+  .lr .a { flex: 1; } .lr .a b, .lr .a s { display: block; height: 16px; border-radius: 8px; background: var(--skel); } .lr .a b { width: 64%; margin-bottom: 12px; } .lr .a s { width: 38%; background: #eceff2; }
+  .lr .m { width: 130px; height: 16px; border-radius: 8px; background: var(--skel); }
+  .lr .c { width: 50px; height: 50px; border-radius: 50%; border: 4px solid var(--skel); position: relative; flex: none; }
+  .lr .c i { position: absolute; left: -4px; top: -4px; width: 50px; height: 50px; border-radius: 50%; background: var(--green); opacity: 0; display: flex; align-items: center; justify-content: center; }
+  .lr .c i svg { width: 30px; height: 30px; }
+  #pl { position: absolute; left: 64px; bottom: 56px; display: flex; align-items: center; height: 104px; padding: 0 44px; border-radius: 52px; background: var(--sky); color: var(--on-sky); font-size: 58px; font-weight: 800; letter-spacing: -.04em; opacity: 0; }
+</style>
+<div id="scrim"></div>
+<div id="c1" class="cap">
+  <div class="big" data-f="cap_big"></div>
+  <div class="small" style="margin-top:6px" data-f="cap_small"></div>
+</div>
+<div id="s1" class="scene">
+  <div class="dots" data-motion-blur="off"></div><div class="glow" data-motion-blur="off"></div>
+  <div class="card" id="doc">
+    <div class="hd"><span class="lead" data-f="doc_lead" data-static></span><div class="hero" data-f="doc_hero"></div></div>
+    <div id="badge"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></div>
+    <div class="hr"></div>
+    <div class="lr" style="top:300px"><div class="a"><b></b><s></s></div><i class="m"></i><i class="c"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></i></i></div>
+    <div class="lr" style="top:392px"><div class="a"><b></b><s></s></div><i class="m"></i><i class="c"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></i></i></div>
+    <div class="lr" style="top:484px"><div class="a"><b></b><s></s></div><i class="m"></i><i class="c"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></i></i></div>
+    <div class="lr" style="top:576px"><div class="a"><b></b><s></s></div><i class="m"></i><i class="c"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></i></i></div>
+    <div class="lr" style="top:668px"><div class="a"><b></b><s></s></div><i class="m"></i><i class="c"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></i></i></div>
+    <div class="lr" style="top:760px"><div class="a"><b></b><s></s></div><i class="m"></i><i class="c"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></i></i></div>
+    <div id="pl"><span data-f="pl"></span></div>
+  </div>
+</div>
+<script>
+(function () {
+  const { tl, T } = K;
+  K.cam(0, 1.0, 710); K.cam(0, 1.07, 700, T("doc_hero"), "none");
+  K.say("cap_big", "pop"); K.say("cap_small", "pop", 12);
+  K.hide("#c1", T("doc_hero") - K.LEAD);
+  K.scene("#s1", "doc_hero");
+  K.drift("#s1", "doc_hero");
+  tl.fromTo("#doc", { opacity: 0, y: 260, rotation: 3 }, { opacity: 1, y: 0, rotation: 0, duration: .5, ease: "back.out(1.2)" }, T("doc_hero") - K.LEAD);
+  K.say("doc_hero", "pop", 16);
+  // every row ticks off in a cascade, then the badge lands
+  tl.fromTo(".lr .c i", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: .26, ease: "back.out(2.2)", stagger: .11 }, T("doc_hero") + .3);
+  K.tick("#badge", T("doc_hero") + 1.0);
+  tl.fromTo("#pl", { opacity: 0, x: -60, scale: .9 }, { opacity: 1, x: 0, scale: 1, duration: .36, ease: "back.out(1.5)" }, T("pl") - K.LEAD - .1);
+  K.say("pl", "pop", 10);
+  K.done();
+})();
+</script>

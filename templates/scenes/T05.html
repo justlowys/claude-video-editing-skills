@@ -1,0 +1,53 @@
+<!--SPEC {"id": "T05", "title": "Timeline", "duration": 5.2,
+ "fields": {"cap_big": "Three Steps", "cap_small": "Start To Finish,", "i1_t1": "Step One", "i1_t2": "Plan It Out", "i2_t1": "Step Two", "i2_t2": "Build It Well", "i3_t1": "Step Three", "i3_t2": "Launch It Now"},
+ "spoken": ["cap_big", "cap_small", "i1_t1", "i1_t2", "i2_t1", "i2_t2", "i3_t1", "i3_t2"],
+ "timing": {"cap_big": 0.25, "cap_small": 0.8, "i1_t1": 1.7, "i1_t2": 2.1, "i2_t1": 2.75, "i2_t2": 3.15, "i3_t1": 3.85, "i3_t2": 4.25},
+ "entrances": ["i1_t1", "i2_t1", "i3_t1"]} -->
+<style>
+  #c1 { top: 1040px; } #c1 .big { font-size: 128px; }
+  #s1 .glow { left: -300px; top: 200px; width: 1300px; height: 1300px; }
+  #rail { left: 0; top: 0; width: 1080px; height: 1920px; }
+  .node { position: absolute; left: 136px; width: 72px; height: 72px; border-radius: 50%; background: var(--navy); border: 6px solid var(--sky); box-shadow: 0 0 0 10px var(--scene-glow); opacity: 0; }
+  .node.g { border-color: var(--green); background: var(--green); box-shadow: 0 0 0 10px rgba(61,220,132,.18); display: flex; align-items: center; justify-content: center; }
+  .node.g svg { width: 38px; height: 38px; }
+  #n1 { top: 504px; } #n2 { top: 854px; } #n3 { top: 1204px; }
+  #s1 .pill { left: 250px; height: 200px; border-radius: 100px; padding: 0 56px 0 40px; gap: 30px; }
+  #s1 .pill .ic { width: 112px; height: 112px; } #s1 .pill .ic svg { width: 60px; height: 60px; }
+  #s1 .pill .t1 { font-size: 80px; } #s1 .pill .t2 { font-size: 46px; }
+  #i1 { top: 440px; } #i2 { top: 790px; } #i3 { top: 1140px; }
+</style>
+<div id="scrim"></div>
+<div id="c1" class="cap">
+  <div class="big" data-f="cap_big"></div>
+  <div class="small" style="margin-top:6px" data-f="cap_small"></div>
+</div>
+<div id="s1" class="scene">
+  <div class="dots" data-motion-blur="off"></div><div class="glow" data-motion-blur="off"></div>
+  <svg class="draw" id="rail" viewBox="0 0 1080 1920"><line id="r0" x1="172" y1="540" x2="172" y2="1240" stroke="var(--scene-rule)" stroke-width="7"/>
+    <path id="r1" d="M172 540 L172 890" stroke="var(--sky)" stroke-width="7"/><path id="r2" d="M172 890 L172 1240" stroke="var(--sky)" stroke-width="7"/></svg>
+  <div class="node" id="n1"></div><div class="node" id="n2"></div>
+  <div class="node g" id="n3"><svg viewBox="0 0 24 24" fill="none" stroke="var(--on-green)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></div>
+  <div class="pill" id="i1"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></i>
+    <div><div class="t1" data-f="i1_t1"></div><div class="t2" data-f="i1_t2"></div></div></div>
+  <div class="pill" id="i2"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8 7h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></i>
+    <div><div class="t1" data-f="i2_t1"></div><div class="t2" data-f="i2_t2"></div></div></div>
+  <div class="pill" id="i3"><i class="ic" style="background:var(--green-pale)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 2 5.5 5.5 5.5 9.5L15 15H9l-2.5-2.5C6.5 8.5 8.5 5 12 3zM9 15l-1 5 4-2 4 2-1-5"/><circle cx="12" cy="10" r="1.6"/></svg></i>
+    <div><div class="t1" data-f="i3_t1"></div><div class="t2" data-f="i3_t2"></div></div></div>
+</div>
+<script>
+(function () {
+  const { tl, T } = K;
+  K.cam(0, 1.0, 710); K.cam(0, 1.05, 700, T("i1_t1"), "none");
+  K.say("cap_big", "pop"); K.say("cap_small", "pop", 12);
+  K.hide("#c1", T("i1_t1") - K.LEAD);
+  K.scene("#s1", "i1_t1");
+  K.drift("#s1", "i1_t1");
+  K.tick("#n1", "i1_t1"); K.chip("#i1", T("i1_t1") + .02, 90);
+  K.say("i1_t1", "pop", 12); K.say("i1_t2", "pop", 10);
+  K.draw("#r1", "i2_t1", .5, "power2.inOut"); K.tick("#n2", T("i2_t1") + .35);
+  K.chip("#i2", "i2_t1", 90); K.say("i2_t1", "pop", 12); K.say("i2_t2", "pop", 10);
+  K.draw("#r2", T("i3_t1") - .45, .45, "power2.inOut"); K.tick("#n3", "i3_t1");
+  K.chip("#i3", "i3_t1", 90); K.say("i3_t1", "pop", 12); K.say("i3_t2", "pop", 10);
+  K.done();
+})();
+</script>

@@ -1,0 +1,62 @@
+<!--SPEC {"id": "T18", "title": "Stamp", "duration": 7.0,
+ "fields": {"c1_lead": "By Then,", "doc_hero": "The Plan", "stamp": "Is Done", "c2_small1": "And There's", "c2_big": "Nothing Left", "c2_small2": "To Change Here", "c3_small": "Except A", "c3_big": "Small Note."},
+ "spoken": ["c1_lead", "doc_hero", "stamp", "c2_small1", "c2_big", "c2_small2", "c3_small", "c3_big"],
+ "timing": {"c1_lead": 0.25, "doc_hero": 1.0, "stamp": 2.4, "c2_small1": 3.6, "c2_big": 4.1, "c2_small2": 4.8, "c3_small": 5.6, "c3_big": 6.1},
+ "entrances": ["doc_hero", "c2_small1"], "still": 3.1} -->
+<style>
+  #c1, #c2, #c3 { top: 930px; } #c1 .lead { font-size: 96px; }
+  #s1 .glow { left: -100px; top: 300px; width: 1280px; height: 1280px; }
+  #doc { left: 140px; top: 470px; width: 800px; height: 720px; border-radius: 34px; opacity: 0; }
+  #doc .hd { position: absolute; left: 64px; top: 60px; }
+  #doc .hd .hero { font-size: 130px; color: var(--ink); }
+  #doc .hr { position: absolute; left: 64px; right: 64px; top: 230px; height: 3px; background: var(--line); }
+  #doc .sk { position: absolute; left: 64px; right: 64px; top: 280px; }
+  #doc .sk .skel { margin-bottom: 26px; }
+  #stamp { position: absolute; left: 150px; top: 400px; padding: 16px 44px 22px; border: 10px solid var(--red); border-radius: 30px; color: var(--red);
+    font-size: 132px; font-weight: 900; letter-spacing: -.03em; line-height: 1; opacity: 0; mix-blend-mode: multiply; white-space: nowrap; }
+</style>
+<div id="scrim"></div>
+<div id="c1" class="cap">
+  <div class="lead" data-f="c1_lead"></div>
+</div>
+<div id="c2" class="cap" style="opacity:0">
+  <div class="small" data-f="c2_small1"></div>
+  <div class="big m" data-f="c2_big"></div>
+  <div class="small" style="margin-top:10px" data-f="c2_small2"></div>
+</div>
+<div id="c3" class="cap" style="opacity:0">
+  <div class="small" data-f="c3_small"></div>
+  <div class="big" data-f="c3_big"></div>
+</div>
+<div id="s1" class="scene">
+  <div class="dots" data-motion-blur="off"></div><div class="glow" data-motion-blur="off"></div>
+  <div class="card" id="doc">
+    <div class="hd"><div class="hero" data-f="doc_hero"></div></div><div class="hr"></div>
+    <div class="sk"><i class="skel" style="width:88%"></i><i class="skel" style="width:72%"></i><i class="skel" style="width:94%"></i><i class="skel" style="width:60%"></i><i class="skel" style="width:82%"></i><i class="skel" style="width:46%"></i></div>
+    <div id="stamp" data-f="stamp"></div>
+  </div>
+</div>
+<script>
+(function () {
+  const { tl, T } = K;
+  K.cam(0, 1.40, 520); K.cam(0, 1.34, 520, T("doc_hero"), "power2.out");
+  K.say("c1_lead", "pop", 16);
+  K.hide("#c1", T("doc_hero") - K.LEAD);
+  K.drift("#s1", "doc_hero");
+  tl.fromTo("#doc", { opacity: 0, y: 300, rotation: -3 }, { opacity: 1, y: 0, rotation: 0, duration: .5, ease: "back.out(1.2)" }, T("doc_hero") - K.LEAD - .05);
+  tl.fromTo("#doc", { scale: 1 }, { scale: 1.025, duration: Math.max(.5, window.DUR - T("doc_hero") - .5), ease: "none" }, T("doc_hero") - K.LEAD + .45);
+  K.say("doc_hero", "pop", 14);
+  // stamp: one hard landing (scale 1.7 to 1, one overshoot). Its second word lands a beat later.
+  tl.fromTo("#stamp", { opacity: 0, scale: 1.7, rotation: -4 }, { opacity: 1, scale: 1, rotation: -9, duration: .3, ease: "back.out(1.6)" }, T("stamp") - K.LEAD);
+  K.say("stamp", "fade");
+  // back to the speaker: the next lines stay plain captions
+  K.scene("#s1", "doc_hero", "c2_small1");
+  tl.set("#cam", { filter: "blur(0.1px) brightness(1)" }, 0);
+  K.blurReturn("c2_small1", 1.34, 520); K.cam(T("c2_small1") + .45, 1.30, 520, Math.max(.5, window.DUR - T("c2_small1") - .45), "none");
+  tl.set("#c2", { opacity: 1 }, T("c2_small1") - K.LEAD);
+  K.say("c2_small1", "pop", 12); K.say("c2_big", "pop"); K.say("c2_small2", "pop", 12);
+  K.hide("#c2", T("c3_small") - K.LEAD); tl.set("#c3", { opacity: 1 }, T("c3_small") - K.LEAD);
+  K.say("c3_small", "pop", 12); K.say("c3_big", "pop");
+  K.done();
+})();
+</script>

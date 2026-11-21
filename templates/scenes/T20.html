@@ -1,0 +1,52 @@
+<!--SPEC {"id": "T20", "title": "Your B-Roll With A Label", "duration": 4.8, "broll": true,
+ "fields": {"cap_big": "We Show You", "cap_small": "The Real Thing", "qp": "Label Goes Here", "bt_lead": "A Short Lead-In", "bt_hero": "Big Words", "bt_sup": "Go Right Here."},
+ "spoken": ["cap_big", "cap_small", "qp", "bt_lead", "bt_hero", "bt_sup"],
+ "timing": {"cap_big": 0.25, "cap_small": 0.9, "qp": 1.6, "bt_lead": 2.5, "bt_hero": 3.3, "bt_sup": 4.0},
+ "entrances": ["qp"]} -->
+<style>
+  #c1 { top: 1040px; }
+  #br { position: absolute; inset: 0; overflow: hidden; background: var(--plain-bg); opacity: 0; }
+  #bv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  #br .fade { position: absolute; left: 0; right: 0; bottom: 0; height: 900px; background: linear-gradient(to bottom, rgba(9,18,30,0), rgba(9,18,30,.55) 45%, rgba(9,18,30,.86)); }
+  #br .top { position: absolute; left: 0; right: 0; top: 0; height: 520px; background: linear-gradient(to top, rgba(9,18,30,0), rgba(9,18,30,.45)); }
+  #qp { position: absolute; left: 110px; top: 270px; display: flex; align-items: center; gap: 26px; height: 120px; padding: 0 44px 0 30px; border-radius: 60px; background: var(--paper);
+    color: var(--ink); font-size: 60px; font-weight: 800; letter-spacing: -.05em; opacity: 0; box-shadow: 0 16px 40px rgba(3,10,20,.35); }
+  #qd { display: flex; gap: 10px; }
+  #qd i { width: 26px; height: 26px; border-radius: 50%; background: var(--skel); position: relative; }
+  #qd i b { position: absolute; inset: 0; border-radius: 50%; background: var(--sky); opacity: 0; }
+  #bt { position: absolute; left: 110px; right: 140px; top: 1130px; color: #fff; }
+  #bt .lead { font-size: 96px; display: block; color: #fff; text-shadow: var(--cap-shadow); }
+  #bt .hero { font-size: 156px; display: block; margin-top: -6px; color: #fff; text-shadow: var(--cap-shadow); }
+  #bt .sup { font-size: 74px; display: block; margin-top: 14px; color: rgba(255,255,255,.92); text-shadow: var(--cap-shadow); }
+</style>
+<div id="scrim"></div>
+<div id="c1" class="cap">
+  <div class="big m" data-f="cap_big"></div>
+  <div class="small" style="margin-top:10px" data-f="cap_small"></div>
+</div>
+<div id="br">
+  <!-- your B-roll clip goes here (build.py --broll clip.mp4). Without one you see the plain background. -->
+  <video id="bv" class="clip" data-needs="broll" data-start="0" data-duration="{DUR}" data-track-index="4" src="assets/broll.mp4" muted playsinline></video>
+  <div class="top"></div><div class="fade"></div>
+  <div id="qp"><div id="qd"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div><span data-f="qp"></span></div>
+  <div id="bt"><div class="lead" data-f="bt_lead"></div><div class="hero" data-f="bt_hero"></div><div class="sup" data-f="bt_sup"></div></div>
+</div>
+<script>
+(function () {
+  const { tl, T } = K;
+  K.cam(0, 1.0, 710); K.cam(0, 1.05, 700, T("qp"), "none");
+  K.say("cap_big", "pop"); K.say("cap_small", "pop", 12);
+  K.hide("#c1", T("qp") - K.LEAD);
+  // hard cut to your B-roll (the blur clears in 0.45 s)
+  tl.set("#bv", { filter: "blur(0.1px) brightness(1)" }, 0);   // filtered layer alive from frame 0 (avoids one dark frame at the start)
+  K.scene("#br", "qp");
+  tl.fromTo("#bv", { filter: "blur(30px) brightness(1.1)", scale: 1.1 }, { filter: "blur(0px) brightness(1)", scale: 1.0, duration: .45, ease: "power3.out" }, T("qp") - K.LEAD);
+  tl.to("#bv", { scale: 1.05, duration: Math.max(.5, window.DUR - T("qp") - .45), ease: "none" }, T("qp") - K.LEAD + .45);
+  tl.fromTo("#qp", { opacity: 0, x: -90, scale: .86 }, { opacity: 1, x: 0, scale: 1, duration: .36, ease: "back.out(1.5)" }, T("qp") - K.LEAD);
+  K.say("qp", "pop", 10);
+  tl.fromTo("#qd b", { opacity: 0, scale: .2 }, { opacity: 1, scale: 1, duration: .2, ease: "back.out(2)", stagger: .09 }, T("qp") + .4);
+  K.say("bt_lead", "pop", 12); K.say("bt_sup", "pop", 12);
+  K.say("bt_hero", "rise");
+  K.done();
+})();
+</script>

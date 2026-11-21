@@ -1,0 +1,73 @@
+<!--SPEC {"id": "T09", "title": "Phone Chat", "duration": 5.4,
+ "fields": {"cap_big": "Late Night", "cap_small": "Searching For Answers", "chat_name": "Contact Name", "msg": "Your Message Goes Here", "chat_tag": "Sample Chat"},
+ "spoken": ["cap_big", "cap_small", "chat_name", "msg"],
+ "timing": {"cap_big": 0.25, "cap_small": 0.8, "chat_name": 1.9, "msg": 3.5},
+ "entrances": ["chat_name", "msg"]} -->
+<style>
+  #c1 { top: 930px; }
+  #s1 .glow { left: -110px; top: 260px; width: 1300px; height: 1300px; }
+  #ph { position: absolute; left: 215px; top: 290px; width: 650px; height: 1413px; border-radius: 104px; padding: 15px;
+    background: linear-gradient(135deg, #3a3d45 0%, #1c1e24 30%, #4a4d57 55%, #17191e 80%, #393c44 100%);
+    box-shadow: 0 50px 90px rgba(2,8,16,.55), inset 0 0 0 2px rgba(255,255,255,.18); }
+  #scr { position: absolute; left: 15px; top: 15px; right: 15px; bottom: 15px; border-radius: 90px; overflow: hidden; background: #121418; color: #fff; }
+  #isl { position: absolute; left: 50%; top: 22px; width: 196px; height: 56px; margin-left: -98px; border-radius: 28px; background: #000; }
+  #hdr { position: absolute; left: 0; right: 0; top: 108px; height: 180px; border-bottom: 2px solid rgba(255,255,255,.08); }
+  #av { position: absolute; left: 50%; top: 10px; width: 84px; height: 84px; margin-left: -42px; border-radius: 50%; background: #2b2e36; display: flex; align-items: center; justify-content: center; opacity: 0; }
+  #av svg { width: 46px; height: 46px; }
+  #nm { position: absolute; left: 0; right: 0; top: 98px; text-align: center; font-size: 30px; font-weight: 700; }
+  #exg { position: absolute; left: 50%; margin-left: -50px; top: 134px; opacity: 0; }
+  .bub { position: absolute; border-radius: 40px; padding: 28px 34px; opacity: 0; }
+  .out { right: 34px; background: var(--sky); border-bottom-right-radius: 12px; }
+  .out .skel { background: rgba(255,255,255,.62); height: 20px; }
+  .out .skel + .skel { margin-top: 14px; }
+  #o1 { top: 300px; width: 440px; } #o2 { top: 480px; width: 360px; }
+  #ib { position: absolute; left: 34px; right: 34px; bottom: 60px; height: 92px; border-radius: 46px; background: #1d2027; }
+  #typ { left: 34px; top: 640px; width: 150px; height: 84px; background: #262a32; border-bottom-left-radius: 12px; display: flex; gap: 14px; align-items: center; justify-content: center; padding: 0; }
+  #typ i { width: 18px; height: 18px; border-radius: 50%; background: rgba(255,255,255,.6); }
+  #in1 { left: 34px; top: 640px; width: 520px; background: #eceef2; color: var(--ink); border-bottom-left-radius: 12px; }
+  #in1 .t { font-size: 58px; font-weight: 800; letter-spacing: -.04em; line-height: 1.08; }
+  #in1 .rx { display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: var(--red); margin-right: 14px; vertical-align: 6px; }
+</style>
+<div id="scrim"></div>
+<div id="c1" class="cap">
+  <div class="big m" data-f="cap_big"></div>
+  <div class="small" style="margin-top:10px" data-f="cap_small"></div>
+</div>
+<div id="s1" class="scene">
+  <div class="dots" data-motion-blur="off"></div><div class="glow" data-motion-blur="off"></div>
+  <div id="ph"><div id="scr">
+    <div id="isl"></div>
+    <div id="hdr"><div id="av"><svg viewBox="0 0 24 24" fill="none" stroke="#9aa3b0" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1-3.8 4-5.6 7.5-5.6s6.5 1.8 7.5 5.6"/></svg></div>
+      <div id="nm" data-f="chat_name"></div><span class="ex" id="exg" data-f="chat_tag" data-static></span></div>
+    <div class="bub out" id="o1"><i class="skel" style="width:92%"></i><i class="skel" style="width:70%"></i><i class="skel" style="width:84%"></i></div>
+    <div class="bub out" id="o2"><i class="skel" style="width:88%"></i><i class="skel" style="width:56%"></i></div>
+    <div class="bub" id="typ"><i></i><i></i><i></i></div>
+    <div id="ib"></div>
+    <div class="bub" id="in1"><div class="t"><i class="rx"></i><span data-f="msg"></span></div></div>
+  </div></div>
+</div>
+<script>
+(function () {
+  const { tl, T } = K;
+  K.cam(0, 1.40, 520); K.cam(0, 1.33, 520, T("chat_name"), "power2.out");
+  K.say("cap_big", "pop"); K.say("cap_small", "pop", 12);
+  K.hide("#c1", T("chat_name") - K.LEAD);
+  K.scene("#s1", "chat_name");
+  K.drift("#s1", "chat_name");
+  const t0 = T("chat_name");
+  tl.fromTo("#ph", { y: 900, x: -160, rotation: 16 }, { y: 0, x: 0, rotation: 0, duration: .62, ease: "back.out(1.15)" }, t0 - K.LEAD);
+  tl.fromTo("#ph", { scale: 1 }, { scale: 1.04, duration: Math.max(.3, T("msg") - t0 - .8), ease: "none", transformOrigin: "30% 52%" }, t0 - K.LEAD + .62);
+  K.fade("#exg", t0 + .5, .25);
+  const bub = (id, t) => tl.fromTo(id, { opacity: 0, y: 30, scale: .9, transformOrigin: "100% 100%" }, { opacity: 1, y: 0, scale: 1, duration: .32, ease: "back.out(1.6)" }, t - K.LEAD);
+  bub("#o1", t0 + .35); bub("#o2", t0 + .85);
+  K.tick("#av", t0); K.say("chat_name", "pop", 10);
+  const tm = T("msg");
+  tl.fromTo("#typ", { opacity: 0, scale: .8, transformOrigin: "0% 100%" }, { opacity: 1, scale: 1, duration: .26, ease: "back.out(1.6)" }, Math.max(t0 + 1.2, tm - 1.0) - K.LEAD);
+  tl.fromTo("#typ i", { opacity: .35 }, { opacity: 1, duration: .2, stagger: .1, ease: "none" }, Math.max(t0 + 1.2, tm - 1.0));
+  tl.to("#typ", { opacity: 0, duration: .12 }, tm - K.LEAD - .1);
+  tl.fromTo("#in1", { opacity: 0, y: 24, scale: .9, transformOrigin: "0% 100%" }, { opacity: 1, y: 0, scale: 1, duration: .32, ease: "back.out(1.6)" }, tm - K.LEAD - .06);
+  tl.to("#ph", { scale: 1.3, x: 40, y: 20, duration: .5, ease: "back.out(1.2)", transformOrigin: "30% 52%" }, tm - K.LEAD - .1);
+  K.say("msg", "pop", 8);
+  K.done();
+})();
+</script>

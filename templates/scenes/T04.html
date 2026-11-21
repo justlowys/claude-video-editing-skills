@@ -1,0 +1,63 @@
+<!--SPEC {"id": "T04", "title": "Before After Split", "duration": 5.2,
+ "fields": {"cap_lead": "We Take You", "cap_big": "Forward", "cap_small": "In Two Steps", "top_lead": "From", "top_hero": "Before", "bot_lead": "To", "bot_hero": "After."},
+ "spoken": ["cap_lead", "cap_big", "cap_small", "top_lead", "top_hero", "bot_lead", "bot_hero"],
+ "timing": {"cap_lead": 0.25, "cap_big": 0.8, "cap_small": 1.35, "top_lead": 2.1, "top_hero": 2.6, "bot_lead": 3.5, "bot_hero": 4.0},
+ "entrances": ["top_lead", "bot_lead"]} -->
+<style>
+  #c1 { top: 1030px; } #c1 .lead { font-size: 86px; }
+  #top { position: absolute; left: 0; top: 0; width: 1080px; height: 960px; overflow: hidden; background: var(--scene-bg); color: var(--on-scene); }
+  #top .dots { -webkit-mask-image: radial-gradient(70% 60% at 50% 60%, #000 0%, transparent 100%); }
+  #bot { position: absolute; left: 0; top: 960px; width: 1080px; height: 960px; overflow: hidden; background: var(--paper-2); color: var(--ink); }
+  .blk { position: absolute; left: 0; right: 0; text-align: center; }
+  #tb { top: 420px; } #bb { top: 150px; }
+  .blk .lead { font-size: 108px; display: block; } #tb .lead { color: var(--on-scene-2); } #bb .lead { color: var(--ink-2); }
+  .blk .hero { display: block; font-size: 220px; margin-top: -8px; }
+  #st, #u4 { height: 44px; }
+  #div { position: absolute; left: 0; top: 957px; width: 1080px; height: 6px; background: var(--sky); transform-origin: 0 50%; }
+  #knob { position: absolute; left: 490px; top: 910px; width: 100px; height: 100px; border-radius: 50%; background: var(--sky); box-shadow: 0 12px 30px rgba(5,15,30,.35); display: flex; align-items: center; justify-content: center; opacity: 0; }
+  #knob svg { width: 52px; height: 52px; }
+</style>
+<div id="scrim"></div>
+<div id="c1" class="cap">
+  <div class="lead" data-f="cap_lead"></div>
+  <div class="big m" data-f="cap_big"></div>
+  <div class="small" style="margin-top:12px" data-f="cap_small"></div>
+</div>
+<div id="sc" style="position:absolute;inset:0;opacity:0">
+  <div id="top"><div class="dots" data-motion-blur="off"></div>
+    <div class="blk" id="tb"><div class="lead" data-f="top_lead"></div><div class="hero" data-f="top_hero"></div></div>
+    <svg class="draw" id="st" viewBox="0 0 780 40"><path id="stp" d="M10 26 L 770 14" stroke="var(--red)" stroke-width="16"/></svg>
+  </div>
+  <div id="bot">
+    <div class="blk" id="bb"><div class="lead" data-f="bot_lead"></div><div class="hero" data-f="bot_hero"></div></div>
+    <svg class="draw" id="u4" viewBox="0 0 420 44"><path id="u4p" d="M8 30 C 120 14, 280 10, 412 22" stroke="var(--green)" stroke-width="13"/></svg>
+  </div>
+  <div id="div"></div>
+  <div id="knob"><svg viewBox="0 0 24 24" fill="none" stroke="var(--on-sky)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></div>
+</div>
+<script>
+(function () {
+  const { tl, T } = K;
+  // strike through the old word at mid height, underline the new one
+  (function () {
+    const r = document.createRange(); r.selectNodeContents(document.querySelector('[data-f="top_hero"]')); const b = r.getBoundingClientRect();
+    const s = document.getElementById("st"); s.style.left = (b.left - 20) + "px"; s.style.width = (b.width + 40) + "px"; s.style.top = (b.top + b.height * .52 - 20) + "px";
+    s.setAttribute("viewBox", `0 0 ${Math.round(b.width + 40)} 40`); s.querySelector("path").setAttribute("d", `M10 26 L ${Math.round(b.width + 30)} 14`);
+  })();
+  K.under("#u4", '[data-f="bot_hero"]', 4);
+  K.cam(0, 1.0, 710); K.cam(0, 1.06, 700, T("top_hero"), "none");
+  K.say("cap_lead", "pop", 14); K.say("cap_big", "pop"); K.say("cap_small", "pop", 12);
+  K.hide("#c1", T("top_lead") - K.LEAD); K.scene("#sc", "top_lead");
+  tl.set("#bot", { yPercent: 100 }, 0);
+  K.say("top_lead", "pop", 14); K.say("top_hero", "rise");
+  K.draw("#stp", T("top_hero") + .25, .45, "power2.out");
+  tl.fromTo("#div", { scaleX: 0 }, { scaleX: 1, duration: .45, ease: "power3.inOut" }, T("bot_lead") - K.LEAD - .3);
+  tl.to("#bot", { yPercent: 0, duration: .5, ease: "power3.out" }, T("bot_lead") - K.LEAD - .15);
+  K.tick("#knob", T("bot_lead") - .05);
+  K.say("bot_lead", "pop", 14); K.say("bot_hero", "rise");
+  K.draw("#u4p", T("bot_hero") + .1, .5, "power2.out");
+  tl.fromTo("#top .dots", { y: 0 }, { y: -40, duration: window.DUR - T("top_lead"), ease: "none" }, T("top_lead") - K.LEAD);
+  tl.fromTo(["#tb", "#bb"], { scale: 1 }, { scale: 1.035, duration: window.DUR - T("top_lead"), ease: "none" }, T("top_lead") - K.LEAD);
+  K.done();
+})();
+</script>

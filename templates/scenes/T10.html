@@ -1,0 +1,52 @@
+<!--SPEC {"id": "T10", "title": "Tile Wall", "duration": 5.2,
+ "fields": {"cap_lead": "How To", "cap_big": "Grow", "cap_small": "Your Business", "pill": "Step By Step", "hd": "Focus On", "t1": "Idea One", "t2": "Idea Two", "t3": "Idea Three", "t4": "Idea Four"},
+ "spoken": ["cap_lead", "cap_big", "cap_small", "pill", "hd", "t1", "t2", "t3", "t4"],
+ "timing": {"cap_lead": 0.25, "cap_big": 0.65, "cap_small": 1.1, "pill": 1.65, "hd": 2.3, "t1": 2.95, "t2": 3.45, "t3": 3.95, "t4": 4.45},
+ "entrances": ["hd", "t1"]} -->
+<style>
+  #c1 { top: 960px; } #c1 .lead { font-size: 86px; }
+  #s1 .glow { left: -100px; top: 420px; width: 1280px; height: 1100px; }
+  #hd { position: absolute; left: 120px; top: 300px; }
+  #hd .lead { font-size: 120px; color: var(--on-scene-2); }
+  .tile { position: absolute; width: 380px; height: 400px; border-radius: 44px; background: var(--paper); color: var(--ink);
+    box-shadow: 0 30px 70px rgba(5,15,30,.36); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px; opacity: 0; }
+  .tile .ic { width: 150px; height: 150px; border-radius: 50%; background: var(--sky-pale); display: flex; align-items: center; justify-content: center; }
+  .tile .ic svg { width: 78px; height: 78px; }
+  .tile .lb { font-size: 56px; font-weight: 800; letter-spacing: -.05em; line-height: 1; text-align: center; }
+  #tl1 { left: 120px; top: 470px; } #tl2 { left: 540px; top: 470px; } #tl3 { left: 120px; top: 910px; } #tl4 { left: 540px; top: 910px; }
+</style>
+<div id="scrim"></div>
+<div id="c1" class="cap">
+  <div class="lead" data-f="cap_lead"></div>
+  <div class="big" data-f="cap_big"></div>
+  <div class="row"><div class="small" style="margin-top:10px" data-f="cap_small"></div>
+    <div class="cpill sky" id="cp1" style="right:-150px"><span data-f="pill"></span></div></div>
+</div>
+<div id="s1" class="scene">
+  <div class="dots" data-motion-blur="off"></div><div class="glow" data-motion-blur="off"></div>
+  <div id="hd"><div class="lead" data-f="hd"></div></div>
+  <div class="tile" id="tl1"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9 6.8 19.7l1-5.9L3.5 9.7l5.9-.8z"/></svg></i>
+    <div class="lb" data-f="t1"></div></div>
+  <div class="tile" id="tl2"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/></svg></i>
+    <div class="lb" data-f="t2"></div></div>
+  <div class="tile" id="tl3"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0112 7.8a4.3 4.3 0 017.5 2.7c0 5.400-7.500 10-7.500 10z"/></svg></i>
+    <div class="lb" data-f="t3"></div></div>
+  <div class="tile" id="tl4"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h12l-2.5 4.5L17 13H5"/></svg></i>
+    <div class="lb" data-f="t4"></div></div>
+</div>
+<script>
+(function () {
+  const { tl, T } = K;
+  K.cam(0, 1.15, 600); K.cam(0, 1.21, 595, T("hd"), "none");
+  K.say("cap_lead", "pop", 14); K.say("cap_big", "pop"); K.say("cap_small", "pop", 12);
+  K.pill("#cp1", "pill"); K.say("pill", "pop", 10);
+  K.hide("#c1", T("hd") - K.LEAD);
+  K.scene("#s1", "hd");
+  K.drift("#s1", "hd");
+  K.say("hd", "pop", 16);
+  const tile = (id, f, rot) => tl.fromTo(id, { opacity: 0, y: 90, scale: .82, rotation: rot }, { opacity: 1, y: 0, scale: 1, rotation: 0, duration: .42, ease: "back.out(1.4)" }, T(f) - K.LEAD - .1);
+  tile("#tl1", "t1", -6); tile("#tl2", "t2", 6); tile("#tl3", "t3", -6); tile("#tl4", "t4", 6);
+  ["t1", "t2", "t3", "t4"].forEach((f) => K.say(f, "pop", 12));
+  K.done();
+})();
+</script>

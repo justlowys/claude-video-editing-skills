@@ -1,0 +1,52 @@
+<!--SPEC {"id": "T01", "title": "Flip Title", "duration": 4.2,
+ "fields": {"cap_lead": "Here Is The", "cap_big": "Big Idea,", "scene_lead": "Make It Your", "scene_h1": "Very", "scene_h2": "Own."},
+ "spoken": ["cap_lead", "cap_big", "scene_lead", "scene_h1", "scene_h2"],
+ "timing": {"cap_lead": 0.25, "cap_big": 0.8, "scene_lead": 1.5, "scene_h1": 2.15, "scene_h2": 2.75},
+ "entrances": ["scene_lead", "scene_h1"]} -->
+<style>
+  #c1 { top: 930px; } #c1 .lead { font-size: 86px; } #c1 .big { margin-top: 2px; font-size: 118px; }
+  #s1 .glow { left: -10px; top: 330px; width: 1100px; height: 1100px; }
+  #s1 .ttl { position: absolute; left: 0; right: 0; top: 640px; text-align: center; }
+  #s1 .lead { font-size: 112px; color: var(--on-scene-2); }
+  #s1 .hero { font-size: 250px; display: block; }
+  #s1 .brk { left: 140px; top: 590px; width: 800px; height: 690px; opacity: 0; }
+  #u1 { top: 1206px; height: 44px; }
+</style>
+
+<div id="scrim"></div>
+
+<!-- 1. on the speaker, tight crop -->
+<div id="c1" class="cap">
+  <div class="lead" data-f="cap_lead"></div>
+  <div class="big" data-f="cap_big"></div>
+</div>
+
+<!-- 2. hard cut to the scene: the hero words flip in -->
+<div id="s1" class="scene">
+  <div class="dots" data-motion-blur="off"></div><div class="glow" data-motion-blur="off"></div>
+  <div class="brk"><i></i><i></i><i></i><i></i></div>
+  <div class="ttl">
+    <div class="lead" data-f="scene_lead"></div>
+    <div class="hero" style="margin-top:-11px" data-f="scene_h1"></div>
+    <div class="hero" style="margin-top:-6px" data-f="scene_h2"></div>
+  </div>
+  <svg class="draw" id="u1" viewBox="0 0 580 44"><path id="u1p" d="M8 30 C 150 14, 360 10, 572 22" stroke="var(--green)" stroke-width="12"/></svg>
+</div>
+
+<script>
+(function () {
+  const { tl, T } = K;
+  K.under("#u1", '[data-f="scene_h2"]', -2);
+  // camera: tight slow zoom-out on the turn
+  K.cam(0, 1.42, 520); K.cam(0, 1.32, 520, T("scene_lead"), "power2.out");
+  K.say("cap_lead", "pop", 14); K.say("cap_big", "pop");
+  K.hide("#c1", T("scene_lead") - K.LEAD);
+  K.scene("#s1", "scene_lead");
+  K.drift("#s1", "scene_lead");
+  K.say("scene_lead", "pop", 16);
+  K.say("scene_h1", "flip"); K.say("scene_h2", "flip");
+  tl.fromTo("#s1 .brk", { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: .42, ease: "back.out(1.6)" }, T("scene_h1") - K.LEAD);
+  K.draw("#u1p", "scene_h2", .5, "power2.out");
+  K.done();
+})();
+</script>

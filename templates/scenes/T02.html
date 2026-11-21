@@ -1,0 +1,46 @@
+<!--SPEC {"id": "T02", "title": "Word Swap", "duration": 4.6,
+ "fields": {"cap_lead": "Most", "cap_big": "People", "cap_small": "Are Only Set Up To", "a_hero": "Talk", "a_sup": "About The Plan", "b_lead": "And Not To", "b_hero": "Act."},
+ "spoken": ["cap_lead", "cap_big", "cap_small", "a_hero", "a_sup", "b_lead", "b_hero"],
+ "timing": {"cap_lead": 0.25, "cap_big": 0.6, "cap_small": 1.1, "a_hero": 2.0, "a_sup": 2.45, "b_lead": 3.3, "b_hero": 3.95},
+ "entrances": ["a_hero", "b_hero"]} -->
+<style>
+  #c1 { top: 930px; } #c1 .lead { font-size: 86px; }
+  #s1 .glow { left: -60px; top: 380px; width: 1200px; height: 1100px; }
+  .slot { position: absolute; left: 0; right: 0; top: 620px; text-align: center; }
+  .slot .lead { font-size: 112px; color: var(--on-scene-2); display: block; }
+  .slot .hero { font-size: 250px; display: block; margin-top: -10px; }
+  .slot .sup { font-size: 92px; display: block; margin-top: 14px; color: var(--on-scene-2); }
+  #u2 { height: 44px; }
+</style>
+<div id="scrim"></div>
+<div id="c1" class="cap">
+  <div class="lead" data-f="cap_lead"></div>
+  <div class="big m" data-f="cap_big"></div>
+  <div class="small" style="margin-top:10px" data-f="cap_small"></div>
+</div>
+
+<div id="s1" class="scene">
+  <div class="dots" data-motion-blur="off"></div><div class="glow" data-motion-blur="off"></div>
+  <div class="slot" id="a1"><div class="hero" id="a1h" data-f="a_hero"></div><div class="sup" id="a1s" data-f="a_sup"></div></div>
+  <div class="slot" id="b1"><div class="lead" id="b1l" data-f="b_lead"></div><div class="hero" id="b1h" data-f="b_hero"></div></div>
+  <svg class="draw" id="u2" viewBox="0 0 480 44"><path id="u2p" d="M8 30 C 130 14, 320 10, 472 22" stroke="var(--red)" stroke-width="12"/></svg>
+</div>
+
+<script>
+(function () {
+  const { tl, T } = K;
+  K.under("#u2", '#b1h', -2);
+  K.cam(0, 1.40, 520); K.cam(0, 1.33, 520, T("a_hero"), "power2.out");
+  K.say("cap_lead", "pop", 14); K.say("cap_big", "pop"); K.say("cap_small", "pop", 12);
+  K.hide("#c1", T("a_hero") - K.LEAD);
+  K.scene("#s1", "a_hero");
+  K.drift("#s1", "a_hero");
+  K.say("a_hero", "rise"); K.say("a_sup", "pop", 20);
+  // swap: the old line leaves up with a blur, the new one arrives from below
+  tl.to(["#a1h", "#a1s"], { opacity: 0, y: -60, filter: "blur(10px)", duration: .2, ease: "power2.in" }, T("b_lead") - K.LEAD - .08);
+  K.say("b_lead", "pop", 40);
+  tl.fromTo("#b1h .w", { opacity: 0, y: 70, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: .4, ease: "power3.out" }, T("b_hero") - K.LEAD);
+  K.draw("#u2p", "b_hero", .55, "power2.out");
+  K.done();
+})();
+</script>

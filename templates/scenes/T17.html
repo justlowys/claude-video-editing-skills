@@ -1,0 +1,65 @@
+<!--SPEC {"id": "T17", "title": "Node Diagram", "duration": 5.2,
+ "fields": {"cap_lead": "So You", "cap_big": "Reach", "cap_small": "Two Goals", "na_t1": "Goal One", "na_t2": "Short Detail", "nb_t1": "Goal Two", "nb_t2": "Short Detail", "ft_lead": "At The", "ft_hero": "Same Time."},
+ "spoken": ["cap_lead", "cap_big", "cap_small", "na_t1", "na_t2", "nb_t1", "nb_t2", "ft_lead", "ft_hero"],
+ "timing": {"cap_lead": 0.25, "cap_big": 0.65, "cap_small": 1.15, "na_t1": 1.8, "na_t2": 2.25, "nb_t1": 2.9, "nb_t2": 3.35, "ft_lead": 4.0, "ft_hero": 4.45},
+ "entrances": ["na_t1", "nb_t1"]} -->
+<style>
+  #c1 { top: 960px; } #c1 .lead { font-size: 86px; }
+  #s1 .glow { left: 90px; top: 660px; width: 900px; height: 900px; }
+  #na { left: 100px; top: 320px; height: 190px; }
+  #nb { left: 200px; top: 570px; height: 190px; }
+  #s1 .pill .ic { width: 100px; height: 100px; } #s1 .pill .ic svg { width: 54px; height: 54px; }
+  #s1 .pill .t1 { font-size: 68px; } #s1 .pill .t2 { font-size: 48px; }
+  #ring17 { position: absolute; left: 364px; top: 844px; width: 352px; height: 352px; border-radius: 50%; border: 5px dashed var(--sky); opacity: 0; }
+  #ln17 { left: 0; top: 0; width: 1080px; height: 1920px; }
+  #hub { position: absolute; left: 380px; top: 860px; width: 320px; height: 320px; border-radius: 50%; overflow: hidden; border: 8px solid #fff;
+    box-shadow: 0 0 0 16px var(--scene-glow), 0 30px 60px rgba(3,10,20,.5); opacity: 0; background: #14161b; }
+  #hub .face { position: absolute; left: 80px; top: 70px; width: 160px; height: 160px; }
+  #mini { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+  #mini video { width: 1080px; height: 1920px; object-fit: fill; }
+  #ft { position: absolute; left: 0; right: 0; top: 1225px; text-align: center; }
+  #ft .lead { font-size: 92px; color: var(--on-scene-2); display: block; }
+  #ft .hero { font-size: 130px; display: block; margin-top: -4px; }
+</style>
+<div id="scrim"></div>
+<div id="c1" class="cap">
+  <div class="lead" data-f="cap_lead"></div>
+  <div class="big" data-f="cap_big"></div>
+  <div class="small" style="margin-top:8px" data-f="cap_small"></div>
+</div>
+<div id="s1" class="scene">
+  <div class="dots" data-motion-blur="off"></div><div class="glow" data-motion-blur="off"></div>
+  <svg class="draw" id="ln17" viewBox="0 0 1080 1920">
+    <path id="la17" d="M140 510 C 100 770, 180 1010, 366 1020" stroke="var(--scene-line)" stroke-width="6"/>
+    <path id="lb17" d="M610 760 C 610 800, 560 815, 545 846" stroke="var(--scene-line)" stroke-width="6"/>
+  </svg>
+  <div class="pill" id="na"><i class="ic" style="background:var(--green-pale)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--green-ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i>
+    <div><div class="t1" data-f="na_t1"></div><div class="t2" data-f="na_t2"></div></div></div>
+  <div class="pill" id="nb"><i class="ic" style="background:var(--green-pale)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--green-ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19L19 4M10 4h9v9"/></svg></i>
+    <div><div class="t1" data-f="nb_t1"></div><div class="t2" data-f="nb_t2"></div></div></div>
+  <!-- the hub shows your speaker live in a circle; with no footage it shows a plain avatar -->
+  <div id="ring17"></div><div id="hub"><svg class="face" viewBox="0 0 24 24" fill="none" stroke="#9aa3b0" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1-3.8 4-5.6 7.5-5.6s6.5 1.8 7.5 5.6"/></svg>
+    <div id="mini"><video id="mv" class="clip" data-needs="footage" data-start="0" data-duration="{DUR}" data-track-index="3" src="assets/base.mp4" muted playsinline></video></div></div>
+  <div id="ft"><div class="lead" data-f="ft_lead"></div><div class="hero" data-f="ft_hero"></div></div>
+</div>
+<script>
+(function () {
+  const { tl, T } = K;
+  K.cam(0, 1.15, 600); K.cam(0, 1.21, 595, T("na_t1"), "none");
+  // the hub shows the speaker's face: face centre at scale .5 sits in the middle of the circle
+  const E = window.EYE_Y || 710;
+  tl.set("#mini", { x: 152 - 540 * .5, y: 152 - (E + 50) * .5, scale: .5 }, 0);
+  K.say("cap_lead", "pop", 14); K.say("cap_big", "pop"); K.say("cap_small", "pop", 12);
+  K.hide("#c1", T("na_t1") - K.LEAD);
+  K.scene("#s1", "na_t1");
+  K.drift("#s1", "na_t1");
+  K.chip("#na", "na_t1", -90); K.say("na_t1", "pop", 10); K.say("na_t2", "pop", 10);
+  tl.fromTo("#ring17", { opacity: 0, scale: .7, rotation: -30 }, { opacity: 1, scale: 1, rotation: 0, duration: .5, ease: "back.out(1.4)" }, T("na_t1") - K.LEAD + .1);
+  tl.to("#ring17", { rotation: 40, duration: Math.max(.5, window.DUR - T("na_t1") - .6), ease: "none" }, T("na_t1") - K.LEAD + .6);
+  K.chip("#nb", "nb_t1", 90); K.say("nb_t1", "pop", 10); K.say("nb_t2", "pop", 10);
+  K.draw("#la17", "ft_lead", .6); K.draw("#lb17", "ft_lead", .6);
+  tl.fromTo("#hub", { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .45, ease: "back.out(1.6)" }, T("ft_lead") - K.LEAD + .2);
+  K.say("ft_lead", "pop", 12); K.say("ft_hero", "rise");
+  K.done();
+})();
+</script>

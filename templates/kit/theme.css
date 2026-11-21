@@ -1,0 +1,96 @@
+/* Colour themes for the 20 scene templates. Only these tokens change between themes.
+   Every template reads them. Nothing else holds a colour.
+   Pick a theme with: python build.py T01 --theme light
+   Make your own: copy a block, rename it, change the values, then run with --theme yourname.
+   Meaning colours: red = problem or cost, green = fix or outcome, accent (--sky) = numbers, time and links.
+   The token names stay the same in every theme, even where a name no longer fits the colour
+   (--navy is simply "the base dark"). */
+
+/* ---------- default: charcoal with a violet accent ---------- */
+:root, [data-theme="charcoal"] {
+  /* base */
+  --navy: #1f2127;           /* base dark: nodes, badges, small dark shapes */
+  --ink: #1f2127;            /* text on white UI */
+  --ink-2: #454a55;          /* second line on white UI */
+  --muted: #7b808b;          /* labels on white UI */
+  --paper: #ffffff;          /* UI cards and pills */
+  --paper-2: #f3f4f6;        /* phone screen, split bottom half */
+  --line: #e4e6ea;           /* hairlines on white UI */
+  --skel: #dcdfe4;           /* skeleton bars (placeholder lines, no real text) */
+  /* meaning */
+  --red: #ff5a62;
+  --green: #3ddc84;
+  --green-ink: #12a35a;      /* green text on white */
+  --sky: #8b7bff;            /* THE accent */
+  --sky-ink: #5a45e0;        /* accent text on white */
+  --sky-pale: #ece9ff;       /* accent tint behind icons */
+  --red-pale: #ffe6e7;
+  --green-pale: #def8ea;
+  --on-sky: #ffffff;         /* text or icon on an accent fill */
+  --on-green: #10241a;       /* text on a green fill */
+  --on-red: #ffffff;         /* text on a red fill */
+  /* full-screen scenes */
+  --scene-bg: radial-gradient(120% 68% at 50% 30%, #383b45 0%, #1f2127 48%, #0e0f12 100%);
+  --scene-light: linear-gradient(172deg, #f4f2ee 0%, #dedbd4 20%, #b9b5ff 44%, #8b7bff 64%, #4a3fa8 84%, #1f2127 100%);
+  --on-scene: #ffffff;
+  --on-scene-2: rgba(255,255,255,.70);
+  --scene-dot: rgba(255,255,255,.13);
+  --scene-glow: rgba(139,123,255,.32);
+  --scene-rule: rgba(255,255,255,.22);
+  --scene-axis: rgba(255,255,255,.38);   /* chart axis, connector lines */
+  --scene-line: rgba(255,255,255,.80);   /* second chart line, connector strokes */
+  --scene-track: rgba(255,255,255,.14);  /* empty progress track */
+  --tile-bg: rgba(255,255,255,.06);      /* glass tile on a scene */
+  --tile-edge: rgba(255,255,255,.42);
+  /* glass panel over blurred footage */
+  --glass: rgba(24,26,32,.46);
+  --glass-edge: rgba(255,255,255,.42);
+  /* captions on footage and the plain background used when there is no footage */
+  --cap: #ffffff;
+  --cap-2: rgba(255,255,255,.93);
+  --cap-shadow: 0 2px 3px rgba(0,0,0,.35), 0 4px 22px rgba(8,10,14,.55);
+  --scrim: rgba(10,11,14,.55);
+  --plain-bg: radial-gradient(90% 60% at 50% 38%, #3a3d46 0%, #23252b 55%, #121316 100%);
+}
+
+/* ---------- light: warm off-white scenes, dark text ---------- */
+[data-theme="light"] {
+  --navy: #1b1c20;
+  --ink: #1b1c20;
+  --ink-2: #4a4d55;
+  --paper-2: #f6f5f2;
+  --sky: #4f6bff;
+  --sky-ink: #2f46d6;
+  --sky-pale: #e6eaff;
+  --scene-bg: radial-gradient(120% 68% at 50% 30%, #fbfaf7 0%, #efede7 52%, #dedbd3 100%);
+  --scene-light: linear-gradient(172deg, #fbfaf7 0%, #efede7 24%, #cfd6ff 52%, #9aa9ff 74%, #4f6bff 100%);
+  --on-scene: #1b1c20;
+  --on-scene-2: rgba(27,28,32,.66);
+  --scene-dot: rgba(27,28,32,.10);
+  --scene-glow: rgba(79,107,255,.20);
+  --scene-rule: rgba(27,28,32,.20);
+  --scene-axis: rgba(27,28,32,.34);
+  --scene-line: rgba(27,28,32,.72);
+  --scene-track: rgba(27,28,32,.10);
+  --tile-bg: rgba(255,255,255,.70);
+  --tile-edge: rgba(27,28,32,.16);
+  --glass: rgba(24,26,32,.46);
+  --plain-bg: radial-gradient(90% 60% at 50% 38%, #4a4d57 0%, #2c2e35 55%, #17181c 100%);
+}
+
+/* ---------- bold: pure black scenes, one loud yellow accent ---------- */
+[data-theme="bold"] {
+  --navy: #0a0a0a;
+  --ink: #0a0a0a;
+  --ink-2: #33363d;
+  --sky: #ffd60a;
+  --sky-ink: #8a6d00;
+  --sky-pale: #fff3b8;
+  --on-sky: #0a0a0a;
+  --scene-bg: radial-gradient(120% 68% at 50% 30%, #1c1c1c 0%, #0a0a0a 55%, #000000 100%);
+  --scene-light: linear-gradient(172deg, #fff8d6 0%, #ffe970 26%, #ffd60a 52%, #b89500 78%, #0a0a0a 100%);
+  --scene-dot: rgba(255,255,255,.10);
+  --scene-glow: rgba(255,214,10,.22);
+  --glass: rgba(10,10,10,.55);
+  --plain-bg: radial-gradient(90% 60% at 50% 38%, #2a2a2a 0%, #141414 55%, #000000 100%);
+}

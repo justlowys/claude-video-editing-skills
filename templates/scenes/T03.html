@@ -1,0 +1,49 @@
+<!--SPEC {"id": "T03", "title": "Number Counter Tile", "duration": 5.0,
+ "fields": {"cap_lead": "Look At", "cap_big": "This Number", "cap_small": "Right Now", "tile_label": "Monthly Total", "tile_value": "$10,000", "bot": "Every Single Month", "tile_tag": "Sample"},
+ "spoken": ["cap_lead", "cap_big", "cap_small", "tile_label", "tile_value", "bot"],
+ "timing": {"cap_lead": 0.25, "cap_big": 0.65, "cap_small": 1.3, "tile_label": 1.9, "tile_value": 2.5, "bot": 3.7},
+ "entrances": ["tile_label", "tile_value"]} -->
+<style>
+  #c1 { top: 930px; } #c1 .lead { font-size: 86px; }
+  #s1 .glow { left: -100px; top: 300px; width: 1280px; height: 1280px; }
+  #tile { position: absolute; left: 110px; top: 470px; width: 860px; height: 640px; border-radius: 120px; background: var(--tile-bg);
+    border: 2.5px solid var(--tile-edge); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 40px 90px rgba(3,10,20,.4); opacity: 0; }
+  #tile .lab { position: absolute; left: 0; right: 0; top: 112px; text-align: center; font-size: 56px; font-weight: 700; letter-spacing: -.03em; color: var(--on-scene-2); }
+  #tile .num { position: absolute; left: 0; right: 0; top: 232px; text-align: center; font-size: 168px; font-weight: 800; letter-spacing: -.055em; color: var(--sky); opacity: 0; }
+  #tile .ex { position: absolute; left: 50%; top: 470px; transform: translateX(-50%); opacity: 0; }
+  #s1 .bot { position: absolute; left: 0; right: 0; top: 1180px; text-align: center; }
+  #s1 .bot .lead { font-size: 88px; color: var(--on-scene); display: block; }
+</style>
+<div id="scrim"></div>
+<div id="c1" class="cap">
+  <div class="lead" data-f="cap_lead"></div>
+  <div class="big m" data-f="cap_big"></div>
+  <div class="small" style="margin-top:12px" data-f="cap_small"></div>
+</div>
+<div id="s1" class="scene">
+  <div class="dots" data-motion-blur="off"></div><div class="glow" data-motion-blur="off"></div>
+  <div id="tile"><div class="lab" data-f="tile_label"></div><div class="num" id="num">$0</div><span class="ex" id="ex" data-f="tile_tag" data-static></span></div>
+  <div class="bot"><div class="lead" data-f="bot"></div></div>
+</div>
+<script>
+(function () {
+  const { tl, T, F } = K;
+  K.cam(0, 1.40, 520); K.cam(0, 1.33, 520, T("tile_label"), "power2.out");
+  K.say("cap_lead", "pop", 14); K.say("cap_big", "pop"); K.say("cap_small", "pop", 12);
+  K.hide("#c1", T("tile_label") - K.LEAD);
+  K.scene("#s1", "tile_label");
+  K.drift("#s1", "tile_label");
+  tl.fromTo("#tile", { opacity: 0, scale: .9 }, { opacity: 1, scale: 1, duration: .42, ease: "back.out(1.3)" }, T("tile_label") - K.LEAD);
+  K.say("tile_label", "pop", 12);
+  // the number counts up on its word. Any prefix or suffix in your text ("$", "%", "k") is kept.
+  const m = String(F.tile_value).match(/^(\D*)([\d.,]+)(.*)$/) || ["", "", "0", ""];
+  const to = parseFloat(m[2].replace(/,/g, "")) || 0, dec = (m[2].split(".")[1] || "").length;
+  const fmt = (v) => m[1] + (dec ? v.toFixed(dec) : Math.round(v).toLocaleString("en-US")) + m[3];
+  tl.set("#num", { opacity: 0 }, 0); tl.set("#num", { opacity: 1 }, T("tile_value") - K.LEAD);
+  tl.fromTo("#num", { scale: .86 }, { scale: 1, duration: .32, ease: "back.out(1.8)" }, T("tile_value") - K.LEAD);
+  K.count("#num", "tile_value", 0, to, 1.0, fmt);
+  K.fade("#ex", T("tile_value") + .4, .25);
+  K.say("bot", "pop", 16);
+  K.done();
+})();
+</script>

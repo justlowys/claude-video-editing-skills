@@ -1,0 +1,46 @@
+<!--SPEC {"id": "T08", "title": "Glass Quote Card", "duration": 4.6,
+ "fields": {"cap_lead": "Here's", "cap_big": "Something", "pill": "Important.", "q_lead": "Put Your", "q_h1": "Quote", "q_h2": "Here."},
+ "spoken": ["cap_lead", "cap_big", "pill", "q_lead", "q_h1", "q_h2"],
+ "timing": {"cap_lead": 0.25, "cap_big": 0.6, "pill": 1.3, "q_lead": 2.0, "q_h1": 2.6, "q_h2": 3.2},
+ "entrances": ["q_lead"]} -->
+<style>
+  #c1 { top: 930px; }
+  #c1 .lead { font-size: 86px; }
+  #gl { left: 110px; top: 540px; width: 820px; height: 720px; opacity: 0; }
+  #gl .q { position: absolute; left: 64px; top: 30px; font-family: "Lead Serif", serif; font-style: italic; font-size: 260px; line-height: 1; color: var(--sky); }
+  #gl .tx { position: absolute; left: 70px; right: 60px; top: 230px; color: #fff; }
+  #gl .lead { font-size: 104px; color: rgba(255,255,255,.72); display: block; }
+  #gl .hero { font-size: 176px; display: block; margin-top: -6px; color: #fff; }
+  #u8 { height: 44px; }
+</style>
+<div id="scrim"></div>
+<div id="c1" class="cap">
+  <div class="lead" data-f="cap_lead"></div>
+  <div class="row"><div class="big m" data-f="cap_big"></div>
+    <div class="cpill red" id="cp1"><span data-f="pill"></span></div></div>
+</div>
+<div class="glass" id="gl">
+  <div class="q">&ldquo;</div>
+  <div class="tx"><div class="lead" data-f="q_lead"></div>
+    <div class="hero" data-f="q_h1"></div><div class="hero" data-f="q_h2"></div></div>
+</div>
+<svg class="draw" id="u8" viewBox="0 0 440 44"><path id="u8p" d="M8 30 C 120 14, 300 10, 432 22" stroke="var(--green)" stroke-width="13"/></svg>
+<script>
+(function () {
+  const { tl, T } = K;
+  K.under("#u8", '[data-f="q_h2"]', 4);
+  K.cam(0, 1.40, 520); K.cam(0, 1.33, 520, T("q_lead"), "power2.out");
+  K.say("cap_lead", "pop", 14); K.say("cap_big", "pop");
+  K.pill("#cp1", "pill"); K.say("pill", "pop", 10);
+  K.hide("#c1", T("q_lead") - K.LEAD); K.hide("#scrim", T("q_lead") - K.LEAD);
+  tl.set("#cam", { filter: "blur(0.1px) brightness(1)" }, 0);   // keep the filtered layer alive from frame 0 (a filter that starts mid-clip renders one dark frame)
+  // the speaker softens behind a glass card, the camera keeps drifting
+  tl.to("#cam", { filter: "blur(30px) brightness(.72)", duration: .32, ease: "power2.out" }, T("q_lead") - K.LEAD - .06);
+  K.cam("q_lead", 1.36, 520, Math.max(.5, window.DUR - T("q_lead")), "none");
+  tl.fromTo("#gl", { opacity: 0, y: 120, scale: .94 }, { opacity: 1, y: 0, scale: 1, duration: .46, ease: "back.out(1.3)" }, T("q_lead") - K.LEAD - .04);
+  tl.fromTo("#gl .q", { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .4, ease: "back.out(2)" }, T("q_lead") + .05);
+  K.say("q_lead", "pop", 14); K.say("q_h1", "rise"); K.say("q_h2", "rise");
+  K.draw("#u8p", T("q_h2") + .1, .5, "power2.out");
+  K.done();
+})();
+</script>

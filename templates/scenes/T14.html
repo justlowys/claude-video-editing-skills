@@ -1,0 +1,57 @@
+<!--SPEC {"id": "T14", "title": "Calendar Dots", "duration": 4.8,
+ "fields": {"cap_lead": "As Your", "cap_big": "Full-Time", "cap_small": "Partner,", "hd_lead": "We Check In", "hd_hero": "Regularly", "cal_title": "Every 30 Days"},
+ "spoken": ["cap_lead", "cap_big", "cap_small", "hd_lead", "hd_hero", "cal_title"],
+ "timing": {"cap_lead": 0.25, "cap_big": 0.65, "cap_small": 1.2, "hd_lead": 1.8, "hd_hero": 2.5, "cal_title": 3.1},
+ "entrances": ["hd_lead", "cal_title"]} -->
+<style>
+  #c1 { top: 1040px; } #c1 .lead { font-size: 86px; }
+  #s1 .glow { left: -100px; top: 380px; width: 1280px; height: 1200px; }
+  #hd { position: absolute; left: 140px; top: 290px; }
+  #hd .lead { font-size: 96px; color: var(--on-scene-2); display: block; }
+  #hd .hero { font-size: 150px; display: block; margin-top: -6px; }
+  #cal { left: 140px; top: 640px; width: 800px; height: 760px; border-radius: 44px; opacity: 0; }
+  #cal .hb { position: absolute; left: 56px; top: 50px; display: flex; align-items: center; gap: 26px; }
+  #cal .hb i { width: 96px; height: 96px; border-radius: 28px; background: var(--sky-pale); color: var(--sky-ink); display: flex; align-items: center; justify-content: center; }
+  #cal .hb svg { width: 56px; height: 56px; }
+  #cal .hb .t { font-size: 76px; font-weight: 800; letter-spacing: -.05em; color: var(--sky-ink); }
+  #grid { position: absolute; left: 56px; top: 200px; width: 688px; display: grid; grid-template-columns: repeat(6, 1fr); row-gap: 30px; justify-items: center; }
+  #grid i { width: 80px; height: 80px; border-radius: 50%; background: #edeff2; position: relative; }
+  #grid i b { position: absolute; inset: 0; border-radius: 50%; background: var(--sky); opacity: 0; }
+  #ring { position: absolute; width: 112px; height: 112px; border-radius: 50%; border: 7px solid var(--green); opacity: 0; }
+</style>
+<div id="scrim"></div>
+<div id="c1" class="cap">
+  <div class="lead" data-f="cap_lead"></div>
+  <div class="big m" data-f="cap_big"></div>
+  <div class="small" style="margin-top:10px" data-f="cap_small"></div>
+</div>
+<div id="s1" class="scene">
+  <div class="dots" data-motion-blur="off"></div><div class="glow" data-motion-blur="off"></div>
+  <div id="hd"><div class="lead" data-f="hd_lead"></div><div class="hero" data-f="hd_hero"></div></div>
+  <div class="card" id="cal">
+    <div class="hb"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></i>
+      <div class="t" data-f="cal_title"></div></div>
+    <div id="grid"></div>
+    <div id="ring"></div>
+  </div>
+</div>
+<script>
+(function () {
+  const { tl, T } = K;
+  const grid = document.getElementById("grid"); for (let i = 0; i < 30; i++) grid.insertAdjacentHTML("beforeend", "<i><b></b></i>");
+  K.cam(0, 1.0, 710); K.cam(0, 1.06, 700, T("hd_lead"), "none");
+  K.say("cap_lead", "pop", 14); K.say("cap_big", "pop"); K.say("cap_small", "pop", 12);
+  K.hide("#c1", T("hd_lead") - K.LEAD);
+  K.scene("#s1", "hd_lead");
+  K.drift("#s1", "hd_lead");
+  K.say("hd_lead", "pop", 14); K.say("hd_hero", "rise");
+  K.card("#cal", T("hd_lead") + .15, 160);
+  K.say("cal_title", "pop", 12);
+  // 30 dots fill in one sweep, the last one gets a green ring
+  tl.fromTo("#grid i b", { opacity: 0, scale: .3 }, { opacity: 1, scale: 1, duration: .2, ease: "back.out(2)", stagger: .022 }, T("cal_title") - K.LEAD);
+  const last = document.querySelectorAll("#grid i")[29];
+  tl.set("#ring", { left: last.offsetLeft + 56 - 16, top: last.offsetTop + 200 - 16 }, 0);
+  tl.fromTo("#ring", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: .34, ease: "back.out(1.8)" }, T("cal_title") + .9);
+  K.done();
+})();
+</script>

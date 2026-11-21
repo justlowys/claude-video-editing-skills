@@ -1,0 +1,62 @@
+<!--SPEC {"id": "T15", "title": "Giant Word Above Head", "duration": 6.0, "cutout": true,
+ "fields": {"c1_lead": "And If You Wait", "c1_big": "Too Long", "c2_small": "Past The Deadline,", "c2_big": "You're Already", "g1": "Too", "g2": "Late.", "c3_small": "By Then,", "c3_big": "It Is Over"},
+ "spoken": ["c1_lead", "c1_big", "c2_small", "c2_big", "g1", "g2", "c3_small", "c3_big"],
+ "timing": {"c1_lead": 0.25, "c1_big": 1.0, "c2_small": 1.7, "c2_big": 2.35, "g1": 3.1, "g2": 3.6, "c3_small": 4.5, "c3_big": 5.1},
+ "entrances": ["g1"], "still": 4.4} -->
+<style>
+  #wash { position: absolute; left: -400px; top: -400px; width: 1880px; height: 2720px; background: var(--scene-bg); opacity: 0; }
+  #giant { position: absolute; left: 0; right: 0; top: 268px; text-align: center; white-space: nowrap; opacity: 0; color: var(--on-scene); }
+  #giant .lead { font-size: 150px; color: var(--on-scene); margin-right: 26px; }
+  #giant .hero { font-size: 250px; font-weight: 900; letter-spacing: -.06em; line-height: 1; }
+  #giant .hero .w { background: linear-gradient(180deg, #ff6a71 0%, #ff5a62 60%, #e8434c 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 .04em; }
+  #cut { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: fill; opacity: 0; }
+  #c1, #c2 { top: 960px; }
+  #c1 .lead { font-size: 76px; }
+  #c2 .small { margin-bottom: 8px; }
+  #c3 { top: 1130px; opacity: 0; }
+  #c3 .small { margin-bottom: 8px; }
+</style>
+
+<!--CAM-->
+    <div id="wash" data-motion-blur="off"></div>
+<!--/CAM-->
+<div id="cam2" data-motion-blur="off" style="position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0">
+  <video id="cut" class="clip" data-needs="cutout" data-start="0" data-duration="{DUR}" data-track-index="2" src="assets/cut.webm" muted playsinline></video>
+</div>
+<div id="giant"><span class="lead" data-f="g1"></span><span class="hero" data-f="g2"></span></div>
+<div id="scrim"></div>
+
+<div id="c1" class="cap">
+  <div class="lead" data-f="c1_lead"></div>
+  <div class="big m" data-f="c1_big"></div>
+</div>
+<div id="c2" class="cap">
+  <div class="small" data-f="c2_small"></div>
+  <div class="big m" data-f="c2_big"></div>
+</div>
+<div id="c3" class="cap">
+  <div class="small" data-f="c3_small"></div>
+  <div class="big m" data-f="c3_big"></div>
+</div>
+
+<script>
+(function () {
+  const { tl, T } = K;
+  K.CAM = "#cam, #cam2";
+  K.cam(0, 1.15, 600); K.cam(0, 1.19, 600, T("g1"), "none");
+  // hard cut on the giant word: the wall becomes a colour wash, the speaker (cut-out) drops to a wide frame so the whole word reads above the head
+  K.cam("g1", 1.0, 820); K.cam("g1", 1.04, 820, Math.max(.5, window.DUR - T("g1")), "none");
+  K.say("c1_lead", "pop", 14); K.say("c1_big", "pop");
+  K.hide("#c1", T("c2_small") - K.LEAD); tl.set("#c2", { opacity: 0 }, 0); tl.set("#c2", { opacity: 1 }, T("c2_small") - K.LEAD);
+  K.say("c2_small", "pop", 12); K.say("c2_big", "pop");
+  K.hide("#c2", T("g1") - K.LEAD);
+  tl.set(["#wash", "#cut", "#giant"], { opacity: 0 }, 0); tl.set(["#wash", "#cut", "#giant"], { opacity: 1 }, T("g1") - K.LEAD);
+  K.say("g1", "pop", 30);
+  tl.fromTo("#giant .hero .w", { opacity: 0, y: 90, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .5, ease: "back.out(1.3)" }, T("g2") - K.LEAD);
+  tl.fromTo("#giant", { scale: 1 }, { scale: 1.03, duration: Math.max(.5, window.DUR - T("g1")), ease: "none", transformOrigin: "50% 60%" }, T("g1") - K.LEAD);
+  // the speaker's next words stay a plain caption under the chin
+  tl.set("#c3", { opacity: 1 }, T("c3_small") - K.LEAD);
+  K.say("c3_small", "pop", 12); K.say("c3_big", "pop");
+  K.done();
+})();
+</script>

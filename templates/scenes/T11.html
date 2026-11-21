@@ -1,0 +1,55 @@
+<!--SPEC {"id": "T11", "title": "Cut-Out Linked Pills", "duration": 5.2, "cutout": true,
+ "fields": {"p1": "Point One", "p2": "Another Point", "p3": "The Big Result", "cap": "Short Caption Goes Here."},
+ "spoken": ["p1", "p2", "p3", "cap"],
+ "timing": {"p1": 0.4, "p2": 1.3, "p3": 2.4, "cap": 3.5},
+ "entrances": ["p1", "p3"]} -->
+<style>
+  #wash { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: var(--scene-light); opacity: 0; }
+  #cut { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: fill; opacity: 0; }
+  #c4 { top: 1366px; opacity: 0; } #c4 .small { font-size: 66px; }
+  #p1 { left: 70px; top: 900px; height: 128px; }
+  #p2 { left: 270px; top: 1046px; height: 128px; }
+  #p3 { left: 0; right: 0; margin: 0 auto; width: max-content; top: 1206px; height: 128px; padding: 0 52px 0 30px; background: var(--red); color: var(--on-red); }
+  #p3 .ic { background: rgba(255,255,255,.22); } #p3 .t1 { color: var(--on-red); }
+  #ln { left: 0; top: 0; width: 1080px; height: 1920px; filter: drop-shadow(0 3px 6px rgba(8,22,40,.45)); }
+</style>
+
+<!--CAM-->
+    <div id="wash" data-motion-blur="off"></div>
+    <video id="cut" class="clip" data-needs="cutout" data-start="0" data-duration="{DUR}" data-track-index="2" src="assets/cut.webm" muted playsinline></video>
+<!--/CAM-->
+<div id="scrim"></div>
+
+<div id="c4" class="cap"><div class="small" data-f="cap"></div></div>
+
+<svg class="draw" id="ln" viewBox="0 0 1080 1920">
+  <path id="l1" d="M0 0" stroke="#fff" stroke-width="7"/>
+  <path id="l2" d="M0 0" stroke="#fff" stroke-width="7"/>
+</svg>
+<div class="pill" id="p1"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v4.5M12 16h.01"/></svg></i>
+  <div class="t1" data-f="p1"></div></div>
+<div class="pill" id="p2"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6"/></svg></i>
+  <div class="t1" data-f="p2"></div></div>
+<div class="pill" id="p3"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 010 11H11"/></svg></i>
+  <div class="t1" data-f="p3"></div></div>
+
+<script>
+(function () {
+  const { tl, T } = K;
+  // connectors run from the bottom of each upper pill to the top of the red pill (measured, so they follow your words)
+  const R = (s) => document.querySelector(s).getBoundingClientRect(), a = R("#p1"), b = R("#p2"), c = R("#p3");
+  document.getElementById("l1").setAttribute("d", `M${a.left + a.width / 2} ${a.bottom} C ${a.left + a.width / 2 - 20} ${a.bottom + 90}, ${c.left + c.width * .28} ${c.top - 40}, ${c.left + c.width * .28} ${c.top}`);
+  document.getElementById("l2").setAttribute("d", `M${b.left + b.width / 2} ${b.bottom} C ${b.left + b.width / 2} ${b.bottom + 70}, ${c.left + c.width * .72} ${c.top - 40}, ${c.left + c.width * .72} ${c.top}`);
+  // opens inside the scene: speaker cut out over a colour wash, held at a medium crop
+  K.cam(0, 1.18, 560); K.cam(0, 1.21, 560, window.DUR, "none");
+  tl.set(["#wash", "#cut"], { opacity: 1 }, 0); tl.set("#scrim", { opacity: 0 }, 0);
+  K.chip("#p1", "p1", -90); K.say("p1", "pop", 12);
+  K.chip("#p2", "p2", 90); K.say("p2", "pop", 12);
+  K.draw("#l1", "p3", .5); K.draw("#l2", "p3", .5);
+  tl.fromTo("#p3", { opacity: 0, y: 60, scale: .86 }, { opacity: 1, y: 0, scale: 1, duration: .36, ease: "back.out(1.5)" }, T("p3") - K.LEAD - .1);
+  K.say("p3", "pop", 12);
+  tl.set("#c4", { opacity: 1 }, T("cap") - K.LEAD);
+  K.say("cap", "pop", 10);
+  K.done();
+})();
+</script>
