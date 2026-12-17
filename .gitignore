@@ -13,3 +13,6 @@ proj/
 render/
 _work/
 !styles/*/example.mp4
+!sounds/*.wav
+!styles/**/*.mp4
+!styles/**/*.wav

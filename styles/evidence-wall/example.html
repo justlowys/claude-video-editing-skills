@@ -1,0 +1,99 @@
+<!--{"size": "tall", "seconds": 9.2, "start": 0}-->
+<!-- Evidence Wall. The scene is drawn at 720 x 1280 and scaled 1.5 times. The moves are in the last block of the script -->
+<style>
+@font-face{font-family:Caveat;src:url(assets/caveat.ttf);font-weight:400 700}
+#stage{position:absolute;left:0;top:0;width:720px;height:1280px;transform:scale(1.5);transform-origin:0 0;overflow:hidden;color:#fff;-webkit-font-smoothing:antialiased}
+.cam{inset:auto;left:0;top:0;width:1280px;height:720px;transform-origin:0 0}.cam video{inset:auto;left:0;object-fit:fill}.off{display:none}
+.br{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 0}
+#g,.f{position:absolute;inset:0}#g{z-index:5}
+.a{position:absolute}.c{position:absolute;left:0;right:0;text-align:center}
+svg{position:absolute;overflow:visible}b,strong{font-weight:inherit}
+</style>
+<div id="stage">
+<!-- your speaker with the background removed. Make it from your clip, see STYLE.md -->
+<div class="cam cut" style="z-index:6"><video id="cutv" class="clip" data-start="0" data-duration="9.2" data-track-index="2" src="assets/speaker-cut.webm" muted playsinline></video></div>
+<style>
+/* Evidence Wall: the proof hangs on one long wall, and the camera travels along the string from piece to piece */
+#root{background:#15110d}#mid{z-index:5;overflow:hidden;background:radial-gradient(70% 40% at 50% 28%,#4a3018,#15110d 78%)}#top{position:absolute;inset:0;z-index:7}.wl{left:0;top:0;width:1900px;height:1400px;transform-origin:0 0}
+.ev{position:absolute;width:620px;height:430px;box-shadow:0 24px 50px #000b;overflow:hidden;background:#fff;border:12px solid #f5f1e6;transform-origin:50% 12px}.ev img{width:100%;height:100%;object-fit:cover;display:block}
+.sn{width:210px;height:150px;background:#e9ddbd;color:#2a2418;font:700 42px/1.05 Caveat;padding:22px;box-shadow:0 12px 24px #0009}.pin{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a72,#c8281a 60%);box-shadow:4px 9px 8px #0009}
+.lb{top:1010px;font:700 56px/1 Inter;letter-spacing:-.045em;text-shadow:0 2px 20px #000}.cal{color:#1a1a1a;padding:16px 24px;font-family:Inter}.st{border:9px solid #d8391f;color:#d8391f;font:800 74px/1 Inter;letter-spacing:-.03em;padding:12px 22px;border-radius:12px;white-space:nowrap;background:#fff3ee}
+.yn{width:230px;height:190px;background:#ffd93b;color:#201a04;font:700 66px/.9 Caveat;display:grid;place-items:center;text-align:center;box-shadow:0 18px 30px #0009}</style>
+<div id="mid" class="f"><div class="a wl" id="wl">
+ <div class="a sn" style="left:760px;top:70px;transform:rotate(4deg)">mon, 8am. already late</div><div class="a sn" style="left:110px;top:590px;transform:rotate(-5deg)">who books the calls?</div><div class="a sn" style="left:800px;top:640px;transform:rotate(-3deg)">10 things, 0 done</div><div class="a sn" style="left:1620px;top:470px;transform:rotate(5deg)">fri = 10 min</div><div class="a sn" style="left:860px;top:1080px;transform:rotate(6deg)">phone off?</div>
+ <div class="ev" id="e1" style="left:90px;top:80px"><img src="assets/night.jpg" alt="" style="object-position:50% 0"></div>
+ <div class="ev cal" id="e2" style="left:940px;top:20px"><div style="font:700 32px Inter;letter-spacing:-.03em">December</div><div id="cg" style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px 0;margin-top:10px;font:500 27px/50px Inter;text-align:center;color:#555"></div></div>
+ <div class="ev" id="e3" style="left:1110px;top:760px"><img src="assets/pen.jpg" alt=""></div><div class="ev" id="e4" style="left:170px;top:800px"><img src="assets/walk.jpg" alt="" style="object-position:50% 12%"></div>
+ <svg width="1900" height="1400" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#e23b24" stroke-width="6" style="filter:drop-shadow(0 8px 5px #0008)"><path id="h1" d="M400 100Q830 200 1250 40"/><path id="h2" d="M1250 40Q1560 420 1420 780"/><path id="h3" d="M1420 780Q950 700 480 820"/></g><path id="ci" d="M1300 92C1228 100 1226 386 1262 398S1344 376 1340 240 1330 100 1276 98" stroke="#d8391f" stroke-width="8"/><path id="c4" d="M470 846C330 850 340 1120 480 1130S640 1080 630 970 560 836 430 856" stroke="#d8391f" stroke-width="9"/></svg>
+ <div class="a pin" style="left:385px;top:84px"></div><div class="a pin" style="left:1235px;top:24px"></div><div class="a pin" style="left:1405px;top:764px"></div><div class="a pin" style="left:465px;top:804px"></div>
+ <div class="a" style="left:170px;top:300px;transform:rotate(-9deg)"><div class="st" id="st">TOO LATE</div></div><div class="a" style="left:1480px;top:960px;transform:rotate(6deg)"><div class="yn" id="yn">the one</div></div></div></div>
+<div id="top"><div class="f" style="background:linear-gradient(#0000 70%,#000c)"></div><div class="c lb" id="a">plan their week</div><div class="c lb" id="b">backwards</div><div class="c lb" id="c">mine on Friday</div><div class="c lb" id="d">one big thing</div><div class="c lb" id="f">your mornings</div></div>
+</div>
+<script>
+{
+// ---- CHANGE THESE FOUR FOR YOUR CLIP ----
+const W={most:.2,people:.48,plan:.92,their:1.1,week:1.32,backwards:1.74,so:2.62,i:2.76,plan2:3.14,mine:3.4,on:3.92,friday:4.14,pick:4.86,one:5.12,big:5.4,thing:5.76,guard:7.01,your:7.4,mornings:7.5}; // the second each word starts
+const CUT=[0,2.54,4.75,6.92],L=2/24;  // the second each sentence starts. L = graphics land 2 frames before the word
+const HEAD=[[613,165],[514,165],[740,165],[740,165]],HAIR=[70,60,60,66];  // per sentence: middle of the face [x,y] and top of the hair (y), with the clip scaled to 720 high
+const CW=1280,ROOM=140;  // clip width when it is 720 high (1280 for 16:9, 405 for 9:16). ROOM = extra rows above the frame in our sample clip, 0 for yours
+// ---- helpers ----
+const tl=gsap.timeline({paused:true}),R=document.getElementById('root'),DUR=+R.dataset.duration,P=true;
+const FW=P?720:1280,FH=P?1280:720,B=P?1280/720:1;           // frame, and base scale of the 1280x720 plate
+const gap=()=>P?(K.top?52:44):(K.left?58:34);   // plate rows above the old frame, top of the hair per take, clear space above it: 8% of a side or half window
+const $=s=>document.querySelectorAll(s);
+const K={top:0,left:0,free:false,freeX:false,
+ // camera: from t to e, put the head of take n at (x,y) with zoom z, with a slow push. The hair always keeps gap() px of clear space under the window top
+ // (K.top). A cut-out with a K.top stands in front of graphics, so K.top only caps it and the window is the frame itself.
+ shot(t,e,n,x,y,z,push=1.035,sel='.cam'){const s=B*z,over=sel==='.cut'&&K.top>0,win=over?0:K.top,g=gap(),f=k=>{const S=s*k,cap=over?K.top:win+ROOM*S;return{scale:S,x:Math.min(K.left,Math.max(K.freeX?-9999:FW-CW*S,x-HEAD[n][0]*S)),y:Math.max(win+g+HAIR[n]*S,Math.min(cap,Math.max(K.free?-9999:FH-720*S,y-HEAD[n][1]*S)))}};
+  tl.fromTo(sel,f(1),{...f(push),duration:e-t-.001,ease:'none',immediateRender:t===0},t)},
+ on(s,a,b=DUR+1){if(a-L>0)tl.set(s,{opacity:0},0);tl.set(s,{opacity:1},Math.max(0,a-L));if(b<DUR)tl.set(s,{opacity:0},b)},   // hard cut on and off
+ pop(s,t,o={}){tl.fromTo(s,{opacity:0,y:o.y??18,scale:o.s??1},{opacity:1,y:0,scale:1,duration:o.d??.28,ease:o.e??'power3.out',stagger:o.g??0},Math.max(0,t-L))},
+ to(s,v,t){tl.to(s,v,t)},
+ draw(s,t,d=.5){$(s).forEach(p=>{p.setAttribute('pathLength',1);p.style.strokeDasharray='1 1'});tl.fromTo(s,{strokeDashoffset:1},{strokeDashoffset:0,duration:d,ease:'power2.inOut'},t);if(t>0)tl.set(s,{opacity:0},0);tl.set(s,{opacity:1},t)},
+ // speaker in a circle: head of take n at (x,y), circle radius r, zoom z. The zoom is held back so the hair stays inside
+ pip(t,n,x,y,r,z,sel='.cam'){const[hx,hy]=HEAD[n];z=Math.min(z,(r-10)/(hy+30+HAIR[n]));tl.set(sel,{x:x-hx*z,y:y-(hy+30)*z,scale:z,clipPath:`circle(${r/z}px at ${hx}px ${hy+30}px)`},t)},
+ // speaker in an upright rounded panel at (x,y), size w x h, corner r. Zoom follows the height, the hair stays clear of the top edge
+ box(t,n,x,y,w,h,r=24,sel='.cam',z=h/560){tl.set(sel,K.boxv(n,x,y,w,h,r,z),t)},
+ boxv(n,x,y,w,h,r=24,z=h/560){const hx=HEAD[n][0],cx=x+w/2-hx*z,cy=Math.min(y+ROOM*z,y+h*.08+HAIR[n]*z);return{x:cx,y:cy,scale:z,clipPath:`inset(${(y-cy)/z}px ${CW-(x+w-cx)/z}px ${720-(y+h-cy)/z}px ${(x-cx)/z}px round ${r/z}px)`}},
+ // the full face shrinks into that panel (back=true: the panel grows back to the full face)
+ shrink(t,d,n,b,back){const F={x:0,y:gap()+HAIR[n],scale:1,clipPath:'inset(-140px 0px 0px 0px round 0px)'},V=K.boxv(n,...b),[p,q]=back?[V,F]:[F,V];if(!back)tl.set('.cam',p,0);tl.fromTo('.cam',p,{...q,duration:d,ease:'power3.inOut',immediateRender:false},t)},
+ // draw every line of a doodle, one after the other
+ doodle(s,t,d=.3,g=.07){[...$(s)].forEach((p,i)=>{p.id=p.id||'dd'+(K.n=(K.n||0)+1);K.draw('#'+p.id,t+i*g,d)})},
+ write(s,t,d=.5){tl.fromTo(s,{clipPath:'inset(-20% 100% -20% -5%)'},{clipPath:'inset(-20% -5% -20% -5%)',duration:d,ease:'none'},Math.max(0,t-L))},   // text appears left to right, like handwriting
+ caps(list,cls){const h=document.getElementById('cap');list.forEach(([x,a,b],i)=>{const e=document.createElement('div');e.className='c '+cls;e.id='cp'+i;e.innerHTML=x;h.append(e);K.on('#cp'+i,a,b)})},
+ // hard cut: on and off exactly at a and b, no lead, so two pages never overlap
+ cut(s,a,b=DUR+1){K.on(s,a+L,b)},
+ // page camera: move layer s so that page point (x,y) sits at frame point (cx,cy), zoom z
+ page(s,t,d,x,y,z,o={}){tl.set(s,{transformOrigin:'0 0'},0);const v={x:(o.cx??FW/2)-x*z,y:(o.cy??FH/2)-y*z,scale:z};if(d<=0)tl.set(s,v,t);else tl.to(s,{...v,duration:d,ease:o.e??'power3.inOut'},t)},
+ // type and delete: goes from text a to text b, keeping the letters they share at the start. Returns the end time
+ type(s,t,a,b,per=.04){let n=0;while(n<a.length&&n<b.length&&a[n]===b[n])n++;const f=[];for(let i=a.length-1;i>=n;i--)f.push(a.slice(0,i));for(let i=n+1;i<=b.length;i++)f.push(b.slice(0,i));f.forEach((x,i)=>tl.set(s,{textContent:x||'\u200b'},t+i*per));return t+f.length*per},
+ // draw a path with something riding on its tip (a pen, a dot). off = [dx,dy]
+ ride(p,s,t,d,off=[0,0],ease=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2){const e=document.querySelector(p),N=e.getTotalLength(),n=Math.max(1,Math.round(d*24));e.style.strokeDasharray=N+' '+(N+9);tl.set(p,{strokeDashoffset:N,opacity:0},0);tl.set(p,{opacity:1},t);for(let i=0;i<=n;i++){const u=ease(i/n),q=e.getPointAtLength(N*u);tl.set(p,{strokeDashoffset:N*(1-u)},t+i/24);if(s)tl.set(s,{x:q.x+off[0],y:q.y+off[1]},t+i/24)}},
+ // land hard: big to size in a few frames
+ slam(s,t,from=1.5,d=.13){tl.fromTo(s,{scale:from},{scale:1,duration:d,ease:'power4.out',immediateRender:false},Math.max(0,t-L))},
+ // knock a layer: short decaying shake
+ knock(s,t,n=10){[[-n,n*.5],[n*.7,-n*.4],[-n*.4,n*.2],[0,0]].forEach(([x,y],i)=>tl.set(s,{x,y},t+i/24))},
+ // pictures that keep playing inside a frame: strip of 24 frames, 12 a second
+ live(sel,a,b){$(sel).forEach(e=>{const u=e.firstElementChild;u.style.backgroundImage=`url(assets/sp-${e.dataset.l}.jpg)`;for(let i=0;a+i/12<b;i++){const f=Math.min(23,i);tl.set(u,{backgroundPosition:`${f%6*20}% ${Math.floor(f/6)*100/3}%`},a+i/12)}})},
+ hold(){tl.set({}, {}, DUR);window.__timelines=window.__timelines||{};window.__timelines.main=tl}
+};
+// ---- put your clip on the stage ----
+const stage=document.getElementById('stage'),clip=document.getElementById('clip').parentNode;
+clip.className='off';  // this style does not use the plain clip
+document.querySelectorAll('.cam').forEach(e=>e.style.width=CW+'px');document.querySelectorAll('.cam video').forEach(v=>{v.style.top=-ROOM+'px';v.style.width=CW+'px';v.style.height=720+ROOM+'px'});
+// ---- the moves of this style ----
+const cg=document.getElementById('cg');cg.innerHTML=['M','T','W','T','F','S','S'].map(x=>`<b style="font-weight:700;color:#aaa">${x}</b>`).join('')+[...Array(28)].map((_,i)=>`<span>${i+1}</span>`).join('');
+K.top=640;for(const[t,e,n]of[[0,2.54,0],[2.54,4.75,1],[4.75,9.3,2]])K.shot(t,e,n,360,790,.66,1.02,'.cut');
+const cam=(t,d,x,y,z,e)=>K.page('#wl',t,d,x,y,z,{cy:372,e}),C=[[400,300],[1250,236],[1420,976],[480,1010]];
+// the camera never parks: it creeps in on each piece, then follows the string to the next one
+cam(0,0,400,300,1.25);cam(0.001,.5,400,300,1,'power3.out');cam(.5,1.9,400,300,1.08,'none');
+cam(2.42,.58,...C[1],1);cam(3.0,1.6,...C[1],1.1,'none');cam(4.6,.56,...C[2],1);cam(5.16,1.6,...C[2],1.08,'none');cam(6.78,.56,...C[3],1);cam(7.34,.8,...C[3],1.06,'none');
+[['#h1',2.42],['#h2',4.6],['#h3',6.78]].forEach(([s,t])=>K.draw(s,t,.52));
+// each piece swings on its pin when the string pulls it
+['#e1','#e2','#e3','#e4'].forEach((s,i)=>{const r=[-2,1.5,-1.5,2][i];tl.set(s,{rotation:r},0);tl.to(s,{keyframes:{rotation:[r,r+5,r-3,r+1,r]},duration:.9,ease:'sine.inOut'},[.05,2.86,5.02,7.2][i])});
+tl.set('#st',{opacity:0},0);tl.set('#st',{opacity:1},W.backwards-L);K.slam('#st',W.backwards,2.1);K.draw('#ci',W.friday-.05,.45);tl.set('#yn',{opacity:0},0);tl.set('#yn',{opacity:1},W.big-L);K.slam('#yn',W.big,1.8);K.draw('#c4',W.mornings-.05,.45);
+// last look: back out until the whole wall makes sense
+cam(8.16,.95,930,640,.4,'power3.inOut');
+K.on('#a',W.plan,W.backwards-L);K.on('#b',W.backwards,2.54);K.on('#c',W.mine,4.75);K.on('#d',W.one,6.92);K.on('#f',W.your);K.hold();
+}
+</script>

@@ -1,0 +1,102 @@
+<!--{"size": "wide", "seconds": 9.2, "start": 0}-->
+<!-- Shrink And Build. The scene is drawn at 1280 x 720 and scaled 1.5 times. The moves are in the last block of the script -->
+<style>
+@font-face{font-family:Fraunces;src:url(assets/fraunces.ttf);font-weight:100 900}
+#stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform:scale(1.5);transform-origin:0 0;overflow:hidden;color:#fff;-webkit-font-smoothing:antialiased}
+.cam{inset:auto;left:0;top:0;width:1280px;height:720px;transform-origin:0 0}.cam video{inset:auto;left:0;object-fit:fill}.off{display:none}
+.br{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 0}
+#g,.f{position:absolute;inset:0}#g{z-index:5}
+.a{position:absolute}.c{position:absolute;left:0;right:0;text-align:center}
+svg{position:absolute;overflow:visible}b,strong{font-weight:inherit}
+</style>
+<div id="stage">
+<style>
+/* Shrink And Build: the full face shrinks into a panel, and the page builds itself in the space it leaves */
+#root{background:#f9f7f4}.cam{z-index:8}#ring{position:absolute;z-index:9;left:1006px;top:150px;width:220px;height:400px;border-radius:26px;border:4px solid #c9c2ea;box-shadow:0 18px 44px #5b4b3a33}
+#g{color:#33302e}.t{font:700 46px/1.05 Fraunces;font-variation-settings:"SOFT" 100,"opsz" 60,"WONK" 0;letter-spacing:-.015em}.t i,.h i{font-style:normal;color:#e0764e}.h{font:700 78px/1.04 Fraunces;font-variation-settings:"SOFT" 100,"opsz" 80,"WONK" 0;letter-spacing:-.02em;white-space:nowrap}
+.w{background:#fff;border-radius:20px;box-shadow:0 14px 40px #5b4b3a22}.tag{display:inline-block;border-radius:9px;padding:7px 13px;font:600 23px/1 Inter;color:#1f1c1a;letter-spacing:-.01em}.n{width:78px;height:78px;border-radius:50%;font:700 46px/74px Fraunces;text-align:center;color:#1f1c1a}
+.p{font:600 25px/1.2 Inter;letter-spacing:-.02em;color:#6b6561}.r{height:15px;border-radius:8px;background:#efebe7}</style>
+<div id="g"><svg width="1280" height="720"><path d="M-40 760C260 740 400 600 560 520S1010 400 1120 250 1230 40 1260-40H1500V330C1330 400 1230 520 1090 560S760 640 640 800Z" fill="#efe8e3"/></svg>
+<div id="s1" class="f"><div class="a w t" id="a0" style="left:330px;top:74px;padding:18px 30px">The <i>usual</i> way</div>
+<div class="a w" id="a1" style="left:84px;top:226px;width:360px;height:300px;padding:26px"><span class="tag" style="background:#e0764e">Monday, 8am</span><div class="t" style="margin:18px 0 20px">Plan the week</div><div class="r" style="width:300px"></div><div class="r" style="width:240px;margin-top:14px"></div><div class="r" style="width:270px;margin-top:14px"></div></div>
+<svg id="ar" width="110" height="40" style="left:462px;top:356px" fill="none" stroke="#33302e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20h74" stroke-dasharray="14 13"/><path d="M76 4l20 16-20 16"/></svg>
+<div class="a w" id="a2" style="left:588px;top:226px;width:360px;height:300px;padding:26px"><span class="tag" style="background:#8d7fd6">Monday, 9am</span><div class="t" style="margin:18px 0 0">Already behind</div><div class="a" style="left:26px;bottom:26px;display:flex;gap:14px;align-items:end"><b class="bar" style="height:86px;background:#e0764e"></b><b class="bar" style="height:66px;background:#eeb59b"></b><b class="bar" style="height:48px;background:#eeb59b"></b><b class="bar" style="height:34px;background:#f3d3c4"></b><b class="bar" style="height:18px;background:#f3d3c4"></b></div></div></div>
+<div id="s2" class="f"><div class="a w t" id="b0" style="left:314px;top:74px;padding:18px 30px">The <i>Friday</i> way</div>
+<div class="a p" style="left:104px;top:170px">Calm</div><div class="a p" style="left:836px;top:592px">Your week</div><svg width="1280" height="720" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M110 216V576H950" stroke="#33302e" stroke-width="5"/><path id="lo" d="M130 400C260 400 320 520 440 520S620 470 720 520 860 540 920 536" stroke="#e0764e"/><path id="lg" d="M130 400C260 400 330 350 440 330S640 290 740 240 880 210 920 206" stroke="#58b8e6"/></svg>
+<div class="a" id="k1" style="left:640px;top:440px"><span class="tag" style="background:#e0764e">Monday plan</span></div><div class="a" id="k2" style="left:560px;top:214px"><span class="tag" style="background:#58b8e6">Friday plan</span></div></div>
+<div id="s3" class="f"><div class="a n" style="left:80px;top:84px;background:#58b8e6">1</div><div class="a h" style="left:182px;top:78px">Give the week<br>one <i>big</i> thing</div><div class="a w" id="c1" style="left:84px;top:310px;width:840px;height:290px;padding:26px"><span class="tag" style="background:#6fbf8b">This week</span><div class="a" id="c2" style="z-index:2;left:26px;top:178px;width:786px;height:40px;border-radius:12px;background:#f1edea;color:#1f1c1a;overflow:hidden"><div class="a t" id="lt" style="left:18px;top:4px;font-size:28px;white-space:nowrap">Launch page</div></div><div class="a sm" style="left:26px;top:82px;width:786px;height:40px"><b class="p" style="position:absolute;left:18px;top:5px">Emails</b></div><div class="a sm" style="left:26px;top:130px;width:786px;height:40px"><b class="p" style="position:absolute;left:18px;top:5px">Calls</b></div><div class="a sm" style="left:26px;top:226px;width:786px;height:40px"><b class="p" style="position:absolute;left:18px;top:5px">Files</b></div></div></div>
+<div id="s4" class="f"><div class="a n" style="left:80px;top:84px;background:#8d7fd6">2</div><div class="a h" style="left:182px;top:78px">Keep <i>mornings</i><br>for that thing</div><div id="dy"></div></div></div><div id="ring"></div>
+<style>.bar{width:46px;border-radius:9px;display:block}.sm{width:264px;height:48px;border-radius:12px;background:#f1edea}.d{top:310px;width:156px;height:290px;border-radius:18px;padding:18px;background:#fff;box-shadow:0 14px 40px #5b4b3a22}.gm{left:14px;right:14px;top:66px;height:104px;border-radius:12px;background:#6fbf8b;color:#1f1c1a;font:600 23px/1.15 Inter;padding:14px;letter-spacing:-.02em}.gr{left:14px;right:14px;top:66px;height:90px;border-radius:12px;background:#f1edea}</style>
+</div>
+<script>
+{
+// ---- CHANGE THESE FOUR FOR YOUR CLIP ----
+const W={most:.2,people:.48,plan:.92,their:1.1,week:1.32,backwards:1.74,so:2.62,i:2.76,plan2:3.14,mine:3.4,on:3.92,friday:4.14,pick:4.86,one:5.12,big:5.4,thing:5.76,guard:7.01,your:7.4,mornings:7.5}; // the second each word starts
+const CUT=[0,2.54,4.75,6.92],L=2/24;  // the second each sentence starts. L = graphics land 2 frames before the word
+const HEAD=[[613,165],[514,165],[740,165],[740,165]],HAIR=[70,60,60,66];  // per sentence: middle of the face [x,y] and top of the hair (y), with the clip scaled to 720 high
+const CW=1280,ROOM=140;  // clip width when it is 720 high (1280 for 16:9, 405 for 9:16). ROOM = extra rows above the frame in our sample clip, 0 for yours
+// ---- helpers ----
+const tl=gsap.timeline({paused:true}),R=document.getElementById('root'),DUR=+R.dataset.duration,P=false;
+const FW=P?720:1280,FH=P?1280:720,B=P?1280/720:1;           // frame, and base scale of the 1280x720 plate
+const gap=()=>P?(K.top?52:44):(K.left?58:34);   // plate rows above the old frame, top of the hair per take, clear space above it: 8% of a side or half window
+const $=s=>document.querySelectorAll(s);
+const K={top:0,left:0,free:false,freeX:false,
+ // camera: from t to e, put the head of take n at (x,y) with zoom z, with a slow push. The hair always keeps gap() px of clear space under the window top
+ // (K.top). A cut-out with a K.top stands in front of graphics, so K.top only caps it and the window is the frame itself.
+ shot(t,e,n,x,y,z,push=1.035,sel='.cam'){const s=B*z,over=sel==='.cut'&&K.top>0,win=over?0:K.top,g=gap(),f=k=>{const S=s*k,cap=over?K.top:win+ROOM*S;return{scale:S,x:Math.min(K.left,Math.max(K.freeX?-9999:FW-CW*S,x-HEAD[n][0]*S)),y:Math.max(win+g+HAIR[n]*S,Math.min(cap,Math.max(K.free?-9999:FH-720*S,y-HEAD[n][1]*S)))}};
+  tl.fromTo(sel,f(1),{...f(push),duration:e-t-.001,ease:'none',immediateRender:t===0},t)},
+ on(s,a,b=DUR+1){if(a-L>0)tl.set(s,{opacity:0},0);tl.set(s,{opacity:1},Math.max(0,a-L));if(b<DUR)tl.set(s,{opacity:0},b)},   // hard cut on and off
+ pop(s,t,o={}){tl.fromTo(s,{opacity:0,y:o.y??18,scale:o.s??1},{opacity:1,y:0,scale:1,duration:o.d??.28,ease:o.e??'power3.out',stagger:o.g??0},Math.max(0,t-L))},
+ to(s,v,t){tl.to(s,v,t)},
+ draw(s,t,d=.5){$(s).forEach(p=>{p.setAttribute('pathLength',1);p.style.strokeDasharray='1 1'});tl.fromTo(s,{strokeDashoffset:1},{strokeDashoffset:0,duration:d,ease:'power2.inOut'},t);if(t>0)tl.set(s,{opacity:0},0);tl.set(s,{opacity:1},t)},
+ // speaker in a circle: head of take n at (x,y), circle radius r, zoom z. The zoom is held back so the hair stays inside
+ pip(t,n,x,y,r,z,sel='.cam'){const[hx,hy]=HEAD[n];z=Math.min(z,(r-10)/(hy+30+HAIR[n]));tl.set(sel,{x:x-hx*z,y:y-(hy+30)*z,scale:z,clipPath:`circle(${r/z}px at ${hx}px ${hy+30}px)`},t)},
+ // speaker in an upright rounded panel at (x,y), size w x h, corner r. Zoom follows the height, the hair stays clear of the top edge
+ box(t,n,x,y,w,h,r=24,sel='.cam',z=h/560){tl.set(sel,K.boxv(n,x,y,w,h,r,z),t)},
+ boxv(n,x,y,w,h,r=24,z=h/560){const hx=HEAD[n][0],cx=x+w/2-hx*z,cy=Math.min(y+ROOM*z,y+h*.08+HAIR[n]*z);return{x:cx,y:cy,scale:z,clipPath:`inset(${(y-cy)/z}px ${CW-(x+w-cx)/z}px ${720-(y+h-cy)/z}px ${(x-cx)/z}px round ${r/z}px)`}},
+ // the full face shrinks into that panel (back=true: the panel grows back to the full face)
+ shrink(t,d,n,b,back){const F={x:0,y:gap()+HAIR[n],scale:1,clipPath:'inset(-140px 0px 0px 0px round 0px)'},V=K.boxv(n,...b),[p,q]=back?[V,F]:[F,V];if(!back)tl.set('.cam',p,0);tl.fromTo('.cam',p,{...q,duration:d,ease:'power3.inOut',immediateRender:false},t)},
+ // draw every line of a doodle, one after the other
+ doodle(s,t,d=.3,g=.07){[...$(s)].forEach((p,i)=>{p.id=p.id||'dd'+(K.n=(K.n||0)+1);K.draw('#'+p.id,t+i*g,d)})},
+ write(s,t,d=.5){tl.fromTo(s,{clipPath:'inset(-20% 100% -20% -5%)'},{clipPath:'inset(-20% -5% -20% -5%)',duration:d,ease:'none'},Math.max(0,t-L))},   // text appears left to right, like handwriting
+ caps(list,cls){const h=document.getElementById('cap');list.forEach(([x,a,b],i)=>{const e=document.createElement('div');e.className='c '+cls;e.id='cp'+i;e.innerHTML=x;h.append(e);K.on('#cp'+i,a,b)})},
+ // hard cut: on and off exactly at a and b, no lead, so two pages never overlap
+ cut(s,a,b=DUR+1){K.on(s,a+L,b)},
+ // page camera: move layer s so that page point (x,y) sits at frame point (cx,cy), zoom z
+ page(s,t,d,x,y,z,o={}){tl.set(s,{transformOrigin:'0 0'},0);const v={x:(o.cx??FW/2)-x*z,y:(o.cy??FH/2)-y*z,scale:z};if(d<=0)tl.set(s,v,t);else tl.to(s,{...v,duration:d,ease:o.e??'power3.inOut'},t)},
+ // type and delete: goes from text a to text b, keeping the letters they share at the start. Returns the end time
+ type(s,t,a,b,per=.04){let n=0;while(n<a.length&&n<b.length&&a[n]===b[n])n++;const f=[];for(let i=a.length-1;i>=n;i--)f.push(a.slice(0,i));for(let i=n+1;i<=b.length;i++)f.push(b.slice(0,i));f.forEach((x,i)=>tl.set(s,{textContent:x||'\u200b'},t+i*per));return t+f.length*per},
+ // draw a path with something riding on its tip (a pen, a dot). off = [dx,dy]
+ ride(p,s,t,d,off=[0,0],ease=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2){const e=document.querySelector(p),N=e.getTotalLength(),n=Math.max(1,Math.round(d*24));e.style.strokeDasharray=N+' '+(N+9);tl.set(p,{strokeDashoffset:N,opacity:0},0);tl.set(p,{opacity:1},t);for(let i=0;i<=n;i++){const u=ease(i/n),q=e.getPointAtLength(N*u);tl.set(p,{strokeDashoffset:N*(1-u)},t+i/24);if(s)tl.set(s,{x:q.x+off[0],y:q.y+off[1]},t+i/24)}},
+ // land hard: big to size in a few frames
+ slam(s,t,from=1.5,d=.13){tl.fromTo(s,{scale:from},{scale:1,duration:d,ease:'power4.out',immediateRender:false},Math.max(0,t-L))},
+ // knock a layer: short decaying shake
+ knock(s,t,n=10){[[-n,n*.5],[n*.7,-n*.4],[-n*.4,n*.2],[0,0]].forEach(([x,y],i)=>tl.set(s,{x,y},t+i/24))},
+ // pictures that keep playing inside a frame: strip of 24 frames, 12 a second
+ live(sel,a,b){$(sel).forEach(e=>{const u=e.firstElementChild;u.style.backgroundImage=`url(assets/sp-${e.dataset.l}.jpg)`;for(let i=0;a+i/12<b;i++){const f=Math.min(23,i);tl.set(u,{backgroundPosition:`${f%6*20}% ${Math.floor(f/6)*100/3}%`},a+i/12)}})},
+ hold(){tl.set({}, {}, DUR);window.__timelines=window.__timelines||{};window.__timelines.main=tl}
+};
+// ---- put your clip on the stage ----
+const stage=document.getElementById('stage'),clip=document.getElementById('clip').parentNode;
+stage.prepend(clip);
+document.querySelectorAll('.cam').forEach(e=>e.style.width=CW+'px');document.querySelectorAll('.cam video').forEach(v=>{v.style.top=-ROOM+'px';v.style.width=CW+'px';v.style.height=720+ROOM+'px'});
+// ---- the moves of this style ----
+document.getElementById('dy').innerHTML=['Mon','Tue','Wed','Thu','Fri'].map((d,i)=>`<div class="a d" id="d${i}" style="left:${84+i*171}px"><div class="p">${d}</div><div class="a gr"></div><div class="a gm" id="m${i}">No calls</div></div>`).join('');
+const PN=[1008,152,216,396],pp=(s,t)=>K.pop(s,t,{y:14,s:.9,d:.32,e:'back.out(1.7)'}),go=(s,v,t,d=.5)=>tl.to(s,{...v,duration:d,ease:'power3.inOut'},t);
+// 1. the full face shrinks into the panel, and the empty page is already behind it
+K.shrink(.3,.55,0,PN);tl.set('#ring',{opacity:0},0);tl.to('#ring',{opacity:1,duration:.12},.8);K.box(2.54,1,...PN);K.box(4.75,2,...PN);
+// pages push each other up, like one long sheet
+const page=(s,a,b)=>{if(a>0){tl.set(s,{y:720},0);go(s,{y:0},a-.1)}if(b)go(s,{y:-720},b-.1)};page('#s1',0,2.54);page('#s2',2.54,4.75);page('#s3',4.75,6.92);page('#s4',6.92);
+pp('#a0',.62);pp('#a1',.84);K.write('#ar',1.06,.2);pp('#a2',1.2);$('.bar').forEach((b,i)=>{b.id='br'+i;tl.fromTo('#br'+i,{scaleY:0,transformOrigin:'50% 100%'},{scaleY:1,duration:.22,ease:'power2.out'},1.32+i*.05)});
+// "backwards": the two cards change places, one over the other, and the arrow turns round
+[['#a2',-504,46,-3],['#a1',504,-46,3]].forEach(([s,x,y,r])=>{go(s,{x},1.72);tl.to(s,{keyframes:{y:[0,y,0],rotation:[0,r,0]},duration:.5,ease:'power1.inOut'},1.72)});go('#ar',{rotation:180},1.74,.44);
+// 2. two plans race, then the Friday line is the one that pulls away
+pp('#b0',2.8);K.draw('#lo',2.98,.6);pp('#k1',3.4);K.draw('#lg',3.84,.5);pp('#k2',4.2);tl.to('#lo,#k1',{opacity:.3,duration:.3},4.3);tl.to('#lg',{attr:{'stroke-width':13},duration:.3},4.3);
+// 3. one line of the list jumps out and becomes the big card, the others step aside
+pp('#c1',4.98);$('.sm').forEach((b,i)=>{b.id='sm'+i;tl.to('#sm'+i,{left:548,top:84+i*64,width:264,height:48,duration:.45,ease:'power3.inOut'},5.34+i*.04)});tl.to('#c2',{left:26,top:84,width:500,height:176,borderRadius:16,backgroundColor:'#e0764e',duration:.5,ease:'back.out(1.3)'},5.36);tl.to('#lt',{left:26,top:56,fontSize:60,duration:.5,ease:'power3.inOut'},5.36);tl.to('#c2',{scale:1.04,duration:.9,ease:'sine.inOut'},5.9);tl.to('.sm',{opacity:.5,duration:.6},5.9);
+// 4. the morning card pushes the old one down, day by day
+[0,1,2,3,4].forEach(i=>{pp('#d'+i,7.02+i*.06);const t=W.mornings+.08+i*.12;tl.to(`#d${i} .gr`,{y:118,duration:.24,ease:'power3.out'},t);tl.fromTo('#m'+i,{y:-60,opacity:0},{y:0,opacity:1,duration:.24,ease:'power3.out'},t)});
+// the panel grows back to the full face
+tl.to('#ring',{opacity:0,duration:.06},8.6);K.shrink(8.62,.5,2,PN,true);K.hold();
+}
+</script>

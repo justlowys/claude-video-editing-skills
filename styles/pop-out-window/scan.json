@@ -1,0 +1,84 @@
+{
+ "video": "example.mp4",
+ "size": [
+  720,
+  1280
+ ],
+ "fps": 24.0,
+ "from": 0,
+ "all": {
+  "seconds": 9.25,
+  "shots": 3,
+  "typical_shot": 2.29,
+  "longest_shot": 4.75,
+  "still_share": 0.36,
+  "longest_still": 1.25,
+  "moves_per_10s": 10.8
+ },
+ "shots": [
+  {
+   "start": 0.0,
+   "seconds": 4.75
+  },
+  {
+   "start": 4.75,
+   "seconds": 2.21
+  },
+  {
+   "start": 6.96,
+   "seconds": 2.29
+  }
+ ],
+ "moves": [
+  {
+   "start": 0.04,
+   "seconds": 0.21,
+   "size": 9.2
+  },
+  {
+   "start": 1.71,
+   "seconds": 0.08,
+   "size": 3.4
+  },
+  {
+   "start": 2.54,
+   "seconds": 0.21,
+   "size": 20.5
+  },
+  {
+   "start": 4.04,
+   "seconds": 0.12,
+   "size": 2.7
+  },
+  {
+   "start": 5.04,
+   "seconds": 0.62,
+   "size": 7.8
+  },
+  {
+   "start": 5.71,
+   "seconds": 0.54,
+   "size": 3.7
+  },
+  {
+   "start": 6.83,
+   "seconds": 0.08,
+   "size": 2.6
+  },
+  {
+   "start": 7.04,
+   "seconds": 0.25,
+   "size": 4.1
+  },
+  {
+   "start": 7.33,
+   "seconds": 0.08,
+   "size": 2.9
+  },
+  {
+   "start": 7.5,
+   "seconds": 0.08,
+   "size": 2.4
+  }
+ ]
+}

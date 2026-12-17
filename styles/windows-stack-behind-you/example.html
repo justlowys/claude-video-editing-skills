@@ -1,0 +1,92 @@
+<!--{"size": "tall", "seconds": 9.2, "start": 0}-->
+<!-- Windows Stack Behind You. The scene is drawn at 720 x 1280 and scaled 1.5 times. The moves are in the last block of the script -->
+<style>
+#stage{position:absolute;left:0;top:0;width:720px;height:1280px;transform:scale(1.5);transform-origin:0 0;overflow:hidden;color:#fff;-webkit-font-smoothing:antialiased}
+.cam{inset:auto;left:0;top:0;width:1280px;height:720px;transform-origin:0 0}.cam video{inset:auto;left:0;object-fit:fill}.off{display:none}
+.br{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 0}
+#g,.f{position:absolute;inset:0}#g{z-index:5}
+.a{position:absolute}.c{position:absolute;left:0;right:0;text-align:center}
+svg{position:absolute;overflow:visible}b,strong{font-weight:inherit}
+</style>
+<div id="stage">
+<img class="br" src="assets/room-slate.jpg" alt="" style="object-position:30% 50%">
+<!-- your speaker with the background removed. Make it from your clip, see STYLE.md -->
+<div class="cam cut" style="z-index:6"><video id="cutv" class="clip" data-start="0" data-duration="9.2" data-track-index="2" src="assets/speaker-cut.webm" muted playsinline></video></div>
+<style>
+/* Windows Stack Behind Him: every point opens a window behind his head and pushes the last one back */
+.no{left:60px;top:300px;width:420px;height:92px;border-radius:22px;background:#fff;color:#16181c;box-shadow:0 24px 50px #0009;font:600 32px/92px Inter;letter-spacing:-.03em;padding-left:88px}.no:before{content:"";position:absolute;left:20px;top:22px;width:48px;height:48px;border-radius:13px;background:#e0574a}.rr{left:28px;right:28px;height:50px;border-radius:13px;background:#f1f2f4;color:#7a7f88;font:600 26px/50px Inter;padding-left:20px}
+#mid{z-index:5}#top{position:absolute;inset:0;z-index:7}.win{position:absolute;left:30px;top:150px;width:660px;height:480px;border-radius:26px;background:#fff;color:#16181c;box-shadow:0 40px 80px #000a;overflow:hidden}.win h4{font:700 34px Inter;letter-spacing:-.03em;padding:24px 28px}
+.gd{position:absolute;left:20px;right:20px;top:88px;bottom:20px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.gd div{background:#f1f2f4;border-radius:12px;padding:12px;font:600 24px Inter;color:#7a7f88;position:relative}.gd u{position:absolute;left:8px;right:8px;border-radius:9px;text-decoration:none;color:#fff;font:600 20px Inter;padding:8px}
+.gd div:has(.bd){z-index:2}.cp{top:962px;font:600 58px/1 Inter;letter-spacing:-.045em;text-shadow:0 2px 20px #000b}</style>
+<div id="mid" class="f" style="perspective:1400px"><div class="win" id="w"><h4 id="h">This week</h4><div class="gd"><div>Mon<u style="top:52px;height:150px;background:#e0574a" class="bd"></u><u style="top:214px;height:90px;background:#e0574a" class="bd"></u></div><div>Tue<u style="top:80px;height:170px;background:#e0574a" class="bd"></u></div><div>Wed<u style="top:52px;height:100px;background:#e0574a" class="bd"></u></div><div>Thu</div><div>Fri<u style="top:52px;height:250px;background:#2f6fed" id="fr">Plan</u></div></div></div>
+<div class="win" id="w2" style="top:185px;left:30px;width:660px;height:300px"><h4 style="font-size:40px">Today</h4><div class="a rr" id="r0" style="top:92px">Emails</div><div class="a rr" id="r1" style="top:216px">Calls</div><div class="a" id="one" style="left:28px;right:28px;top:154px;height:50px;border-radius:13px;background:#2f6fed;color:#fff;font:700 26px/50px Inter;letter-spacing:-.04em;padding:0 20px;white-space:nowrap">1 big thing</div></div>
+<div class="win" id="w3" style="top:168px;height:330px"><h4 style="font-size:40px">Mornings</h4><div class="a" style="left:28px;right:28px;top:104px;height:180px;border-radius:18px;background:repeating-linear-gradient(135deg,#dfe8fb 0 16px,#eef3fd 16px 32px);color:#2456c4;font:700 46px/180px Inter;letter-spacing:-.04em;text-align:center" id="dn">Do not disturb</div></div><div class="a no" id="n1">Quick call?</div><div class="a no" id="n2">3 new emails</div></div>
+<div id="top"><div class="c cp" id="a">their week</div><div class="c cp" id="b">backwards</div><div class="c cp" id="c">on Friday</div><div class="c cp" id="d">big thing</div><div class="c cp" id="e">your mornings</div></div>
+</div>
+<script>
+{
+// ---- CHANGE THESE FOUR FOR YOUR CLIP ----
+const W={most:.2,people:.48,plan:.92,their:1.1,week:1.32,backwards:1.74,so:2.62,i:2.76,plan2:3.14,mine:3.4,on:3.92,friday:4.14,pick:4.86,one:5.12,big:5.4,thing:5.76,guard:7.01,your:7.4,mornings:7.5}; // the second each word starts
+const CUT=[0,2.54,4.75,6.92],L=2/24;  // the second each sentence starts. L = graphics land 2 frames before the word
+const HEAD=[[613,165],[514,165],[740,165],[740,165]],HAIR=[70,60,60,66];  // per sentence: middle of the face [x,y] and top of the hair (y), with the clip scaled to 720 high
+const CW=1280,ROOM=140;  // clip width when it is 720 high (1280 for 16:9, 405 for 9:16). ROOM = extra rows above the frame in our sample clip, 0 for yours
+// ---- helpers ----
+const tl=gsap.timeline({paused:true}),R=document.getElementById('root'),DUR=+R.dataset.duration,P=true;
+const FW=P?720:1280,FH=P?1280:720,B=P?1280/720:1;           // frame, and base scale of the 1280x720 plate
+const gap=()=>P?(K.top?52:44):(K.left?58:34);   // plate rows above the old frame, top of the hair per take, clear space above it: 8% of a side or half window
+const $=s=>document.querySelectorAll(s);
+const K={top:0,left:0,free:false,freeX:false,
+ // camera: from t to e, put the head of take n at (x,y) with zoom z, with a slow push. The hair always keeps gap() px of clear space under the window top
+ // (K.top). A cut-out with a K.top stands in front of graphics, so K.top only caps it and the window is the frame itself.
+ shot(t,e,n,x,y,z,push=1.035,sel='.cam'){const s=B*z,over=sel==='.cut'&&K.top>0,win=over?0:K.top,g=gap(),f=k=>{const S=s*k,cap=over?K.top:win+ROOM*S;return{scale:S,x:Math.min(K.left,Math.max(K.freeX?-9999:FW-CW*S,x-HEAD[n][0]*S)),y:Math.max(win+g+HAIR[n]*S,Math.min(cap,Math.max(K.free?-9999:FH-720*S,y-HEAD[n][1]*S)))}};
+  tl.fromTo(sel,f(1),{...f(push),duration:e-t-.001,ease:'none',immediateRender:t===0},t)},
+ on(s,a,b=DUR+1){if(a-L>0)tl.set(s,{opacity:0},0);tl.set(s,{opacity:1},Math.max(0,a-L));if(b<DUR)tl.set(s,{opacity:0},b)},   // hard cut on and off
+ pop(s,t,o={}){tl.fromTo(s,{opacity:0,y:o.y??18,scale:o.s??1},{opacity:1,y:0,scale:1,duration:o.d??.28,ease:o.e??'power3.out',stagger:o.g??0},Math.max(0,t-L))},
+ to(s,v,t){tl.to(s,v,t)},
+ draw(s,t,d=.5){$(s).forEach(p=>{p.setAttribute('pathLength',1);p.style.strokeDasharray='1 1'});tl.fromTo(s,{strokeDashoffset:1},{strokeDashoffset:0,duration:d,ease:'power2.inOut'},t);if(t>0)tl.set(s,{opacity:0},0);tl.set(s,{opacity:1},t)},
+ // speaker in a circle: head of take n at (x,y), circle radius r, zoom z. The zoom is held back so the hair stays inside
+ pip(t,n,x,y,r,z,sel='.cam'){const[hx,hy]=HEAD[n];z=Math.min(z,(r-10)/(hy+30+HAIR[n]));tl.set(sel,{x:x-hx*z,y:y-(hy+30)*z,scale:z,clipPath:`circle(${r/z}px at ${hx}px ${hy+30}px)`},t)},
+ // speaker in an upright rounded panel at (x,y), size w x h, corner r. Zoom follows the height, the hair stays clear of the top edge
+ box(t,n,x,y,w,h,r=24,sel='.cam',z=h/560){tl.set(sel,K.boxv(n,x,y,w,h,r,z),t)},
+ boxv(n,x,y,w,h,r=24,z=h/560){const hx=HEAD[n][0],cx=x+w/2-hx*z,cy=Math.min(y+ROOM*z,y+h*.08+HAIR[n]*z);return{x:cx,y:cy,scale:z,clipPath:`inset(${(y-cy)/z}px ${CW-(x+w-cx)/z}px ${720-(y+h-cy)/z}px ${(x-cx)/z}px round ${r/z}px)`}},
+ // the full face shrinks into that panel (back=true: the panel grows back to the full face)
+ shrink(t,d,n,b,back){const F={x:0,y:gap()+HAIR[n],scale:1,clipPath:'inset(-140px 0px 0px 0px round 0px)'},V=K.boxv(n,...b),[p,q]=back?[V,F]:[F,V];if(!back)tl.set('.cam',p,0);tl.fromTo('.cam',p,{...q,duration:d,ease:'power3.inOut',immediateRender:false},t)},
+ // draw every line of a doodle, one after the other
+ doodle(s,t,d=.3,g=.07){[...$(s)].forEach((p,i)=>{p.id=p.id||'dd'+(K.n=(K.n||0)+1);K.draw('#'+p.id,t+i*g,d)})},
+ write(s,t,d=.5){tl.fromTo(s,{clipPath:'inset(-20% 100% -20% -5%)'},{clipPath:'inset(-20% -5% -20% -5%)',duration:d,ease:'none'},Math.max(0,t-L))},   // text appears left to right, like handwriting
+ caps(list,cls){const h=document.getElementById('cap');list.forEach(([x,a,b],i)=>{const e=document.createElement('div');e.className='c '+cls;e.id='cp'+i;e.innerHTML=x;h.append(e);K.on('#cp'+i,a,b)})},
+ // hard cut: on and off exactly at a and b, no lead, so two pages never overlap
+ cut(s,a,b=DUR+1){K.on(s,a+L,b)},
+ // page camera: move layer s so that page point (x,y) sits at frame point (cx,cy), zoom z
+ page(s,t,d,x,y,z,o={}){tl.set(s,{transformOrigin:'0 0'},0);const v={x:(o.cx??FW/2)-x*z,y:(o.cy??FH/2)-y*z,scale:z};if(d<=0)tl.set(s,v,t);else tl.to(s,{...v,duration:d,ease:o.e??'power3.inOut'},t)},
+ // type and delete: goes from text a to text b, keeping the letters they share at the start. Returns the end time
+ type(s,t,a,b,per=.04){let n=0;while(n<a.length&&n<b.length&&a[n]===b[n])n++;const f=[];for(let i=a.length-1;i>=n;i--)f.push(a.slice(0,i));for(let i=n+1;i<=b.length;i++)f.push(b.slice(0,i));f.forEach((x,i)=>tl.set(s,{textContent:x||'\u200b'},t+i*per));return t+f.length*per},
+ // draw a path with something riding on its tip (a pen, a dot). off = [dx,dy]
+ ride(p,s,t,d,off=[0,0],ease=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2){const e=document.querySelector(p),N=e.getTotalLength(),n=Math.max(1,Math.round(d*24));e.style.strokeDasharray=N+' '+(N+9);tl.set(p,{strokeDashoffset:N,opacity:0},0);tl.set(p,{opacity:1},t);for(let i=0;i<=n;i++){const u=ease(i/n),q=e.getPointAtLength(N*u);tl.set(p,{strokeDashoffset:N*(1-u)},t+i/24);if(s)tl.set(s,{x:q.x+off[0],y:q.y+off[1]},t+i/24)}},
+ // land hard: big to size in a few frames
+ slam(s,t,from=1.5,d=.13){tl.fromTo(s,{scale:from},{scale:1,duration:d,ease:'power4.out',immediateRender:false},Math.max(0,t-L))},
+ // knock a layer: short decaying shake
+ knock(s,t,n=10){[[-n,n*.5],[n*.7,-n*.4],[-n*.4,n*.2],[0,0]].forEach(([x,y],i)=>tl.set(s,{x,y},t+i/24))},
+ // pictures that keep playing inside a frame: strip of 24 frames, 12 a second
+ live(sel,a,b){$(sel).forEach(e=>{const u=e.firstElementChild;u.style.backgroundImage=`url(assets/sp-${e.dataset.l}.jpg)`;for(let i=0;a+i/12<b;i++){const f=Math.min(23,i);tl.set(u,{backgroundPosition:`${f%6*20}% ${Math.floor(f/6)*100/3}%`},a+i/12)}})},
+ hold(){tl.set({}, {}, DUR);window.__timelines=window.__timelines||{};window.__timelines.main=tl}
+};
+// ---- put your clip on the stage ----
+const stage=document.getElementById('stage'),clip=document.getElementById('clip').parentNode;
+clip.className='off';  // this style does not use the plain clip
+document.querySelectorAll('.cam').forEach(e=>e.style.width=CW+'px');document.querySelectorAll('.cam video').forEach(v=>{v.style.top=-ROOM+'px';v.style.width=CW+'px';v.style.height=720+ROOM+'px'});
+// ---- the moves of this style ----
+K.top=520;for(const[t,e,n]of[[0,2.54,0],[2.54,4.75,1],[4.75,6.92,2],[6.92,9.3,3]])K.shot(t,e,n,360,700,.74,1.015,'.cut');
+// a new window tips up from behind him, and the one before it steps back
+const win=(s,t)=>{K.on(s,t);tl.fromTo(s,{y:160,rotationX:-34,scale:.84},{y:0,rotationX:0,scale:1,duration:.42,ease:'back.out(1.2)'},Math.max(0,t-L))},back=(s,t,y,k,o)=>tl.to(s,{y,scale:k,filter:`brightness(${o})`,duration:.34,ease:'power3.out'},t-L);
+win('#w',W.people);win('#w2',W.pick);back('#w',W.pick,-62,.9,.62);win('#w3',W.guard);back('#w2',W.guard,-50,.9,.62);back('#w',W.guard,-96,.8,.4);
+tl.fromTo('.bd',{scaleY:0,transformOrigin:'50% 0%'},{scaleY:1,duration:.3,stagger:.08,ease:'power2.out'},W.week-.1);
+// "backwards": the red blocks slide to the other end of the week. Then they fade and one blue block lands on Friday
+[378,378,126,-126].forEach((x,i)=>{$('.bd')[i].id='bd'+i;tl.to('#bd'+i,{x,duration:.46,ease:'power3.inOut'},1.7+i*.03);tl.to('#bd'+i,{opacity:.16,scale:.94,duration:.3},3.1+i*.08)});K.pop('#fr',W.friday,{y:-130,e:'bounce.out',d:.4});tl.to('#w',{scale:1.03,duration:1.2,ease:'sine.inOut'},2.6);
+// "one big thing": one row grows and squeezes the others out of the window
+tl.to('#one',{top:92,height:176,borderRadius:18,duration:.36,ease:'back.out(1.4)'},W.big-L);tl.to('#one',{fontSize:64,lineHeight:'176px',duration:.36,ease:'back.out(1.4)'},W.big-L);tl.to('#r0',{x:-700,duration:.3,ease:'power2.in'},W.big-L);tl.to('#r1',{x:700,duration:.3,ease:'power2.in'},W.big-L);tl.to('#w2',{scale:1.05,duration:1.1,ease:'sine.inOut'},5.8);
+// "guard": notices fly in, hit the striped block, go grey and sink
+tl.fromTo('#dn',{backgroundPosition:'0px 0px'},{backgroundPosition:'90px 0px',duration:2.2,ease:'none'},7.01);[['#n1',7.6],['#n2',8.18]].forEach(([s,t])=>{tl.set(s,{opacity:0},0);tl.set(s,{opacity:1},t);tl.fromTo(s,{x:700,y:-60},{x:90,y:10,duration:.26,ease:'power3.out',immediateRender:false},t);tl.to(s,{filter:'grayscale(1) brightness(.75)',duration:.06},t+.32);tl.to('#w3',{x:-8,duration:.05,yoyo:true,repeat:1},t+.24);tl.to(s,{y:60,scale:.7,opacity:0,duration:.24,ease:'power2.in'},t+.38)});
+K.on('#a',W.their,W.backwards-L);K.on('#b',W.backwards,2.54);K.on('#c',W.on,4.75);K.on('#d',W.big,6.92);K.on('#e',W.your);K.hold();
+}
+</script>

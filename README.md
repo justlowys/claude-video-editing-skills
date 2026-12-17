@@ -66,14 +66,15 @@ The full rules are in `skills/video-edit-rules/SKILL.md`.
 | Folder | What is in it |
 |---|---|
 | `skills/` | One folder per skill. The plugin loads them for you. |
-| `styles/` | Show Every Line with working code, and written recipes for 27 styles. |
+| `styles/` | 27 ready-made styles. Each has its notes (`STYLE.md`) and working code (`example.html`). `RECIPES.md` lists them all. |
+| `sounds/` | Short sounds made by code, and `mix.py` to lay them under the voice. |
 | `motion/` | The shared moves (`motion.js`) and the renderer (`render_edit.py`). |
 | `templates/` | 20 scene templates, the style kit (themes, type, motion), the builder and previews. See `templates/README.md`. |
 | `scripts/` | Check and helper scripts. See `scripts/README.md`. |
 
 ## Notes
 
-- Bring your own footage, music and sound effects. The one sample clip and its pictures are made with AI.
+- Bring your own footage, music and sound effects. The sample clips and their pictures are made with AI, and the short sounds are made by code.
 - Only copy reels you have the right to study. Never republish someone else's edit.
 - Fonts in `templates/kit/fonts/` use open licences. Their licence files sit next to them.
 

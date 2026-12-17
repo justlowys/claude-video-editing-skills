@@ -12,7 +12,8 @@ The goal: the user likes an edit once, and can have it again on any video by say
 ## Where styles live
 
 - **Ready-made styles:** `$KIT/styles/<name>/`. Read only. An update replaces them.
-- **Written recipes for the other ready-made styles:** `$KIT/styles/RECIPES.md`. Build one with `copy-a-style`, steps 4 to 6, then save it.
+- **Short recipes for all ready-made styles:** `$KIT/styles/RECIPES.md`. Use it to choose. Then open the style folder for `STYLE.md` and the working `example.html`.
+- **Sounds:** `$KIT/sounds/`. The style's `sounds.json` lists what plays and when. `mix.py` lays them under the voice.
 - **The user's own styles:** `~/video-styles/<name>/`. Make the folder on first use. These survive updates.
 
 Both use the same files:
