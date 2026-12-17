@@ -49,6 +49,9 @@ def load_audio(video, sr=16000, start=None, dur=None):
     if dur is not None:
         cmd += ["-t", f"{dur:.3f}"]
     cmd += ["-i", video, "-vn", "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"]
+    look = run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index", "-of", "csv=p=0", video])
+    if not look.stdout.strip():
+        die("this file has no sound: %s. Ask for a copy with sound, or work from the pictures only." % video)
     p = run(cmd)
     return np.frombuffer(p.stdout, dtype="float32")
 

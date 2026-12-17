@@ -17,7 +17,7 @@ For a frame-exact copy of one short Reel, use `copy-a-reel`. For the cut, captio
 ## 1. Get two files
 
 - **The model:** a video file. For a long video, take the part the user loves, 30 to 120 seconds. Include the opening.
-- **The footage:** the user's own clip with clean voice.
+- **The footage:** the user's own clip with clean voice. Look at one frame first. If the hair already touches the top edge, no edit can bring it back: say so, and ask for another take or a wider original.
 
 If the user gives only a link, ask for the file, or a screen recording of that part with sound. Do not work around a site's download or robot check.
 Study the model only to learn the method. Never put its footage, voice, music, logo or words in the user's video.
@@ -32,14 +32,16 @@ python "$KIT/scripts/style_scan.py" source/model.mp4 --out work/model
 
 It finds each shot and each move, and makes picture sheets. Open all of them:
 
+- `opening.jpg` shows the first 10 seconds, four frames a second. Start here.
 - `shots.jpg` shows what is on screen, shot by shot.
 - `move-NN.jpg` shows frames 0.125 seconds apart. This is where the editing is. Frames one second apart show only the look.
 
 The tool can miss a cut between two pages of the same colour, and count a flash as a cut. Check its shot list against `shots.jpg` and correct it.
 
-If a move you care about has no sheet, run it again on that part with `--start`, `--length` and `--gap 0.1`.
+A speaker who waves a hand counts as a move too. Those sheets are not editing: skip them. If a move you care about has no sheet, run it again on that part with `--start`, `--length` and `--gap 0.1`.
 
 Get the words: `python "$KIT/scripts/transcribe.py" source/model.mp4 -o work/model-words.json`.
+No sound in the model? Tell the user. Ask for a copy with sound, because the words set off the moves. Without it, copy the pace and the pictures, and say that the trigger words are a guess.
 
 ## 3. Write down the moves
 

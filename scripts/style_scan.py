@@ -7,8 +7,10 @@ Examples:
 
 Writes into --out:
   scan.json      every shot and move with its time, and the totals
-  shots.jpg      one frame from the middle of each shot, with its time
-  move-NN.jpg    frames --gap seconds apart around the biggest moves, so you can see HOW a thing moves
+  opening.jpg    the first 10 seconds, four frames a second. Read this first: it shows the editing in order
+  shots.jpg      one frame from each shot, with its time. A shot over 4 seconds gets one every 3 seconds
+  move-NN.jpg    frames --gap seconds apart around big moves, taken from shots that look different
+A person who waves a hand also counts as a move. Skip those sheets, and use --start for the part you want.
 Frames one second apart show the look. Frames 0.125 seconds apart show the editing.
 """
 import argparse
@@ -30,7 +32,7 @@ def scan(cv2, np, path, start, length):
         cap.set(cv2.CAP_PROP_POS_MSEC, start * 1000)
     w, h = int(cap.get(3)), int(cap.get(4))
     size = (SW, SH) if w >= h else (SH, SW)
-    prev, ph, diff, hist = None, None, [0.0], [0.0]
+    prev, ph, diff, hist, looks = None, None, [0.0], [0.0], []
     while not length or len(diff) / fps < length:
         ok, fr = cap.read()
         if not ok:
@@ -43,8 +45,9 @@ def scan(cv2, np, path, start, length):
             diff.append(float(np.abs(g - prev).mean()))
             hist.append(float(np.abs(hh - ph).sum() / 2))
         prev, ph = g, hh
+        looks.append(hh.astype("float16"))
     cap.release()
-    return fps, w, h, np.array(diff), np.array(hist)
+    return fps, w, h, np.array(diff), np.array(hist), looks
 
 
 def find_cuts(np, diff, hist, fps):
@@ -97,19 +100,42 @@ def find_moves(np, diff, cuts, fps, still):
     return out
 
 
+def pick(np, moves, looks, cuts, fps, offset, want):
+    """The biggest move from each kind of shot first, then from each shot. Without this, a speaker's hands fill every sheet."""
+    used, kinds, shots, rest = [], [], {}, []
+    for m in sorted(moves, key=lambda m: -m["size"]):
+        i = min(len(looks) - 1, max(0, int((m["start"] - offset) * fps)))
+        j = min(len(looks) - 1, i + int(m["seconds"] * fps))
+        pair = [looks[i].astype("float32"), looks[j].astype("float32")]
+        near = [k for k, u in enumerate(used) if all(np.abs(x - y).sum() / 2 < 0.55 for x, y in zip(pair, u))]
+        shot = (near[0] if near else len(used), sum(c <= i for c in cuts))
+        if not near:
+            kinds.append(m)
+            used.append(pair)
+        elif shot not in shots:
+            shots[shot] = m
+        else:
+            rest.append(m)
+        shots.setdefault(shot, m)
+    # kinds seen least come first, so a talking shot that repeats all through the video waits its turn
+    count = [sum(k[0] == n for k in shots) for n in range(len(used))]
+    second = [m for k, m in sorted(shots.items(), key=lambda kv: (count[kv[0][0]], -kv[1]["size"])) if m not in kinds]
+    return sorted((kinds + second + rest)[:want], key=lambda m: m["start"])
+
+
 def label(cv2, im, text):
     cv2.rectangle(im, (0, 0), (14 + 11 * len(text), 24), (0, 0, 0), -1)
     cv2.putText(im, text, (6, 17), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (255, 255, 255), 1, cv2.LINE_AA)
 
 
-def sheet(cv2, np, path, times, out, cols):
+def sheet(cv2, np, path, times, out, cols, scale=1.0):
     cap, ims = cv2.VideoCapture(path), []
     for t in times:
         cap.set(cv2.CAP_PROP_POS_MSEC, max(0, t) * 1000)
         ok, fr = cap.read()
         if not ok:
             continue
-        w = 420 if fr.shape[1] >= fr.shape[0] else 240
+        w = int((420 if fr.shape[1] >= fr.shape[0] else 240) * scale)
         fr = cv2.resize(fr, (w, int(fr.shape[0] * w / fr.shape[1])), interpolation=cv2.INTER_AREA)
         label(cv2, fr, "%.2f" % t)
         ims.append(fr)
@@ -140,7 +166,7 @@ def main():
     except ImportError:
         die("opencv-python and numpy are required. Run: pip install opencv-python numpy")
     os.makedirs(a.out, exist_ok=True)
-    fps, w, h, diff, hist = scan(cv2, np, a.video, a.start, a.length)
+    fps, w, h, diff, hist, looks = scan(cv2, np, a.video, a.start, a.length)
     n = len(diff)
     if n < fps:
         die("less than one second of video was read")
@@ -159,10 +185,14 @@ def main():
     rep["moves"] = moves
     json.dump(rep, open(os.path.join(a.out, "scan.json"), "w"), indent=1)
 
-    mids = [s["start"] + s["seconds"] / 2 for s in rep["shots"]][:60]
-    cols = 4 if w >= h else 6
+    mids, cols = [], 4 if w >= h else 6
+    for x in rep["shots"]:
+        k = 1 if x["seconds"] <= 4 else int(x["seconds"] // 3) + 1
+        mids += [x["start"] + x["seconds"] * (q + 0.5) / k for q in range(k)]
+    mids = mids[:80]
+    sheet(cv2, np, a.video, [a.start + q * 0.25 for q in range(int(min(10, n / fps) * 4))], os.path.join(a.out, "opening.jpg"), 8, 0.5)
     sheet(cv2, np, a.video, mids, os.path.join(a.out, "shots.jpg"), cols)
-    big = sorted(sorted(moves, key=lambda m: -m["size"])[:a.moves], key=lambda m: m["start"])
+    big = pick(np, moves, looks, cuts, fps, a.start, a.moves)
     for i, m in enumerate(big, 1):
         ts = [m["start"] - a.gap + k * a.gap for k in range(cols * 2)]
         sheet(cv2, np, a.video, ts, os.path.join(a.out, "move-%02d.jpg" % i), cols)

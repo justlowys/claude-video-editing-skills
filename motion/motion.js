@@ -23,7 +23,8 @@ const M = {
   // a small blob grows into a pill or a card
   pill(s, t, width, d = 0.55) { tl.set(s, { opacity: 0 }, 0); tl.set(s, { opacity: 1 }, t - EARLY); tl.fromTo(s, { width: width * 0.16, scale: 0.5 }, { width, scale: 1, duration: d, ease: 'power3.out' }, t - EARLY); },
   // a thin line grows into a box, then its <span> wipes in
-  grow(s, t, d = 0.26) { tl.set(s, { opacity: 0 }, 0); tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { clipPath: 'inset(22% 98% 22% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: d, ease: 'power3.out' }, t);
+  grow(s, t, d = 0.26) { all(s + ' span').forEach((e) => { if (getComputedStyle(e).display === 'inline') e.style.display = 'inline-block'; }); // a plain span hides its second line
+    tl.set(s, { opacity: 0 }, 0); tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { clipPath: 'inset(22% 98% 22% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: d, ease: 'power3.out' }, t);
     if (all(s + ' span').length) tl.fromTo(s + ' span', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.3, ease: 'none' }, t + 0.08); },
   // text appears left to right, like handwriting
   write(s, t, d = 0.5) { tl.fromTo(s, { clipPath: 'inset(-20% 102% -20% -5%)' }, { clipPath: 'inset(-20% -5% -20% -5%)', duration: d, ease: 'none' }, Math.max(0, t - EARLY)); },
