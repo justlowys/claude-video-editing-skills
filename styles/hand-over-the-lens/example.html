@@ -1,0 +1,86 @@
+<!--{"size": "wide", "seconds": 9.2, "start": 0, "look": "none"}-->
+<!-- Hand Over The Lens. The scene is drawn at 1280 x 720 and scaled 1.5 times. The moves are in the last block of the script -->
+<style>
+#stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform:scale(1.5);transform-origin:0 0;overflow:hidden;color:#fff;-webkit-font-smoothing:antialiased}
+.cam{inset:auto;left:0;top:0;width:1280px;height:720px;transform-origin:0 0}.cam video{inset:auto;left:0;object-fit:fill}.off{display:none}
+.br{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 0}
+#g,.f{position:absolute;inset:0}#g{z-index:5}
+.a{position:absolute}.c{position:absolute;left:0;right:0;text-align:center}
+svg{position:absolute;overflow:visible}b,strong{font-weight:inherit}
+</style>
+<div id="stage">
+<video id="vid0" class="clip br" style="z-index:2" data-start="0" data-duration="2.6" data-media-start="0.61" data-track-index="3" src="assets/hand-dusk-r.mp4" muted playsinline></video>
+<video id="vid1" class="clip br" style="z-index:2" data-start="2.54" data-duration="2.34" data-media-start="0.3" data-track-index="4" src="assets/open-street-r.mp4" muted playsinline></video>
+<video id="vid2" class="clip br" style="z-index:2" data-start="4.64" data-duration="2.36" data-media-start="0.68" data-track-index="5" src="assets/hand-train-r.mp4" muted playsinline></video>
+<video id="vid3" class="clip br" style="z-index:2" data-start="6.92" data-duration="2.33" data-media-start="1.1" data-track-index="6" src="assets/open-dawn-r.mp4" muted playsinline></video>
+<style>
+/* Hand Over The Lens (the reach and the pull-away run at twice the speed): the speaker hides the cut with his own hand. The palm closes the lens, the frame goes black, and the hand pulls away somewhere else */
+.br{filter:contrast(1.04)}.sh{position:absolute;inset:0;background:linear-gradient(0deg,#000a 0,#0006 14%,#0000 32%)}
+.l{position:absolute;left:0;right:0;top:596px;text-align:center;font:600 52px/1 Inter;letter-spacing:-.04em;color:#fff;text-shadow:0 2px 18px #000b;white-space:nowrap}.l span{display:inline-block}
+</style>
+<div id="g"><div class="sh"></div>
+<div class="l" id="a"><span>Most</span> <span>people</span> <span>plan</span> <span>their</span> <span>week</span> <span>backwards.</span></div>
+<div class="l" id="b"><span>So</span> <span>I</span> <span>plan</span> <span>mine</span> <span>on</span> <span>Friday.</span></div>
+<div class="l" id="c"><span>Pick</span> <span>one</span> <span>big</span> <span>thing.</span></div><div class="l" id="d"><span>Guard</span> <span>your</span> <span>mornings.</span></div></div>
+</div>
+<script>
+{
+// ---- CHANGE THESE FOUR FOR YOUR CLIP ----
+const W={most:.2,people:.48,plan:.92,their:1.1,week:1.32,backwards:1.74,so:2.62,i:2.76,plan2:3.14,mine:3.4,on:3.92,friday:4.14,pick:4.86,one:5.12,big:5.4,thing:5.76,guard:7.01,your:7.4,mornings:7.5}; // the second each word starts
+const CUT=[0,2.54,4.75,6.92],L=2/24;  // the second each sentence starts. L = graphics land 2 frames before the word
+const HEAD=[[640,165],[640,165],[640,165],[640,165]],HAIR=[70,60,60,66];  // per sentence: middle of the face [x,y] and top of the hair (y), with the clip scaled to 720 high
+const CW=1280,ROOM=140;  // clip width when it is 720 high (1280 for 16:9, 405 for 9:16). ROOM = extra rows above the frame in our sample clip, 0 for yours
+// ---- helpers ----
+const tl=gsap.timeline({paused:true}),R=document.getElementById('root'),DUR=+R.dataset.duration,P=false;
+const FW=P?720:1280,FH=P?1280:720,B=P?1280/720:1;           // frame, and base scale of the 1280x720 plate
+const gap=()=>P?(K.top?58:92):(K.left?58:52);   // plate rows above the old frame, top of the hair per take, clear space above it: 7% of a full frame, 8% of a side or half window
+const $=s=>document.querySelectorAll(s);
+const K={top:0,left:0,free:false,freeX:false,
+ // camera: from t to e, put the head of take n at (x,y) with zoom z, with a slow push. The hair always keeps gap() px of clear space under the window top
+ // (K.top). A cut-out with a K.top stands in front of graphics, so K.top only caps it and the window is the frame itself.
+ shot(t,e,n,x,y,z,push=1.035,sel='.cam'){const hx=HEAD[n][0],need=!K.left&&Math.abs(x-FW/2)<1?FW/2/Math.min(hx,CW-hx):0,s=Math.max(B*z,need),over=sel==='.cut'&&K.top>0,win=over?0:K.top,g=gap(),f=k=>{const S=s*k,cap=over?K.top:win+ROOM*S;return{scale:S,x:Math.min(K.left,Math.max(K.freeX?-9999:FW-CW*S,x-HEAD[n][0]*S)),y:Math.max(win+g+HAIR[n]*S,Math.min(cap,Math.max(K.free?-9999:FH-720*S,y-HEAD[n][1]*S)))}};
+  tl.fromTo(sel,f(1),{...f(push),duration:e-t-.001,ease:'none',immediateRender:t===0},t)},
+ on(s,a,b=DUR+1){if(a-L>0)tl.set(s,{opacity:0},0);tl.set(s,{opacity:1},Math.max(0,a-L));if(b<DUR)tl.set(s,{opacity:0},b)},   // hard cut on and off
+ pop(s,t,o={}){tl.fromTo(s,{opacity:0,y:o.y??18,scale:o.s??1},{opacity:1,y:0,scale:1,duration:o.d??.28,ease:o.e??'power3.out',stagger:o.g??0},Math.max(0,t-L))},
+ to(s,v,t){tl.to(s,v,t)},
+ draw(s,t,d=.5){$(s).forEach(p=>{p.setAttribute('pathLength',1);p.style.strokeDasharray='1 1'});tl.fromTo(s,{strokeDashoffset:1},{strokeDashoffset:0,duration:d,ease:'power2.inOut'},t);if(t>0)tl.set(s,{opacity:0},0);tl.set(s,{opacity:1},t)},
+ // speaker in a circle: head of take n at (x,y), circle radius r, zoom z. The zoom is held back so the hair stays inside
+ pip(t,n,x,y,r,z,sel='.cam'){const[hx,hy]=HEAD[n];z=Math.min(z,(r-10)/(hy+30+HAIR[n]));tl.set(sel,{x:x-hx*z,y:y-(hy+30)*z,scale:z,clipPath:`circle(${r/z}px at ${hx}px ${hy+30}px)`},t)},
+ // speaker in an upright rounded panel at (x,y), size w x h, corner r. Zoom follows the height, the hair stays clear of the top edge
+ box(t,n,x,y,w,h,r=24,sel='.cam',z=h/560){tl.set(sel,K.boxv(n,x,y,w,h,r,z),t)},
+ boxv(n,x,y,w,h,r=24,z=h/560){const hx=HEAD[n][0],cx=x+w/2-hx*z,cy=Math.min(y+ROOM*z,y+h*.08+HAIR[n]*z);return{x:cx,y:cy,scale:z,clipPath:`inset(${(y-cy)/z}px ${CW-(x+w-cx)/z}px ${720-(y+h-cy)/z}px ${(x-cx)/z}px round ${r/z}px)`}},
+ // the full face shrinks into that panel (back=true: the panel grows back to the full face)
+ shrink(t,d,n,b,back){const F={x:0,y:gap()+HAIR[n],scale:1,clipPath:'inset(-140px 0px 0px 0px round 0px)'},V=K.boxv(n,...b),[p,q]=back?[V,F]:[F,V];if(!back)tl.set('.cam',p,0);tl.fromTo('.cam',p,{...q,duration:d,ease:'power3.inOut',immediateRender:false},t)},
+ // draw every line of a doodle, one after the other
+ doodle(s,t,d=.3,g=.07){[...$(s)].forEach((p,i)=>{p.id=p.id||'dd'+(K.n=(K.n||0)+1);K.draw('#'+p.id,t+i*g,d)})},
+ write(s,t,d=.5){tl.fromTo(s,{clipPath:'inset(-20% 100% -20% -5%)'},{clipPath:'inset(-20% -5% -20% -5%)',duration:d,ease:'none'},Math.max(0,t-L))},   // text appears left to right, like handwriting
+ caps(list,cls){const h=document.getElementById('cap');list.forEach(([x,a,b],i)=>{const e=document.createElement('div');e.className='c '+cls;e.id='cp'+i;e.innerHTML=x;h.append(e);K.on('#cp'+i,a,b)})},
+ // hard cut: on and off exactly at a and b, no lead, so two pages never overlap
+ cut(s,a,b=DUR+1){K.on(s,a+L,b)},
+ // page camera: move layer s so that page point (x,y) sits at frame point (cx,cy), zoom z
+ page(s,t,d,x,y,z,o={}){tl.set(s,{transformOrigin:'0 0'},0);const v={x:(o.cx??FW/2)-x*z,y:(o.cy??FH/2)-y*z,scale:z};if(d<=0)tl.set(s,v,t);else tl.to(s,{...v,duration:d,ease:o.e??'power3.inOut'},t)},
+ // type and delete: goes from text a to text b, keeping the letters they share at the start. Returns the end time
+ type(s,t,a,b,per=.04){let n=0;while(n<a.length&&n<b.length&&a[n]===b[n])n++;const f=[];for(let i=a.length-1;i>=n;i--)f.push(a.slice(0,i));for(let i=n+1;i<=b.length;i++)f.push(b.slice(0,i));f.forEach((x,i)=>tl.set(s,{textContent:x||'\u200b'},t+i*per));return t+f.length*per},
+ // draw a path with something riding on its tip (a pen, a dot). off = [dx,dy]
+ ride(p,s,t,d,off=[0,0],ease=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2){const e=document.querySelector(p),N=e.getTotalLength(),n=Math.max(1,Math.round(d*24));e.style.strokeDasharray=N+' '+(N+9);tl.set(p,{strokeDashoffset:N,opacity:0},0);tl.set(p,{opacity:1},t);for(let i=0;i<=n;i++){const u=ease(i/n),q=e.getPointAtLength(N*u);tl.set(p,{strokeDashoffset:N*(1-u)},t+i/24);if(s)tl.set(s,{x:q.x+off[0],y:q.y+off[1]},t+i/24)}},
+ // land hard: big to size in a few frames
+ slam(s,t,from=1.5,d=.13){tl.fromTo(s,{scale:from},{scale:1,duration:d,ease:'power4.out',immediateRender:false},Math.max(0,t-L))},
+ // knock a layer: short decaying shake
+ knock(s,t,n=10){[[-n,n*.5],[n*.7,-n*.4],[-n*.4,n*.2],[0,0]].forEach(([x,y],i)=>tl.set(s,{x,y},t+i/24))},
+ hold(){tl.set({}, {}, DUR);window.__timelines=window.__timelines||{};window.__timelines.main=tl}
+};
+// ---- put your clip on the stage ----
+const stage=document.getElementById('stage'),clip=document.getElementById('clip').parentNode;
+clip.className='off';  // this style does not use the plain clip
+document.querySelectorAll('.cam').forEach(e=>e.style.width=CW+'px');document.querySelectorAll('.cam video').forEach(v=>{v.style.top=-ROOM+'px';v.style.width=CW+'px';v.style.height=720+ROOM+'px'});
+// ---- the moves of this style ----
+// words: plain, on the voice, gone before the palm reaches the lens
+const say=(s,ts,out)=>{[...document.querySelectorAll(s+' span')].forEach((e,n)=>{tl.set(e,{opacity:0},0);tl.set(e,{opacity:1},Math.max(0,ts[n]-L))});tl.set(s,{opacity:0},out)};
+say('#a',[W.most,W.people,W.plan,W.their,W.week,W.backwards],2.3);say('#b',[W.so,W.i,W.plan2,W.mine,W.on,W.friday],4.75);say('#c',[W.pick,W.one,W.big,W.thing],6.6);say('#d',[W.guard,W.your,W.mornings],9.3);
+// the whip: the street is thrown out to the left and the train comes in from the right, both smeared sideways while they are fast
+// both pictures ride one strip, so there is never a gap between them
+tl.fromTo('#vid1',{x:0},{x:-1280,duration:.24,ease:'power3.inOut',immediateRender:false},4.64);tl.fromTo('#vid2',{x:1280},{x:0,duration:.24,ease:'power3.inOut',immediateRender:false},4.64);
+[['blur(8px)',4.64],['blur(30px)',4.7],['blur(30px)',4.8],['blur(8px)',4.86],['blur(0px)',4.9]].forEach(([f,t])=>tl.set(['#vid1','#vid2'],{filter:f},t));
+K.hold();
+}
+</script>

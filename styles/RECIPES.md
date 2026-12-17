@@ -120,6 +120,58 @@ Made for: YouTube, wide
 - Fonts in the sample: Inter Medium, all small letters. Sentence 60 px, small labels 45 px, lines 4 px thick
 - Watch out: No words over the face or the chest. No cards, no boxes, no big type, no colour accents. Do not move the camera inside an idea. Not more than one drawing at a time. Not for a podcast shot with two people: the sentence needs one head in the middle.
 
+## Same Spot, Another Hour
+The camera never moves. Every cut lands in the same frame at another hour, so only the light, the clothes and the mood change.
+Footage: Daily life. Clips from your day: places, hands, walking. Also works for: No face.
+Fits: Routines, habits, before and after, a week or a year told in one place, voice over daily life
+Made for: YouTube, wide
+
+- How it is built: Wide, a man at a desk in front of a city window, filmed at six hours from one locked spot. "Most people" is noon on the phone, "plan" is a rainy yawn, "their week" is late night with his head in his hands. On "backwards" four hours flick past in a quarter of a second each while the lit day on the week row runs backwards. "So I plan mine": dusk, arms folded. "On Friday": golden hour, he writes and smiles. "Pick one big thing": the frame splits into upright strips, one hour in each, and he keeps the wide middle strip. "Guard your mornings": dawn opens over all of them from the left.
+- Pace: A new hour on every sentence or every stressed word, a burst of 4 to 6 hours on the turn of the story.
+- Captions: The sentence, one word at a time, at the bottom middle. No box. A thin week row under it.
+- Sound: A quiet beat. A soft shutter on each new hour, ticks under the burst, a low thud on the main cut, one small ding at the end. Nothing else.
+- Fonts in the sample: Inter Semibold for the line, 58 px. Inter Bold for the week row, 29 px
+- Watch out: Do not move the camera, zoom or drift. Do not change the framing between hours. No transitions between hours except the strips and the dawn wipe. No text on the face.
+
+## Hand Over The Lens
+The speaker hides the cut with his own hand. The palm covers the lens, the frame goes black, and the hand pulls away somewhere else.
+Footage: Daily life. Clips from your day: places, hands, walking. Also works for: Talking head.
+Fits: Travel, a day in your life, a story that jumps place or time, hooks that need movement without graphics
+Made for: YouTube, wide
+
+- How it is built: Wide. A man at a dusk desk says nothing; the voice tells it. On "backwards" he reaches to the lens and the palm closes it. The next shot opens on a palm in a busy street with trams, and it pulls back to show him smiling: "So I plan mine on Friday." The street whips out to the left and a night train whips in from the right for "Pick one big thing". On "thing" his palm closes the lens again, and it opens on him at a dawn desk with a mug: "Guard your mornings."
+- Pace: One place every 2 to 3 seconds. A hand cut on each change of place, a whip when two places sit in one sentence.
+- Captions: The sentence at the bottom middle, word by word, no box. It goes before each hand cut.
+- Sound: A quiet beat. A low thump as the palm closes the lens, a soft paper brush as it pulls away, a small click on the whip, one ding at the end.
+- Fonts in the sample: Inter Semibold, 52 px
+- Watch out: Do not cut on the face. Do not fade to black: the black must come from the hand. Do not let the hand cover the face while he talks. No dip, flash or zoom on the hand cut.
+
+## Cut To The Old Film
+On the word that looks back, a burn of light eats the clean shot and leaves a small rounded home movie. Photos flick in it on the beat. Then a hard cut back to now.
+Footage: Talking head. One person talks to the camera. Also works for: Daily life.
+Fits: Personal stories, the why behind a habit, before and after, anything that remembers
+Made for: YouTube, wide
+
+- How it is built: Wide, a man talks to the camera. On "backwards" a hot light sweeps in from the right and leaves a small rounded 4:3 home movie of him coming home, warm and soft, wobbling a little, with "backwards." in italic under it. A hard cut takes us back to him. "So I plan mine on Friday" pushes in on "Friday". On "big" a second burn opens a pile of white-bordered photos; one lands on the pile on each beat, a little crooked, with "big thing." under it. "Guard your mornings" is clean, full frame, now.
+- Pace: One memory per story, 1 to 2 seconds. The rest is the person talking, with a push on the point.
+- Captions: Plain sentence at the bottom while he talks. In the memory, one italic phrase under the box.
+- Sound: A quiet beat. A low swell on the burn, projector ticks under the home movie, a shutter on each photo, a soft thud on the cut back.
+- Fonts in the sample: Inter Semibold 50 px for the line. Gelasio Italic 58 px for the memory caption
+- Watch out: No burn on the way out of a memory. Do not make the past full frame. No date stamps or fake labels. No more than two memories in a minute.
+
+## Crash In, Then Creep
+The opening hits on the first beat with one fast zoom that slows to a stop. After that no shot is ever still: every shot creeps in a little, and the travel shots are joined by a flash or a whip.
+Footage: Talking head. One person talks to the camera. Also works for: Daily life.
+Fits: Openings of travel, vlog and story videos, the first 30 seconds of any long video
+Made for: YouTube, wide
+
+- How it is built: Wide. He starts small and on the beat the frame slams in to nearly twice the size and slows to a stop on "most people". "Plan their week": a walking shot from behind, creeping, with a little handheld shake. On "backwards" a white flash opens the same walk played in reverse, with BACKWARDS across it. "So I plan mine" creeps in on him, and "Friday" steps closer. "Pick one": a whip throws him out to the left and the coffee shot in from the right. "Big thing": another whip to him writing at golden hour, creeping. "Guard your mornings" creeps slowly to the end.
+- Pace: A cut every 0.8 to 2 seconds in the opening, slower after. The crash only once.
+- Captions: The sentence at the bottom, word by word. One big title word at most.
+- Sound: A beat from the start. A hit and a low boom on the crash, a pop on the flash, a click on each whip, a thud on each return to the speaker.
+- Fonts in the sample: Inter Semibold 50 px for the line. Inter Extra Bold 150 px for the one title word
+- Watch out: No crash zoom after the opening. No still shot. No fades or slides between places. No zoom so tight that the hair leaves the frame.
+
 ## Shrink And Build
 You shrink to a side panel, and the idea builds itself in the space you leave.
 Footage: Talking head. One person talks to the camera.
@@ -275,6 +327,71 @@ Made for: Reels, tall
 - Sound: A quiet, warm beat under the voice. A soft pen under each line. No hits
 - Fonts in the sample: Inter Medium, all small letters. Sentence 38 px, small labels 35 px, lines 3 px thick
 - Watch out: Do not crop the shot to fill the tall frame. No words over the face, the chest or the black. No push-in. No second font. Not for a podcast shot with two people: the sentence needs one head in the middle.
+
+## Real Photos Take Over
+Every cut lands too close and the whole frame, words included, settles back. Real photos carry the points: one shoves the last one out, and a window grows while photos flick inside it.
+Footage: Talking head. One person talks to the camera. Also works for: No face.
+Fits: Stories with real places and people, proof, lists of moments, explainers with photos, no-face Reels
+Made for: Reels, tall
+
+- How it is built: Tall. "Most people" lands close on him and settles. A photo of rows of desks takes over, then a photo of one man walking the other way shoves it out from the right, smeared sideways. "So I plan mine" is him again. "On Friday": a pale page with a small clip growing in a window. "Pick": a 10 counts down to 1 behind a huge faint 1. "Big thing" is a flat card that flips colour. A writer's photo, then "Guard your mornings": a window grows without a stop while five photos flick inside it.
+- Pace: A new photo or shot on every stressed word, about every 0.7 seconds.
+- Captions: Big and small words built into each shot, never a caption line.
+- Sound: A quiet bed. A thud on each landing, a shutter on each photo, ticks under the count.
+- Fonts in the sample: Inter Bold 84 to 136 px for the big words, Inter Medium 44 px for the small ones
+- Watch out: No zoom in after the settle. No slides except the shove. No more than one window at a time. No stock-looking photos with text in them.
+
+## Same Spot, Tall
+The phone never moves. Each cut lands in the same frame at another hour. On the list, the next hour wipes over the last one in a fifth of a second.
+Footage: Daily life. Clips from your day: places, hands, walking. Also works for: No face.
+Fits: Routines, habits, before and after, a week told in one place, voice over daily life
+Made for: Reels, tall
+
+- How it is built: Tall, cropped round the man at the desk. "Most people" at noon on the phone, "plan" a rainy yawn, "their week" late night, head in hands. On "backwards" four hours flick past and the lit day runs backwards. Dusk for "So I plan mine", golden hour for "on Friday". "Pick one big thing": noon, then gold, dusk and night each wipe across him from the left on "one", "big" and "thing". "Guard your mornings": dawn rises from the ground up.
+- Pace: A new hour on every sentence or stressed word, a burst on the turn.
+- Captions: The sentence in two lines above the week row, word by word, no box.
+- Sound: A quiet beat. A shutter or paper brush on each new hour, ticks under the burst, one ding at the end.
+- Fonts in the sample: Inter Semibold 84 px for the line, Inter Bold 34 px for the week row
+- Watch out: Do not move the camera. Do not change the crop between hours. No fades. No text on the face.
+
+## Hand Over The Lens, Tall
+The speaker hides the cut with his own hand, tall. The palm covers the lens, the frame goes black, and the hand pulls away somewhere else, while the crop follows his face.
+Footage: Daily life. Clips from your day: places, hands, walking. Also works for: Talking head.
+Fits: Travel Reels, a day in your life, stories that jump place, hooks with movement
+Made for: Reels, tall
+
+- How it is built: Tall. A man at a dusk desk reaches to the lens on "backwards" and the palm closes it. A palm pulls back in a tram street and he smiles: "So I plan mine on Friday." A whip takes us to a night train for "Pick one big thing", where his palm closes the lens on "thing". It opens at a dawn desk with a mug: "Guard your mornings."
+- Pace: One place every 2 to 3 seconds. A hand cut on each change of place.
+- Captions: Two lines low in the frame, word by word, no box. Gone before each hand cut.
+- Sound: A low thump as the palm closes, a paper brush as it pulls away, a click on the whip, one ding at the end.
+- Fonts in the sample: Inter Semibold, 76 px
+- Watch out: Do not cut on the face. No fade to black. No still crop while he moves sideways.
+
+## Black, Then Everything
+The voice talks over a black screen. On the drop, a burst of short shots plays under one line that never moves.
+Footage: Daily life. Clips from your day: places, hands, walking. Also works for: No face.
+Fits: Hooks for Reels, a feeling or a big idea, voice over daily life, no-face Reels
+Made for: Reels, tall
+
+- How it is built: Tall. Black, and only the voice: "Most people plan their week backwards", one small word at a time in the middle. On "So" the drop hits: ten shots in 2.2 seconds, a walk, coffee, a desk at golden hour, a café, a night skyline, a pen, a selfie, rain, a doorway, a street, while "So I plan mine on Friday." sits still in the lower third. "Pick one big thing" slows to five shots of 0.43 s. "Guard your mornings" holds one dawn shot that settles slowly.
+- Pace: About 2.5 s of black, then 4 to 5 cuts a second, then 2 a second, then one held shot.
+- Captions: One whole line at a time, in the lower third, still while the shots change under it.
+- Sound: No music on the black. A hit on the drop, a tick on each fast cut, a shutter on each slower cut, a thud on the last shot.
+- Fonts in the sample: Inter Medium 54 px on black, Inter Semibold 66 px over the shots
+- Watch out: No music before the drop. Do not move the line during the burst. No transitions between the burst shots. No words over a face.
+
+## Three Boxes Stack
+On each beat a rounded clip drops into the next slot, top, middle, bottom, each with its word. Then the stack clears and one box holds the speaker. Then it stacks again.
+Footage: Talking head. One person talks to the camera. Also works for: Daily life.
+Fits: Lists of tips, three-part points, explainers, talking head with daily shots
+Made for: Reels, tall
+
+- How it is built: Tall, on near black. "Most people" drops a walking shot into the top slot, "plan their week" a desk shot into the middle, "backwards" a reversed walk into the bottom. The stack falls away and the speaker stands in one tall rounded box: "So I plan mine on Friday." Then "Pick one", "big", "thing." stack again with coffee, a golden desk and a night desk. "Guard your mornings" is the speaker in the one box.
+- Pace: Three drops a sentence, about one every 0.7 s. The speaker box holds a full sentence.
+- Captions: The word for each slot sits on its clip, bottom left. The speaker's sentence sits under the box.
+- Sound: A quiet beat. A thud on each drop, a paper brush on each clear.
+- Fonts in the sample: Inter Bold 64 px on the clips, Inter Semibold 62 px under the speaker
+- Watch out: No more than three slots. Do not drop two boxes on one beat. No borders or shadows on the boxes. No words over a face.
 
 ## Windows Stack Behind You
 Every point opens a new window behind your head and pushes the last one back.
