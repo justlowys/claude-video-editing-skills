@@ -1,0 +1,36 @@
+{
+ "video": "example.mp4",
+ "size": [
+  720,
+  1280
+ ],
+ "fps": 48.0,
+ "from": 0,
+ "all": {
+  "seconds": 9.25,
+  "shots": 1,
+  "typical_shot": 9.25,
+  "longest_shot": 9.25,
+  "still_share": 1.0,
+  "longest_still": 4.48,
+  "moves_per_10s": 2.2
+ },
+ "shots": [
+  {
+   "start": 0.0,
+   "seconds": 9.25
+  }
+ ],
+ "moves": [
+  {
+   "start": 2.52,
+   "seconds": 0.08,
+   "size": 1.8
+  },
+  {
+   "start": 4.73,
+   "seconds": 0.08,
+   "size": 1.8
+  }
+ ]
+}

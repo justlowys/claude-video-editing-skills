@@ -99,6 +99,18 @@ Made for: YouTube, wide
 - Fonts in the sample: Any clean, bold font. Here: Inter Medium 138 px with the key words in ExtraBold Italic, and Caveat Bold 138 px for handwriting
 - Watch out: If a graphic only repeats the words, cut it. It must do what the line says.
 
+## Both Sides Of You
+You sit small in the middle, and each line runs up to your head on the left and comes out on the right.
+Fits: Teaching, honest talks, personal brands, long talking shots with no cuts
+Made for: YouTube, wide
+
+- How it is built: Film wide, with the speaker small in the middle and empty wall on both sides. "Most people plan" builds up to the head on the left, "their week backwards" goes on from the right. On "backwards" the two halves change sides behind the head. "On Friday": a line leaves Mon, goes round behind the head and lands on Fri. "Pick one": seven small tasks hang round the head and go out one by one until one is left, with a ring round it. "Guard your mornings": one line closes over the head like a dome with the five days on it, and a call and an email stop at it.
+- Pace: A new word on every spoken word. One drawing for each idea, and it stays until the idea is over. A cut every 2 to 5 seconds here, 10 to 30 seconds in a long video.
+- Captions: The sentence is the caption. 1 to 4 words on each side, all small letters, no box
+- Sound: A quiet, warm beat all the way. A soft pen under each line and a light tick when something lands. Nothing else
+- Fonts in the sample: Inter Medium, all small letters. Sentence 60 px, small labels 45 px, lines 4 px thick
+- Watch out: No words over the face or the chest. No cards, no boxes, no big type, no colour accents. Do not move the camera inside an idea. Not more than one drawing at a time.
+
 ## Shrink And Build
 You shrink to a side panel, and the idea builds itself in the space you leave.
 Fits: Teaching, how-to, comparing two ways
@@ -230,6 +242,18 @@ Made for: Reels, tall
 - Sound: A light pop on each bite. A thud when the bar shoots up and when the block lands
 - Fonts in the sample: Inter Bold. Captions 78 px, the heading number 144 px
 - Watch out: No chart that only sits there. Not more than one strong colour. Keep the whole head inside the lower half.
+
+## Both Sides, Tall
+A wide shot floats in a black tall frame, and each line runs into your head and out the other side.
+Fits: Short honest talks, mindset, personal brands, one clear thought
+Made for: Reels, tall
+
+- How it is built: Keep the shot wide (16:9) and put it in the middle of a tall black frame. The black makes people lean in. "Most people plan" builds up to the head on the left, "their week backwards" goes on from the right, and on "backwards" the halves change sides behind the head. "On Friday": a line goes from Mon round behind the head to Fri. "Pick one": six small tasks go out until one is left. "Guard your mornings": a line closes over the head like a dome, and a call and an email stop at it. For a fast Reel, leave the drawings out: one take and the words on both sides are enough.
+- Pace: A new word on every spoken word. 10 to 35 seconds in all, one thought, no hello.
+- Captions: The sentence is the caption. 1 to 4 words on each side, all small letters, no box
+- Sound: A quiet, warm beat under the voice. A soft pen under each line. No hits
+- Fonts in the sample: Inter Medium, all small letters. Sentence 38 px, small labels 35 px, lines 3 px thick
+- Watch out: Do not crop the shot to fill the tall frame. No words over the face, the chest or the black. No push-in. No second font.
 
 ## Windows Stack Behind You
 Every point opens a new window behind your head and pushes the last one back.

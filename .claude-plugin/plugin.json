@@ -1,6 +1,6 @@
 {
   "name": "video-editing",
-  "version": "2.2.1",
+  "version": "2.3.0",
   "description": "Edit YouTube videos, Reels, TikToks, Shorts, ads and podcast clips with Claude Code. Copy the editing style of any video you give it, save it, and use it again by name.",
   "author": {"name": "JustScale", "url": "https://justscale.io"},
   "repository": "https://github.com/justlowys/claude-video-editing-skills",

@@ -127,15 +127,20 @@ def main():
         print("middle of the face: %.1f%% of the width. Highest hair: %s%% from the top." % (m, "%.1f" % min(tops) if tops else "?"))
         return
     bad = []
-    still = np.array(moved) < 0.05
-    live = [i for i in range(1, len(moved) - 1) if not still[i]]
-    gaps = np.diff(live)
-    # a stutter is one long step between two short ones, again and again. Smooth graphics over slower footage change in runs
-    if len(gaps) > 20:
-        odd = float(np.mean([(gaps[i] < 6) and gaps[i] > gaps[i - 1] and gaps[i] > gaps[i + 1] for i in range(1, len(gaps) - 1)]))
-        print("smooth   %d frames a second, uneven steps %.0f%%" % (round(fps), odd * 100))
-        if odd > 0.12:
+    # a stutter is one long step between two short ones, again and again. Smooth graphics over slower footage change in runs.
+    # a real one shows at every limit. One that shows at a single limit is only noise in a calm picture
+    odds = []
+    for limit in (0.05, 0.08, 0.12):
+        live = [i for i in range(1, len(moved) - 1) if moved[i] >= limit]
+        gaps = np.diff(live)
+        if len(gaps) > 20:
+            odds.append(float(np.mean([(gaps[i] < 6) and gaps[i] > gaps[i - 1] and gaps[i] > gaps[i + 1] for i in range(1, len(gaps) - 1)])))
+    if odds:
+        print("smooth   %d frames a second, uneven steps %.0f%%" % (round(fps), min(odds) * 100))
+        if min(odds) > 0.12:
             bad.append("stutter")
+    if not heads:
+        print("face     none found that is big enough. Hair and middle were NOT checked: look at the frames yourself")
     cut = [q for q in heads if q[2] is not None and q[2] < 4]
     print("hair     %d of %d speaker frames have less than 4%% free above the hair%s" % (len(cut), len(heads), "" if not cut else ", first at %.1f s" % cut[0][0]))
     if cut:

@@ -66,7 +66,7 @@ The full rules are in `skills/video-edit-rules/SKILL.md`.
 | Folder | What is in it |
 |---|---|
 | `skills/` | One folder per skill. The plugin loads them for you. |
-| `styles/` | 27 ready-made styles. Each has its notes (`STYLE.md`) and working code (`example.html`). `RECIPES.md` lists them all. |
+| `styles/` | 29 ready-made styles. Each has its notes (`STYLE.md`) and working code (`example.html`). `RECIPES.md` lists them all. |
 | `sounds/` | Short sounds made by code, and `mix.py` to lay them under the voice. |
 | `motion/` | The shared moves (`motion.js`) and the renderer (`render_edit.py`). |
 | `templates/` | 20 scene templates, the style kit (themes, type, motion), the builder and previews. See `templates/README.md`. |
