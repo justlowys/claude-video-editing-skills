@@ -1,6 +1,7 @@
 # Windows Stack Behind You
 Every point opens a new window behind your head and pushes the last one back.
 
+Footage: Talking head. One person talks to the camera. Also works for: Screen demo.
 Fits: Software, AI tools, tutorials, showing an app.
 Made for Reels, TikTok and Shorts, 9:16. Sizes are for 1080 x 1920.
 

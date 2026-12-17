@@ -1,6 +1,7 @@
 # The Silent Look Trailer
 A few words, one huge red word, then the camera creeps in on a silent face.
 
+Footage: Podcast or interview. Two people talk to each other.
 Fits: Podcasts and interviews with sharp opinions.
 Made for YouTube, 16:9. Sizes are for 1920 x 1080.
 

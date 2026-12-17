@@ -1,6 +1,7 @@
 # Follow The Pen
 A pen acts out each line on one sheet of paper, and the camera follows its tip.
 
+Footage: Talking head. One person talks to the camera. Also works for: No face.
 Fits: Teaching, how-to, breaking down a plan or a document.
 Made for YouTube, 16:9. Sizes are for 1920 x 1080.
 

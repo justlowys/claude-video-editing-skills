@@ -1,6 +1,7 @@
 # Both Sides, Tall
 A wide shot floats in a black tall frame, and each line runs into your head and out the other side.
 
+Footage: Talking head. One person talks to the camera.
 Fits: Short honest talks, mindset, personal brands, one clear thought.
 Made for Reels, TikTok and Shorts, 9:16. Sizes are for 1080 x 1920.
 
@@ -49,7 +50,7 @@ The sentence is the caption. 1 to 4 words on each side, all small letters, no bo
 A quiet, warm beat under the voice. A soft pen under each line. No hits. `sounds.json` holds every sound of the sample as [name, second, volume]. Mix it: `python "$KIT/sounds/mix.py" <your clip> sounds.json out.wav`, then give `out.wav` to `--audio`.
 
 ## Never
-Do not crop the shot to fill the tall frame. No words over the face, the chest or the black. No push-in. No second font.
+Do not crop the shot to fill the tall frame. No words over the face, the chest or the black. No push-in. No second font. Not for a podcast shot with two people: the sentence needs one head in the middle.
 
 ## The skin (swap it for the brand)
 Fonts: Inter Medium, all small letters. Sentence 38 px, small labels 35 px, lines 3 px thick.

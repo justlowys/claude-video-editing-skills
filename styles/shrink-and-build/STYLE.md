@@ -1,6 +1,7 @@
 # Shrink And Build
 You shrink to a side panel, and the idea builds itself in the space you leave.
 
+Footage: Talking head. One person talks to the camera.
 Fits: Teaching, how-to, comparing two ways.
 Made for YouTube, 16:9. Sizes are for 1920 x 1080.
 

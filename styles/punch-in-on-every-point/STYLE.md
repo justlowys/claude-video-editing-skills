@@ -1,6 +1,7 @@
 # Punch In On Every Point
 The shot jumps closer on every stressed word, and each word box shoves the last one up.
 
+Footage: Talking head. One person talks to the camera.
 Fits: Strong opinions, news, business commentary.
 Made for YouTube, 16:9. Sizes are for 1920 x 1080.
 

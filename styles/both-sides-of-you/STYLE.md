@@ -1,6 +1,7 @@
 # Both Sides Of You
 You sit small in the middle, and each line runs up to your head on the left and comes out on the right.
 
+Footage: Talking head. One person talks to the camera.
 Fits: Teaching, honest talks, personal brands, long talking shots with no cuts.
 Made for YouTube, 16:9. Sizes are for 1920 x 1080.
 
@@ -51,7 +52,7 @@ The sentence is the caption. 1 to 4 words on each side, all small letters, no bo
 A quiet, warm beat all the way. A soft pen under each line and a light tick when something lands. Nothing else. `sounds.json` holds every sound of the sample as [name, second, volume]. Mix it: `python "$KIT/sounds/mix.py" <your clip> sounds.json out.wav`, then give `out.wav` to `--audio`.
 
 ## Never
-No words over the face or the chest. No cards, no boxes, no big type, no colour accents. Do not move the camera inside an idea. Not more than one drawing at a time.
+No words over the face or the chest. No cards, no boxes, no big type, no colour accents. Do not move the camera inside an idea. Not more than one drawing at a time. Not for a podcast shot with two people: the sentence needs one head in the middle.
 
 ## The skin (swap it for the brand)
 Fonts: Inter Medium, all small letters. Sentence 60 px, small labels 45 px, lines 4 px thick.

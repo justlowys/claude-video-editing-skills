@@ -1,6 +1,7 @@
 # Wide Film Reel
 A sideways shot in a tall feed, graded like a film, with one huge word on the chest.
 
+Footage: Talking head. One person talks to the camera. Also works for: Daily life.
 Fits: Personal brands, big promises, life and work stories.
 Made for Reels, TikTok and Shorts, 16:9. Sizes are for 1920 x 1080.
 

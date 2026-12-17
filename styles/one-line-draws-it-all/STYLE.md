@@ -1,6 +1,7 @@
 # One Line Draws It All
 One line starts drawing and never stops. It becomes every idea you name.
 
+Footage: No face. Only a voice. The pictures or drawings do the work.
 Fits: Faceless pages, concepts, science, money ideas.
 Made for Reels, TikTok and Shorts, 9:16. Sizes are for 1080 x 1920.
 

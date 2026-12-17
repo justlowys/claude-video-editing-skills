@@ -5,6 +5,7 @@ The editing makes the style. Swap the colours and fonts for the user's own.
 
 ## One Shape Tells It
 One block stays on an empty page and turns into each new idea.
+Footage: Talking head. One person talks to the camera.
 Fits: Founders, advisers, software, anything that sells trust
 Made for: YouTube, wide
 
@@ -17,6 +18,7 @@ Made for: YouTube, wide
 
 ## Focus Pull Film
 The picture goes soft as the words go sharp, and the film bars close in on the big line.
+Footage: Talking head. One person talks to the camera. Also works for: Daily life.
 Fits: Stories, big promises, personal brands, luxury
 Made for: YouTube, wide
 
@@ -29,6 +31,7 @@ Made for: YouTube, wide
 
 ## Follow The Pen
 A pen acts out each line on one sheet of paper, and the camera follows its tip.
+Footage: Talking head. One person talks to the camera. Also works for: No face.
 Fits: Teaching, how-to, breaking down a plan or a document
 Made for: YouTube, wide
 
@@ -41,6 +44,7 @@ Made for: YouTube, wide
 
 ## Punch In On Every Point
 The shot jumps closer on every stressed word, and each word box shoves the last one up.
+Footage: Talking head. One person talks to the camera.
 Fits: Strong opinions, news, business commentary
 Made for: YouTube, wide
 
@@ -53,6 +57,7 @@ Made for: YouTube, wide
 
 ## The Note Changes Its Mind
 Real moments go by, and a small note in the corner types, deletes and corrects itself.
+Footage: Daily life. Clips from your day: places, hands, walking. Also works for: No face.
 Fits: Day-in-the-life, travel, behind the scenes, quiet stories
 Made for: YouTube, wide
 
@@ -65,6 +70,7 @@ Made for: YouTube, wide
 
 ## Props In The Room
 Big solid objects stand in the room behind you and act out the line.
+Footage: Talking head. One person talks to the camera.
 Fits: Explaining a system, steps or a comparison
 Made for: YouTube, wide
 
@@ -77,6 +83,7 @@ Made for: YouTube, wide
 
 ## The Map Lights Up
 The whole map is there from the start, almost invisible. Each box lights up as you name it.
+Footage: Talking head. One person talks to the camera.
 Fits: Lessons, processes, before and after
 Made for: YouTube, wide
 
@@ -89,6 +96,7 @@ Made for: YouTube, wide
 
 ## Show Every Line
 Every line you say gets acted out on screen, and the camera never stops moving.
+Footage: Talking head. One person talks to the camera. Also works for: Screen demo.
 Fits: Teaching, marketing and business videos, breaking down a website or an idea
 Made for: YouTube, wide
 
@@ -101,6 +109,7 @@ Made for: YouTube, wide
 
 ## Both Sides Of You
 You sit small in the middle, and each line runs up to your head on the left and comes out on the right.
+Footage: Talking head. One person talks to the camera.
 Fits: Teaching, honest talks, personal brands, long talking shots with no cuts
 Made for: YouTube, wide
 
@@ -109,10 +118,11 @@ Made for: YouTube, wide
 - Captions: The sentence is the caption. 1 to 4 words on each side, all small letters, no box
 - Sound: A quiet, warm beat all the way. A soft pen under each line and a light tick when something lands. Nothing else
 - Fonts in the sample: Inter Medium, all small letters. Sentence 60 px, small labels 45 px, lines 4 px thick
-- Watch out: No words over the face or the chest. No cards, no boxes, no big type, no colour accents. Do not move the camera inside an idea. Not more than one drawing at a time.
+- Watch out: No words over the face or the chest. No cards, no boxes, no big type, no colour accents. Do not move the camera inside an idea. Not more than one drawing at a time. Not for a podcast shot with two people: the sentence needs one head in the middle.
 
 ## Shrink And Build
 You shrink to a side panel, and the idea builds itself in the space you leave.
+Footage: Talking head. One person talks to the camera.
 Fits: Teaching, how-to, comparing two ways
 Made for: YouTube, wide
 
@@ -125,6 +135,7 @@ Made for: YouTube, wide
 
 ## The Cursor Does The Work
 Nothing appears by itself. A cursor clicks, drags and pulls every change on the screen.
+Footage: Screen demo. You show an app, a page or a tool. Also works for: Talking head.
 Fits: Software, AI tools, tutorials
 Made for: YouTube, wide
 
@@ -137,6 +148,7 @@ Made for: YouTube, wide
 
 ## Follow The Ball
 One glowing ball runs through the whole video and becomes everything you talk about.
+Footage: No face. Only a voice. The pictures or drawings do the work.
 Fits: Feelings, ups and downs, introducing an idea
 Made for: YouTube, wide
 
@@ -149,6 +161,7 @@ Made for: YouTube, wide
 
 ## Big Claim Trailer
 The boldest question and answer, cut like a trailer. Then a card with the guest's name, and the talk starts.
+Footage: Podcast or interview. Two people talk to each other.
 Fits: Podcasts and interviews with a strong guest story
 Made for: YouTube, wide
 
@@ -161,6 +174,7 @@ Made for: YouTube, wide
 
 ## The Silent Look Trailer
 A few words, one huge red word, then the camera creeps in on a silent face.
+Footage: Podcast or interview. Two people talk to each other.
 Fits: Podcasts and interviews with sharp opinions
 Made for: YouTube, wide
 
@@ -173,6 +187,7 @@ Made for: YouTube, wide
 
 ## Coming Up Breakdown
 The best moment plays first, stops dead before the answer, then the real session starts at the board.
+Footage: Podcast or interview. Two people talk to each other.
 Fits: Coaching calls, business breakdowns, live advice
 Made for: YouTube, wide
 
@@ -185,6 +200,7 @@ Made for: YouTube, wide
 
 ## One Day, By The Clock
 Every place is a jump in time, and a big clock rolls through the hours to get there.
+Footage: Daily life. Clips from your day: places, hands, walking.
 Fits: Day in the life, travel, behind the scenes, a founder at work
 Made for: YouTube, wide
 
@@ -197,6 +213,7 @@ Made for: YouTube, wide
 
 ## Pop-Out Window
 You rise out of a small window, and a simple app card acts out each line above you.
+Footage: Talking head. One person talks to the camera. Also works for: Screen demo.
 Fits: AI tools, software, how-to tips, news about an app
 Made for: Reels, tall
 
@@ -209,6 +226,7 @@ Made for: Reels, tall
 
 ## Set Up, Then Hit
 A thin quiet line sets it up. A heavy word hits, and does what it says.
+Footage: Talking head. One person talks to the camera. Also works for: Podcast or interview.
 Fits: Coaches, experts, most talking Reels
 Made for: Reels, tall
 
@@ -221,6 +239,7 @@ Made for: Reels, tall
 
 ## The Stack Pushes Up
 Every new line comes in at the bottom and shoves the whole stack up.
+Footage: Daily life. Clips from your day: places, hands, walking. Also works for: No face.
 Fits: Mindset, stories, lines people want to save
 Made for: Reels, tall
 
@@ -233,6 +252,7 @@ Made for: Reels, tall
 
 ## Split Screen
 You talk in the bottom half, and the top half answers every line with a move.
+Footage: Talking head. One person talks to the camera.
 Fits: Explaining numbers, tips and steps
 Made for: Reels, tall
 
@@ -245,6 +265,7 @@ Made for: Reels, tall
 
 ## Both Sides, Tall
 A wide shot floats in a black tall frame, and each line runs into your head and out the other side.
+Footage: Talking head. One person talks to the camera.
 Fits: Short honest talks, mindset, personal brands, one clear thought
 Made for: Reels, tall
 
@@ -253,10 +274,11 @@ Made for: Reels, tall
 - Captions: The sentence is the caption. 1 to 4 words on each side, all small letters, no box
 - Sound: A quiet, warm beat under the voice. A soft pen under each line. No hits
 - Fonts in the sample: Inter Medium, all small letters. Sentence 38 px, small labels 35 px, lines 3 px thick
-- Watch out: Do not crop the shot to fill the tall frame. No words over the face, the chest or the black. No push-in. No second font.
+- Watch out: Do not crop the shot to fill the tall frame. No words over the face, the chest or the black. No push-in. No second font. Not for a podcast shot with two people: the sentence needs one head in the middle.
 
 ## Windows Stack Behind You
 Every point opens a new window behind your head and pushes the last one back.
+Footage: Talking head. One person talks to the camera. Also works for: Screen demo.
 Fits: Software, AI tools, tutorials, showing an app
 Made for: Reels, tall
 
@@ -269,6 +291,7 @@ Made for: Reels, tall
 
 ## Evidence Wall
 The proof hangs on one long wall, and the camera follows the red string from piece to piece.
+Footage: Talking head. One person talks to the camera. Also works for: No face.
 Fits: Case studies, news, claims that need proof
 Made for: Reels, tall
 
@@ -281,6 +304,7 @@ Made for: Reels, tall
 
 ## Tier List
 The card hovers over the wrong row, changes its mind, then drops where it belongs.
+Footage: Talking head. One person talks to the camera.
 Fits: Opinions, tool reviews, comparing options
 Made for: Reels, tall
 
@@ -293,6 +317,7 @@ Made for: Reels, tall
 
 ## One Line Draws It All
 One line starts drawing and never stops. It becomes every idea you name.
+Footage: No face. Only a voice. The pictures or drawings do the work.
 Fits: Faceless pages, concepts, science, money ideas
 Made for: Reels, tall
 
@@ -305,6 +330,7 @@ Made for: Reels, tall
 
 ## Glow Word Behind You
 One glowing word burns behind your head while small words cut fast in front.
+Footage: Talking head. One person talks to the camera.
 Fits: Creative work, editors, makers, calm confident brands
 Made for: Reels, tall
 
@@ -317,6 +343,7 @@ Made for: Reels, tall
 
 ## Beat The Timer
 A clock races to zero, and every tip has to land before it gets there.
+Footage: Talking head. One person talks to the camera.
 Fits: Fast tips, answers, experts with no time to edit
 Made for: Reels, tall
 
@@ -329,6 +356,7 @@ Made for: Reels, tall
 
 ## Wide Film Reel
 A sideways shot in a tall feed, graded like a film, with one huge word on the chest.
+Footage: Talking head. One person talks to the camera. Also works for: Daily life.
 Fits: Personal brands, big promises, life and work stories
 Made for: Reels, wide
 
@@ -341,6 +369,7 @@ Made for: Reels, wide
 
 ## Full List, Then Cards
 Show the whole list first and scan it. Then each line opens into its own card.
+Footage: Talking head. One person talks to the camera.
 Fits: Tips, rules, lists people want to save
 Made for: Reels, wide
 

@@ -1,6 +1,7 @@
 # One Day, By The Clock
 Every place is a jump in time, and a big clock rolls through the hours to get there.
 
+Footage: Daily life. Clips from your day: places, hands, walking.
 Fits: Day in the life, travel, behind the scenes, a founder at work.
 Made for YouTube, 16:9. Sizes are for 1920 x 1080.
 

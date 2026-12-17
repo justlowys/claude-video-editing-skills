@@ -1,6 +1,7 @@
 # Coming Up Breakdown
 The best moment plays first, stops dead before the answer, then the real session starts at the board.
 
+Footage: Podcast or interview. Two people talk to each other.
 Fits: Coaching calls, business breakdowns, live advice.
 Made for YouTube, 16:9. Sizes are for 1920 x 1080.
 

@@ -1,6 +1,7 @@
 # Beat The Timer
 A clock races to zero, and every tip has to land before it gets there.
 
+Footage: Talking head. One person talks to the camera.
 Fits: Fast tips, answers, experts with no time to edit.
 Made for Reels, TikTok and Shorts, 9:16. Sizes are for 1080 x 1920.
 

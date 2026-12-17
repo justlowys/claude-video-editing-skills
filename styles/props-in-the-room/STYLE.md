@@ -1,6 +1,7 @@
 # Props In The Room
 Big solid objects stand in the room behind you and act out the line.
 
+Footage: Talking head. One person talks to the camera.
 Fits: Explaining a system, steps or a comparison.
 Made for YouTube, 16:9. Sizes are for 1920 x 1080.
 

@@ -1,6 +1,7 @@
 # One Shape Tells It
 One block stays on an empty page and turns into each new idea.
 
+Footage: Talking head. One person talks to the camera.
 Fits: Founders, advisers, software, anything that sells trust.
 Made for YouTube, 16:9. Sizes are for 1920 x 1080.
 

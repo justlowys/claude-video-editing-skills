@@ -1,6 +1,7 @@
 # The Cursor Does The Work
 Nothing appears by itself. A cursor clicks, drags and pulls every change on the screen.
 
+Footage: Screen demo. You show an app, a page or a tool. Also works for: Talking head.
 Fits: Software, AI tools, tutorials.
 Made for YouTube, 16:9. Sizes are for 1920 x 1080.
 

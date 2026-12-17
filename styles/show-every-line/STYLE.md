@@ -1,5 +1,6 @@
 # Show Every Line
 Every line gets acted out on screen, and the camera never stops moving.
+Footage: Talking head. One person talks to the camera. Also works for: Screen demo.
 Made for YouTube, 16:9. Sizes below are for 1920 x 1080. `example.html` is the same style as a tall Reel, and it runs: `python "$KIT/motion/render_edit.py" example.html --footage <your clip> --out out/test-v01.mp4`. `example.mp4` shows the result. `scan.json` holds the numbers of the wide version.
 
 ## The one rule

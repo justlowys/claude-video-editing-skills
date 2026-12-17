@@ -1,6 +1,7 @@
 # Big Claim Trailer
 The boldest question and answer, cut like a trailer. Then a card with the guest's name, and the talk starts.
 
+Footage: Podcast or interview. Two people talk to each other.
 Fits: Podcasts and interviews with a strong guest story.
 Made for YouTube, 16:9. Sizes are for 1920 x 1080.
 

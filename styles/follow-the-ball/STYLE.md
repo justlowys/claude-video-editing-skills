@@ -1,6 +1,7 @@
 # Follow The Ball
 One glowing ball runs through the whole video and becomes everything you talk about.
 
+Footage: No face. Only a voice. The pictures or drawings do the work.
 Fits: Feelings, ups and downs, introducing an idea.
 Made for YouTube, 16:9. Sizes are for 1920 x 1080.
 

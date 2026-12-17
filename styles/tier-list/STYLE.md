@@ -1,6 +1,7 @@
 # Tier List
 The card hovers over the wrong row, changes its mind, then drops where it belongs.
 
+Footage: Talking head. One person talks to the camera.
 Fits: Opinions, tool reviews, comparing options.
 Made for Reels, TikTok and Shorts, 9:16. Sizes are for 1080 x 1920.
 

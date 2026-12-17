@@ -1,6 +1,7 @@
 # Focus Pull Film
 The picture goes soft as the words go sharp, and the film bars close in on the big line.
 
+Footage: Talking head. One person talks to the camera. Also works for: Daily life.
 Fits: Stories, big promises, personal brands, luxury.
 Made for YouTube, 16:9. Sizes are for 1920 x 1080.
 

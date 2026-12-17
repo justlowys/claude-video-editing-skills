@@ -31,7 +31,7 @@ Both use the same files:
 Name the style after what the editing does ("Show Every Line"), never after a colour or a person.
 
 1. **The signature:** one sentence.
-2. **Fits:** which videos, YouTube or Reels.
+2. **Footage and fits:** talking head, podcast or interview, screen demo, daily life or no face. Then which topics, and YouTube or Reels.
 3. **The moves, in order:** the trigger word, the start and end state, the seconds, the easing, the gap, the sound.
 4. **One worked line:** a spoken line and exactly what happens on screen.
 5. **Pace:** shot length in the first 30 seconds and after. The longest time the screen may stay still.
@@ -49,7 +49,9 @@ Test it before you call it saved: use ONLY this folder to build 5 seconds on a n
 
 ## Use a style
 
-1. List the styles with one line each: name, signature, fits. If the user is not sure, pick the one that fits the video and say why.
+1. Look at the footage first. Take a few frames and decide what it is: talking head (one person talks to the camera), podcast or interview (two people talk), screen demo, daily life clips, or no face.
+   Then list only the styles whose "Footage" line matches, best match first, with one line each: name, signature, fits. If the user is not sure, pick the one that fits the video and say why.
+   If they ask for a style made for other footage, say so in one sentence and offer the nearest one that matches. Build theirs if they still want it.
 2. Read its whole folder. Start from `example.html`. Do not write the motion again from a description.
 3. Plan one visual for each line, then make a 10-second test.
 4. Compare with the saved `scan.json`:

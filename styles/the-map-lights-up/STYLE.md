@@ -1,6 +1,7 @@
 # The Map Lights Up
 The whole map is there from the start, almost invisible. Each box lights up as you name it.
 
+Footage: Talking head. One person talks to the camera.
 Fits: Lessons, processes, before and after.
 Made for YouTube, 16:9. Sizes are for 1920 x 1080.
 

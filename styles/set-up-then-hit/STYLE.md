@@ -1,6 +1,7 @@
 # Set Up, Then Hit
 A thin quiet line sets it up. A heavy word hits, and does what it says.
 
+Footage: Talking head. One person talks to the camera. Also works for: Podcast or interview.
 Fits: Coaches, experts, most talking Reels.
 Made for Reels, TikTok and Shorts, 9:16. Sizes are for 1080 x 1920.
 

@@ -1,6 +1,7 @@
 # The Stack Pushes Up
 Every new line comes in at the bottom and shoves the whole stack up.
 
+Footage: Daily life. Clips from your day: places, hands, walking. Also works for: No face.
 Fits: Mindset, stories, lines people want to save.
 Made for Reels, TikTok and Shorts, 9:16. Sizes are for 1080 x 1920.
 

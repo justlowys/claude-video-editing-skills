@@ -1,6 +1,7 @@
 # Glow Word Behind You
 One glowing word burns behind your head while small words cut fast in front.
 
+Footage: Talking head. One person talks to the camera.
 Fits: Creative work, editors, makers, calm confident brands.
 Made for Reels, TikTok and Shorts, 9:16. Sizes are for 1080 x 1920.
 

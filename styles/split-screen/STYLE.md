@@ -1,6 +1,7 @@
 # Split Screen
 You talk in the bottom half, and the top half answers every line with a move.
 
+Footage: Talking head. One person talks to the camera.
 Fits: Explaining numbers, tips and steps.
 Made for Reels, TikTok and Shorts, 9:16. Sizes are for 1080 x 1920.
 

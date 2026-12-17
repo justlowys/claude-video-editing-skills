@@ -1,6 +1,7 @@
 # Full List, Then Cards
 Show the whole list first and scan it. Then each line opens into its own card.
 
+Footage: Talking head. One person talks to the camera.
 Fits: Tips, rules, lists people want to save.
 Made for Reels, TikTok and Shorts, 16:9. Sizes are for 1920 x 1080.
 

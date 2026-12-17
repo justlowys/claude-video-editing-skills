@@ -1,6 +1,7 @@
 # Pop-Out Window
 You rise out of a small window, and a simple app card acts out each line above you.
 
+Footage: Talking head. One person talks to the camera. Also works for: Screen demo.
 Fits: AI tools, software, how-to tips, news about an app.
 Made for Reels, TikTok and Shorts, 9:16. Sizes are for 1080 x 1920.
 

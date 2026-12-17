@@ -1,6 +1,7 @@
 # Evidence Wall
 The proof hangs on one long wall, and the camera follows the red string from piece to piece.
 
+Footage: Talking head. One person talks to the camera. Also works for: No face.
 Fits: Case studies, news, claims that need proof.
 Made for Reels, TikTok and Shorts, 9:16. Sizes are for 1080 x 1920.
 

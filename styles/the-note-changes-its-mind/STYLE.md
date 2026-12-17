@@ -1,6 +1,7 @@
 # The Note Changes Its Mind
 Real moments go by, and a small note in the corner types, deletes and corrects itself.
 
+Footage: Daily life. Clips from your day: places, hands, walking. Also works for: No face.
 Fits: Day-in-the-life, travel, behind the scenes, quiet stories.
 Made for YouTube, 16:9. Sizes are for 1920 x 1080.
 
