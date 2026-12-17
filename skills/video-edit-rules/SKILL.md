@@ -20,7 +20,12 @@ If a skill and this file disagree, this file wins, unless the user's brand file 
 | Layout checks in a real browser | Playwright with Chromium |
 | Download a reference | yt-dlp, only for videos you have the right to use |
 
-`$KIT` in these skills means the folder where this repo lives.
+`$KIT` in these skills means this plugin's folder: `${CLAUDE_PLUGIN_ROOT}`.
+`python` means `~/video-styles/.venv/bin/python` when that file exists.
+
+**Copied and saved styles:** when the user picks a style (`copy-a-style`, `style-library`), the style sets the pace, the sound effects, the captions and the share of graphics. It wins over sections 6, 8, 9 and 10 on those points. It never wins over rights, real facts, clean cuts, the face and the hair, or the final loudness.
+
+**YouTube (1920x1080):** sections 1 to 6 and 10 to 14 hold. Keep text 60 px from each edge, and keep the bottom right corner clear for the time stamp. Section 7 is for tall video only.
 The shared scripts are in `$KIT/scripts/` (from this file: `../../scripts/`).
 The HTML templates are in `$KIT/templates/` (see the README there).
 Install what is missing, then tell the user what you installed.

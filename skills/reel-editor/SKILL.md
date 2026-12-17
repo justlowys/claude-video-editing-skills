@@ -15,6 +15,9 @@ Two jobs. Pick from the request.
 | The same clip, but opening on a stronger line | Hook recut |
 
 For a styled reel with scenes, use `talking-head-reel`. For ads, use `ad-video-editor`.
+For a reel edited like a video the user loves, use `copy-a-style`. For a style they saved or a ready-made one ("edit this in Show Every Line"), use `style-library`.
+
+**Copy the editing, not the colours.** When the user shows a reference, look at its moves 0.125 seconds apart before you choose a font.
 
 ## Cut and caption
 
@@ -30,7 +33,8 @@ The test: no dead air, no clipped word, every caption on screen and on its sound
 7. **Frame.** Crop to 1080x1920 around the smoothed face track. Change framing at each cut (1.0x, 1.15x, 1.32x) so joins do not jump.
 8. **Captions.** 2 to 5 words per group, bold sans, white, under the chin, Title Case (or the brand's case). Build them as one HTML layer from `$KIT/templates/` and render with HyperFrames.
 9. **Sound.** Voice at -14 LUFS. No effects unless the brand file asks. A bed only if the user wants one, 20 LU under.
-10. **Gate.** Run the quality gate in `video-edit-rules`, section 13.
+10. **Measure the edit.** `python $KIT/scripts/style_scan.py out/<file>.mp4 --out work/scan`. Open `shots.jpg` and the move sheets. If the picture sits still for more than 2 s, give that line a push-in, a cut or a graphic that does what it says. With a reference, add `--against <its scan.json>`.
+11. **Gate.** Run the quality gate in `video-edit-rules`, section 13.
 
 Defaults when there is no brand file:
 

@@ -1,0 +1,29 @@
+<!--{"size":"tall","seconds":9.16,"look":"48% 0%"}-->
+<style>
+.page{background:radial-gradient(90% 70% at 50% 42%,#fff8ef 0,#f0dcc4 100%);color:#1d1510}
+.t{position:absolute;left:0;right:0;text-align:center;letter-spacing:-.05em;line-height:1}.t i{font-style:normal;display:inline-block;white-space:pre}.k{color:#c8401c;font-weight:800}
+.pill{position:absolute;left:0;right:0;margin:0 auto;top:560px;height:170px;border-radius:85px;background:#c8401c;color:#fff;text-align:center;font:800 84px/164px Inter;letter-spacing:-.05em;overflow:hidden;white-space:nowrap}
+.day{position:absolute;left:240px;width:600px;height:124px;border-radius:24px;background:#fff;box-shadow:0 10px 26px #5a2a1022;font:700 66px/122px Inter;letter-spacing:-.04em;text-align:center}
+.cell{position:absolute;border:3px solid #e5d8c8;border-radius:20px;background:#fff}.lab{position:absolute;font:700 46px/1 Inter;color:#8a7768;letter-spacing:-.03em}
+.box{position:absolute;background:#c8401c;color:#fff;border-radius:20px;display:grid;place-items:center;text-align:center;font:800 50px/1.05 Inter;letter-spacing:-.04em;overflow:hidden}
+.ph{position:absolute;left:290px;width:500px;height:360px;border-radius:26px;box-shadow:12px 12px 0 #c8401c;background-color:#ddd}
+#pl i{font-style:normal;display:inline-block;white-space:pre}.cur{position:absolute;left:0;top:0;width:96px;height:110px}
+</style>
+<div class="page" id="p1"><div class="w" id="w1"><div class="t" id="h1" style="top:400px;font-size:104px;font-weight:500">Most people plan</div><div class="pill" id="pl"><i>their </i><i>week </i><i>backwards</i></div><div id="days"></div></div></div>
+<div class="page" id="p2"><div class="w" id="w2"><div id="cal"></div><div class="box" id="fr" style="left:360px;top:1290px;width:640px;height:150px"><span>Plan next week</span></div></div><svg class="cur" id="cu" viewBox="0 0 26 30"><path d="M3 2v21l5.5-5 3.6 8.4 4-1.7-3.6-8.2H20z" fill="#111" stroke="#fff" stroke-width="1.8"/></svg></div>
+<div class="page" id="p3"><div class="w" id="w3"><div class="t" id="h3" style="top:270px;font-size:112px;font-weight:500"><i>Pick </i><i class="k">one </i><i class="k">big </i><i class="k">thing</i></div>
+<div class="ph" data-strip="day-cafe.jpg" style="top:440px"></div><div class="ph" data-strip="pen.jpg" style="top:800px"></div><div class="ph" data-strip="walk.jpg" style="top:1160px"></div></div></div>
+<div class="page" id="p4"><div class="w" id="w4"><div class="t" id="h4" style="top:270px;font-size:104px;font-weight:500"><i>Guard </i><i>your </i><i class="k">mornings</i></div><div id="blk"></div><div class="box" id="call" style="left:370px;top:400px;width:340px;height:130px;background:#fff;color:#1d1510;border:5px solid #1d1510"><b>Call?</b></div></div></div>
+<script>
+const D=['Mon','Tue','Wed','Thu','Fri'],add=(id,h)=>document.getElementById(id).insertAdjacentHTML('beforeend',h);
+D.forEach((d,i)=>add('days',`<div class="day" style="top:${790+i*140}px">${d}</div>`));
+D.forEach((d,i)=>add('cal',`<div class="lab" style="left:110px;top:${535+i*190}px">${d}</div><div class="cell" style="left:360px;top:${530+i*190}px;width:640px;height:150px"></div>`));
+D.forEach((d,i)=>add('blk',`<div class="lab" style="left:110px;top:${590+i*190}px">${d}</div><div class="cell" style="left:300px;top:${560+i*190}px;width:700px;height:150px"></div><div class="box" id="b${i}" style="left:300px;top:${560+i*190}px;width:360px;height:150px"><span>Blocked</span></div>`));
+M.push('.cam',0,.42,1,1.02);M.push('.cam',2.54,3.86,1.02,1.05);
+M.cut('#p1',.42,2.54);M.open('#w1',.42,2.54,{origin:'540px 470px',from:1.75,drift:.88});M.write('#h1',.45,.42);M.words('#pl',[1.1,1.32,1.74]);M.pill('#pl',1.0,900);M.arrive('.day',1.0,{y:220,d:.38,gap:.06,ease:'back.out(1.5)'});M.flip('.day',1.74,140,{axis:'y',arc:110});
+M.cut('#p2',3.86,4.75);M.look('#w2',3.88,.5,555,1330,1.16);M.click('#cu',4.26,950,250,700,985);M.grow('#fr',4.3);tl.to('#w2',{scale:1.24,x:540-555*1.24,y:960-1330*1.24,duration:.36,ease:'none'},4.39);
+M.cut('#p3',4.75,6.92);M.open('#w3',4.75,6.92,{from:1.2,drift:1.12,origin:'50% 52%'});M.words('#h3',[4.86,5.12,5.4,5.76]);M.live('.ph',4.75,6.92);M.arrive('.ph',5.12,{y:500,d:.5,gap:.13});M.pick('.ph',1,5.74,{axis:'y',away:40,grow:1.28});
+M.cut('#p4',6.92);M.open('#w4',6.92,DUR,{from:1.5,d:1.1,drift:.9,origin:'28% 30%'});M.words('#h4',[7.01,7.4,7.5]);D.forEach((d,i)=>M.grow('#b'+i,7.2+i*.13));
+tl.fromTo('#call',{y:-700,rotation:-8},{y:20,rotation:3,duration:.34,ease:'power2.in'},7.98);M.knock('#blk',8.32);tl.to('#call',{y:-260,x:420,rotation:40,opacity:0,duration:.42,ease:'power2.out'},8.34);
+M.done();
+</script>

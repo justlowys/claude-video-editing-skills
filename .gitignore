@@ -12,3 +12,4 @@ __pycache__/
 proj/
 render/
 _work/
+!styles/*/example.mp4

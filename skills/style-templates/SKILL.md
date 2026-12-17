@@ -18,7 +18,8 @@ One copied edit gives you a few scenes. A real video needs more. This skill grow
 - The user's footage or transcript, for the words.
 - The generic templates in `$KIT/templates/` (read its README). Start from them. Do not write scenes from a blank page.
 
-If there is no measured style yet, stop. Run `copy-a-reel` or `brand-kit` first.
+If there is no measured style yet, stop. Run `copy-a-style`, `copy-a-reel` or `brand-kit` first.
+Each template needs its own move that acts out its line. Use `$KIT/motion/motion.js`. Save the finished set with `style-library`, so it has a name.
 
 ## Step 1. Write the style card
 

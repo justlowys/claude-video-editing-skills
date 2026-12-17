@@ -1,0 +1,8 @@
+{
+  "name": "justscale-video",
+  "description": "Video editing skills for Claude Code, from JustScale.",
+  "owner": {"name": "JustScale", "url": "https://justscale.io"},
+  "plugins": [
+    {"name": "video-editing", "source": "./", "description": "Copy any editing style, YouTube or Reel, and use it on your own footage."}
+  ]
+}

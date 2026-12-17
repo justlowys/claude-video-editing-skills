@@ -1,0 +1,86 @@
+{
+ "video": "y12.mp4",
+ "size": [
+  1280,
+  720
+ ],
+ "fps": 24.0,
+ "from": 0,
+ "all": {
+  "seconds": 9.25,
+  "shots": 6,
+  "typical_shot": 1.71,
+  "longest_shot": 2.29,
+  "still_share": 0.18,
+  "longest_still": 0.29,
+  "moves_per_10s": 8.6
+ },
+ "shots": [
+  {
+   "start": 0.0,
+   "seconds": 0.46
+  },
+  {
+   "start": 0.46,
+   "seconds": 2.08
+  },
+  {
+   "start": 2.54,
+   "seconds": 1.33
+  },
+  {
+   "start": 3.88,
+   "seconds": 0.88
+  },
+  {
+   "start": 4.75,
+   "seconds": 2.21
+  },
+  {
+   "start": 6.96,
+   "seconds": 2.29
+  }
+ ],
+ "moves": [
+  {
+   "start": 0.58,
+   "seconds": 0.62,
+   "size": 10.7
+  },
+  {
+   "start": 1.92,
+   "seconds": 0.08,
+   "size": 4.3
+  },
+  {
+   "start": 4.04,
+   "seconds": 0.21,
+   "size": 4.7
+  },
+  {
+   "start": 4.33,
+   "seconds": 0.12,
+   "size": 9.0
+  },
+  {
+   "start": 5.12,
+   "seconds": 0.54,
+   "size": 12.4
+  },
+  {
+   "start": 5.83,
+   "seconds": 0.21,
+   "size": 10.7
+  },
+  {
+   "start": 7.38,
+   "seconds": 0.58,
+   "size": 10.6
+  },
+  {
+   "start": 8.33,
+   "seconds": 0.12,
+   "size": 4.8
+  }
+ ]
+}

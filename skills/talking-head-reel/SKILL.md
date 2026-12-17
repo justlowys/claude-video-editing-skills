@@ -78,6 +78,21 @@ Start from `$KIT/templates/` (see the README there) and the brand pieces in `bra
 
 Pills and cards go on the real footage, under the chin. No cut-out of the speaker over a new background on organic reels.
 
+## Make each scene do what the line says
+
+A scene that only shows the spoken words on a card is a caption. Before you build one, ask: "What would this line look like if it happened?"
+
+| The line | A weak scene | A scene that acts |
+|---|---|---|
+| "Most people do it backwards" | The word "backwards" in a box | The list turns round |
+| "Pick one" | A card that says "Pick one" | Three options, two step back, one grows |
+| "Guard your mornings" | A calendar icon | Each morning gets blocked, then a call bounces off |
+
+- The moves are ready in `$KIT/motion/motion.js`: open, words, arrive, pill, grow, flip, pick, count, click, slam, knock and more.
+- Render them over the clip with `$KIT/motion/render_edit.py`. `$KIT/styles/show-every-line/example.html` is a whole working Reel.
+- Start each move 2 frames before its word.
+- Check with `python $KIT/scripts/style_scan.py out/<file>.mp4 --out work/scan`: look at the move sheets, not only at single frames.
+
 ## Step 7. Plan, then build
 
 1. Write `work/plan.md`: one row per line with time, words, framing, caption groups, scene (if any).

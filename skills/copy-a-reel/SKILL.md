@@ -8,6 +8,7 @@ description: Recreate a short-form edit (Reel, TikTok, Short) exactly on new foo
 Read `video-edit-rules` first. Its rules apply to every step here.
 
 The goal: a video that cuts, moves, looks and sounds like the model edit, frame for frame.
+To use an editing style on new words, or to copy a YouTube video, use `copy-a-style` instead.
 The test: a side-by-side and a per-frame difference score show no gap the user can see.
 
 Only copy reels the user has the right to study. A copy is for practice or for building a style. Never post it as your own.
@@ -41,6 +42,8 @@ Skip this step when the user hands you footage that is already cut to match.
 If no footage matches, say so. Offer the `style-templates` route instead: copy the techniques onto the user's own footage.
 
 ## Step 3. Map the shots
+
+Start with `python $KIT/scripts/style_scan.py source/model.mp4 --out work/model`. It lists the shots and moves, and makes sheets with frames 0.125 s apart. Check its cuts by eye, then do the steps below.
 
 1. Find every picture cut in the model: a jump in frame difference above about 3x the median of its neighbours.
 2. Write `work/shots.json`. One entry per shot: start frame, end frame, what is on screen (footage, scene, b-roll), and the words spoken.
