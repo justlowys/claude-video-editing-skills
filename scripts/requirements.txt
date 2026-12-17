@@ -1,5 +1,5 @@
 faster-whisper
-opencv-python
+opencv-python<5
 numpy
 pillow
 playwright

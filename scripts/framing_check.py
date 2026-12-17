@@ -23,6 +23,8 @@ def look(path, every=0.25, start=0.0, seconds=None, motion=False):
         import numpy as np
     except ImportError:
         die("opencv-python and numpy are required: pip install opencv-python numpy")
+    if not hasattr(cv2, "CascadeClassifier"):   # version 5 of opencv has no face finder inside
+        die("this needs opencv 4. Run: \"%s\" -m pip install \"opencv-python<5\"" % sys.executable)
     cap = cv2.VideoCapture(str(path))
     fps, w, h = cap.get(5) or 30, int(cap.get(3)), int(cap.get(4))
     if start:
