@@ -36,15 +36,13 @@ const M = {
   // pick one: it grows, the others step back and fade
   pick(s, n, t, o = {}) { all(s).forEach((e, i) => tl.to(e, i === n ? { scale: o.grow ?? 1.2, duration: 0.42, ease: 'back.out(1.6)' } : { scale: 0.84, opacity: 0.28, [o.axis ?? 'x']: (i < n ? -1 : 1) * (o.away ?? 70), duration: 0.36, ease: 'power3.inOut' }, t)); },
   // a number counts up to the real figure
-  count(s, t, to, o = {}) { const n = Math.round((o.d ?? 0.8) * 30), f = (v) => (o.before ?? '') + Math.round(v).toLocaleString('en-US') + (o.after ?? ''); tl.set(s, { textContent: f(o.from ?? 0) }, 0); for (let i = 1; i <= n; i++) { const u = 1 - Math.pow(1 - i / n, 3); tl.set(s, { textContent: f((o.from ?? 0) + (to - (o.from ?? 0)) * u) }, t + i / 30); } },
+  count(s, t, to, o = {}) { const n = Math.round((o.d ?? 0.8) * 60), f = (v) => (o.before ?? '') + Math.round(v).toLocaleString('en-US') + (o.after ?? ''); tl.set(s, { textContent: f(o.from ?? 0) }, 0); for (let i = 1; i <= n; i++) { const u = 1 - Math.pow(1 - i / n, 3); tl.set(s, { textContent: f((o.from ?? 0) + (to - (o.from ?? 0)) * u) }, t + i / 60); } },
   // the mouse goes to (x, y) and clicks at time t
   click(s, t, x0, y0, x, y, d = 0.4) { tl.set(s, { opacity: 0 }, 0); tl.set(s, { opacity: 1 }, t - d - 0.04); tl.fromTo(s, { x: x0, y: y0 }, { x, y, duration: d, ease: 'power2.inOut' }, t - d - 0.04); tl.to(s, { scale: 0.82, duration: 0.06, yoyo: true, repeat: 1 }, t); },
   // big to size in a few frames
   slam(s, t, from = 1.5, d = 0.13) { tl.set(s, { opacity: 0 }, 0); tl.set(s, { opacity: 1 }, t - EARLY); tl.fromTo(s, { scale: from }, { scale: 1, duration: d, ease: 'power4.out', immediateRender: false }, t - EARLY); },
   // a short shake that dies out
   knock(s, t, n = 18) { [[-n, n * 0.5], [n * 0.7, -n * 0.4], [-n * 0.4, n * 0.2], [0, 0]].forEach(([x, y], i) => tl.set(s, { x, y }, t + i / 24)); },
-  // a clip that keeps playing inside a frame. The picture is a strip of 24 frames (6 across, 4 down) from render_edit.py --strip
-  live(s, a, b) { all(s).forEach((e) => { e.style.backgroundSize = '600% 400%'; e.style.backgroundImage = `url(assets/${e.dataset.strip})`; for (let i = 0; a + i / 12 < b; i++) { const f = i % 24; tl.set(e, { backgroundPosition: `${(f % 6) * 20}% ${Math.floor(f / 6) * 100 / 3}%` }, a + i / 12); } }); },
   // call once, at the end
   done() { tl.set({}, {}, DUR); window.__timelines = window.__timelines || {}; window.__timelines.main = tl; },
 };

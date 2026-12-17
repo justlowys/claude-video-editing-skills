@@ -27,7 +27,7 @@ Every move starts on a spoken word. Start it 2 frames early, so it is readable a
 | 10 | Screen zoom before the click | first word about that part | whole screen | 210% on the part you name, then creep to 220% | 0.5 | power3 in-out |
 | 11 | Mouse click | 0.02 to 0.04 before the box grows | mouse at 100% | 82% and back | 0.06 down, 0.06 up | none |
 
-Clips play inside the picture frames, 12 pictures a second. They never freeze.
+Real clips play inside the picture frames at full speed (`data-video`). They never freeze.
 Something new moves every quarter to half a second inside a page.
 
 ## Worked lines (our sample)

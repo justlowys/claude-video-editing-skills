@@ -1,4 +1,4 @@
-<!--{"size": "wide", "seconds": 9.2, "start": 0}-->
+<!--{"size": "wide", "seconds": 9.2, "start": 0, "look": "none"}-->
 <!-- Punch In On Every Point. The scene is drawn at 1280 x 720 and scaled 1.5 times. The moves are in the last block of the script -->
 <style>
 @font-face{font-family:Montserrat;src:url(assets/montserrat.ttf);font-weight:100 900}
@@ -12,32 +12,32 @@ svg{position:absolute;overflow:visible}b,strong{font-weight:inherit}
 <div id="stage">
 <style>
 /* Punch In On Every Point: the shot jumps closer on each stressed word, and each box shoves the last one up */
-.cam{filter:saturate(.3) contrast(1.1) brightness(1.06)}.bx{left:0;right:0;text-align:center}.bx b{display:inline-block;background:#0a0a0a;font:800 76px/1 Montserrat;letter-spacing:-.025em;padding:13px 24px 16px;white-space:nowrap;text-transform:uppercase}.bx .y{background:#ffd400;color:#0a0a0a;font-size:104px}
+.cam{filter:saturate(.3) contrast(1.1) brightness(1.06)}.bx{left:0;right:0;text-align:center}.bx b{display:inline-block;background:#0a0a0a;font:800 62px/1 Montserrat;letter-spacing:-.025em;padding:13px 24px 16px;white-space:nowrap;text-transform:uppercase}.bx .y{background:#ffd400;color:#0a0a0a;font-size:84px}
 .yl{background:#ffd400;overflow:hidden}#fz{position:absolute;left:0;top:-140px;width:1280px;height:860px;max-width:none}#fw{transform-origin:0 0;filter:grayscale(1) contrast(1.25) drop-shadow(0 0 0 #fff)}
 .tg{background:#e8e6e1;box-shadow:0 0 0 60px #e8e6e1}.sw{left:240px;top:250px;width:800px;height:220px;border-radius:110px;background:#fff;box-shadow:0 24px 60px #0002}.kn{left:14px;top:14px;width:386px;height:192px;border-radius:96px;background:#0a0a0a}.lb{top:0;width:400px;text-align:center;font:800 62px/220px Montserrat;letter-spacing:-.03em}
 </style>
-<div id="g"><div class="f" id="A"><div class="a bx" id="a1" style="top:590px"><b>Most people</b></div><div class="a bx" id="a2" style="top:590px"><b>plan their week</b></div><div class="a bx" id="a3" style="top:560px"><b class="y" id="fl">backwards</b></div></div>
+<div id="g"><div class="f" id="A"><div class="a bx" id="a1" style="top:602px"><b>Most people</b></div><div class="a bx" id="a2" style="top:602px"><b>plan their week</b></div><div class="a bx" id="a3" style="top:592px"><b class="y" id="fl">backwards</b></div></div>
 <div class="f tg" id="t"><div class="f" id="tk"><div class="a sw"><div class="a kn" id="kn"></div><div class="a lb" id="mo" style="left:0;color:#fff">MONDAY</div><div class="a lb" id="fr" style="left:400px;color:#a5a29b">FRIDAY</div></div></div></div>
-<div class="f" id="C"><div class="a bx" id="c1" style="top:590px"><b>Pick one</b></div></div>
+<div class="f" id="C"><div class="a bx" id="c1" style="top:602px"><b>Pick one</b></div></div>
 <div class="f yl" id="Y"><div class="a" id="fw"><img id="fz" src="assets/freeze.png" alt=""></div><div class="a bx" id="y1" style="top:270px;text-align:left;left:56px"><b style="font-size:100px">one</b></div><div class="a bx" id="y2" style="top:392px;text-align:left;left:56px"><b style="font-size:128px;background:#fff;color:#0a0a0a">big thing</b></div></div>
-<div class="f" id="D"><div class="a bx" id="d1" style="top:470px"><b>Guard your</b></div><div class="a bx" id="d2" style="top:572px"><b class="y">mornings</b></div></div></div>
+<div class="f" id="D"><div class="a bx" id="d1" style="top:500px"><b>Guard your</b></div><div class="a bx" id="d2" style="top:592px"><b class="y">mornings</b></div></div></div>
 </div>
 <script>
 {
 // ---- CHANGE THESE FOUR FOR YOUR CLIP ----
 const W={most:.2,people:.48,plan:.92,their:1.1,week:1.32,backwards:1.74,so:2.62,i:2.76,plan2:3.14,mine:3.4,on:3.92,friday:4.14,pick:4.86,one:5.12,big:5.4,thing:5.76,guard:7.01,your:7.4,mornings:7.5}; // the second each word starts
 const CUT=[0,2.54,4.75,6.92],L=2/24;  // the second each sentence starts. L = graphics land 2 frames before the word
-const HEAD=[[613,165],[514,165],[740,165],[740,165]],HAIR=[70,60,60,66];  // per sentence: middle of the face [x,y] and top of the hair (y), with the clip scaled to 720 high
+const HEAD=[[640,165],[640,165],[640,165],[640,165]],HAIR=[70,60,60,66];  // per sentence: middle of the face [x,y] and top of the hair (y), with the clip scaled to 720 high
 const CW=1280,ROOM=140;  // clip width when it is 720 high (1280 for 16:9, 405 for 9:16). ROOM = extra rows above the frame in our sample clip, 0 for yours
 // ---- helpers ----
 const tl=gsap.timeline({paused:true}),R=document.getElementById('root'),DUR=+R.dataset.duration,P=false;
 const FW=P?720:1280,FH=P?1280:720,B=P?1280/720:1;           // frame, and base scale of the 1280x720 plate
-const gap=()=>P?(K.top?52:44):(K.left?58:34);   // plate rows above the old frame, top of the hair per take, clear space above it: 8% of a side or half window
+const gap=()=>P?(K.top?58:92):(K.left?58:52);   // plate rows above the old frame, top of the hair per take, clear space above it: 7% of a full frame, 8% of a side or half window
 const $=s=>document.querySelectorAll(s);
 const K={top:0,left:0,free:false,freeX:false,
  // camera: from t to e, put the head of take n at (x,y) with zoom z, with a slow push. The hair always keeps gap() px of clear space under the window top
  // (K.top). A cut-out with a K.top stands in front of graphics, so K.top only caps it and the window is the frame itself.
- shot(t,e,n,x,y,z,push=1.035,sel='.cam'){const s=B*z,over=sel==='.cut'&&K.top>0,win=over?0:K.top,g=gap(),f=k=>{const S=s*k,cap=over?K.top:win+ROOM*S;return{scale:S,x:Math.min(K.left,Math.max(K.freeX?-9999:FW-CW*S,x-HEAD[n][0]*S)),y:Math.max(win+g+HAIR[n]*S,Math.min(cap,Math.max(K.free?-9999:FH-720*S,y-HEAD[n][1]*S)))}};
+ shot(t,e,n,x,y,z,push=1.035,sel='.cam'){const hx=HEAD[n][0],need=!K.left&&Math.abs(x-FW/2)<1?FW/2/Math.min(hx,CW-hx):0,s=Math.max(B*z,need),over=sel==='.cut'&&K.top>0,win=over?0:K.top,g=gap(),f=k=>{const S=s*k,cap=over?K.top:win+ROOM*S;return{scale:S,x:Math.min(K.left,Math.max(K.freeX?-9999:FW-CW*S,x-HEAD[n][0]*S)),y:Math.max(win+g+HAIR[n]*S,Math.min(cap,Math.max(K.free?-9999:FH-720*S,y-HEAD[n][1]*S)))}};
   tl.fromTo(sel,f(1),{...f(push),duration:e-t-.001,ease:'none',immediateRender:t===0},t)},
  on(s,a,b=DUR+1){if(a-L>0)tl.set(s,{opacity:0},0);tl.set(s,{opacity:1},Math.max(0,a-L));if(b<DUR)tl.set(s,{opacity:0},b)},   // hard cut on and off
  pop(s,t,o={}){tl.fromTo(s,{opacity:0,y:o.y??18,scale:o.s??1},{opacity:1,y:0,scale:1,duration:o.d??.28,ease:o.e??'power3.out',stagger:o.g??0},Math.max(0,t-L))},
@@ -66,8 +66,6 @@ const K={top:0,left:0,free:false,freeX:false,
  slam(s,t,from=1.5,d=.13){tl.fromTo(s,{scale:from},{scale:1,duration:d,ease:'power4.out',immediateRender:false},Math.max(0,t-L))},
  // knock a layer: short decaying shake
  knock(s,t,n=10){[[-n,n*.5],[n*.7,-n*.4],[-n*.4,n*.2],[0,0]].forEach(([x,y],i)=>tl.set(s,{x,y},t+i/24))},
- // pictures that keep playing inside a frame: strip of 24 frames, 12 a second
- live(sel,a,b){$(sel).forEach(e=>{const u=e.firstElementChild;u.style.backgroundImage=`url(assets/sp-${e.dataset.l}.jpg)`;for(let i=0;a+i/12<b;i++){const f=Math.min(23,i);tl.set(u,{backgroundPosition:`${f%6*20}% ${Math.floor(f/6)*100/3}%`},a+i/12)}})},
  hold(){tl.set({}, {}, DUR);window.__timelines=window.__timelines||{};window.__timelines.main=tl}
 };
 // ---- put your clip on the stage ----
@@ -76,11 +74,11 @@ stage.prepend(clip);
 document.querySelectorAll('.cam').forEach(e=>e.style.width=CW+'px');document.querySelectorAll('.cam video').forEach(v=>{v.style.top=-ROOM+'px';v.style.width=CW+'px';v.style.height=720+ROOM+'px'});
 // ---- the moves of this style ----
 // jump zooms: each stressed word is a step closer, no easing between steps
-[[0,.2,0,640,190,1],[.2,.9,0,640,200,1.1],[.9,1.74,0,640,215,1.2],[1.74,2.54,0,640,232,1.36],[2.54,3.2,1,640,190,1],[4.75,5.12,2,640,190,1.02],[5.12,5.78,2,640,212,1.22],[6.36,7.01,2,640,190,1.02],[7.01,7.5,2,640,212,1.2],[7.5,9.3,2,640,228,1.32]].forEach(([a,b,n,x,y,z])=>K.shot(a,b,n,x,y,z,1.012));
+[[0,.2,0,640,190,1],[.2,.9,0,640,200,1.08],[.9,1.74,0,640,215,1.16],[1.74,2.54,0,640,232,1.25],[2.54,3.2,1,640,190,1],[4.75,5.12,2,640,190,1.02],[5.12,5.78,2,640,212,1.22],[6.36,7.01,2,640,190,1.02],[7.01,7.5,2,640,212,1.14],[7.5,9.3,2,640,228,1.24]].forEach(([a,b,n,x,y,z])=>K.shot(a,b,n,x,y,z,1.012));
 const up=(s,t,y)=>tl.to(s,{y,duration:.12,ease:'power4.out'},t-L);
-K.on('#A',0,2.54);K.on('#a1',W.most);K.slam('#a1',W.most);K.on('#a2',.92);K.slam('#a2',.92);up('#a1',.92,-104);
+K.on('#A',0,2.54);K.on('#a1',W.most);K.slam('#a1',W.most);K.on('#a2',.92);K.slam('#a2',.92);up('#a1',.92,-92);
 // "backwards": the box lands mirrored, then flips the right way round
-K.on('#a3',1.74);K.slam('#a3',1.74,1.7);up('#a2',1.74,-130);tl.set('#a1',{opacity:0},1.74-L);tl.set('#fl',{scaleX:-1},0);tl.to('#fl',{scaleX:1,duration:.2,ease:'power3.inOut'},2.04);K.knock('#A',1.74,12);
+K.on('#a3',1.74);K.slam('#a3',1.74,1.7);up('#a2',1.74,-102);tl.set('#a1',{opacity:0},1.74-L);tl.set('#fl',{scaleX:-1},0);tl.to('#fl',{scaleX:1,duration:.2,ease:'power3.inOut'},2.04);K.knock('#A',1.74,12);
 // "Friday": the switch slams across and the whole frame takes the hit
 K.cut('#t',3.2,4.75);tl.fromTo('#tk',{scale:1},{scale:1.1,duration:.9,ease:'none'},3.2);const f=4.06;tl.to('#kn',{x:16,duration:.16,ease:'power2.out'},3.46);tl.to('#kn',{x:0,duration:.2,ease:'power2.inOut'},3.66);tl.fromTo('#kn',{x:0},{x:386,duration:.13,ease:'power4.in',immediateRender:false},f-.04);tl.set('#mo',{color:'#a5a29b'},f+.04);tl.set('#fr',{color:'#fff'},f+.04);tl.set('#tk',{scale:1.32},f+.1);K.knock('#t',f+.1,16);tl.to('#tk',{scale:1.36,duration:.55,ease:'none'},f+.14);
 K.on('#C',4.86,5.78);K.slam('#c1',4.86);

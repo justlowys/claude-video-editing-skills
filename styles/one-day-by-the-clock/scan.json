@@ -4,37 +4,37 @@
   1280,
   720
  ],
- "fps": 24.0,
+ "fps": 48.0,
  "from": 0,
  "all": {
   "seconds": 9.25,
   "shots": 6,
   "typical_shot": 1.31,
-  "longest_shot": 3.25,
-  "still_share": 0.13,
-  "longest_still": 0.42,
-  "moves_per_10s": 9.7
+  "longest_shot": 3.27,
+  "still_share": 0.42,
+  "longest_still": 0.48,
+  "moves_per_10s": 4.3
  },
  "shots": [
   {
    "start": 0.0,
-   "seconds": 1.33
+   "seconds": 1.31
   },
   {
-   "start": 1.33,
-   "seconds": 3.25
+   "start": 1.31,
+   "seconds": 3.27
   },
   {
    "start": 4.58,
-   "seconds": 1.0
+   "seconds": 0.98
   },
   {
-   "start": 5.58,
+   "start": 5.56,
    "seconds": 0.96
   },
   {
-   "start": 6.54,
-   "seconds": 1.29
+   "start": 6.52,
+   "seconds": 1.31
   },
   {
    "start": 7.83,
@@ -43,49 +43,24 @@
  ],
  "moves": [
   {
-   "start": 1.62,
-   "seconds": 0.12,
-   "size": 12.6
-  },
-  {
-   "start": 1.83,
+   "start": 3.25,
    "seconds": 0.08,
-   "size": 12.0
-  },
-  {
-   "start": 2.29,
-   "seconds": 0.08,
-   "size": 12.0
-  },
-  {
-   "start": 2.92,
-   "seconds": 0.12,
-   "size": 13.2
-  },
-  {
-   "start": 3.12,
-   "seconds": 0.08,
-   "size": 12.1
-  },
-  {
-   "start": 3.29,
-   "seconds": 0.08,
-   "size": 23.6
+   "size": 13.7
   },
   {
    "start": 3.42,
-   "seconds": 0.29,
-   "size": 15.1
+   "seconds": 0.08,
+   "size": 7.5
   },
   {
-   "start": 3.92,
-   "seconds": 0.12,
-   "size": 13.1
+   "start": 4.17,
+   "seconds": 0.08,
+   "size": 7.3
   },
   {
-   "start": 4.08,
-   "seconds": 0.25,
-   "size": 14.5
+   "start": 4.77,
+   "seconds": 0.08,
+   "size": 7.6
   }
  ]
 }

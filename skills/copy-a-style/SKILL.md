@@ -17,7 +17,7 @@ For a frame-exact copy of one short Reel, use `copy-a-reel`. For the cut, captio
 ## 1. Get two files
 
 - **The model:** a video file. For a long video, take the part the user loves, 30 to 120 seconds. Include the opening.
-- **The footage:** the user's own clip with clean voice. Look at one frame first. If the hair already touches the top edge, no edit can bring it back: say so, and ask for another take or a wider original.
+- **The footage:** the user's own clip with clean voice. Look at one frame first. Run `python "$KIT/scripts/framing_check.py" source/clip.mp4 --find`. If the hair already touches the top edge, no edit can bring it back: say so, and ask for another take or a wider original.
 
 If the user gives only a link, ask for the file, or a screen recording of that part with sound. Do not work around a site's download or robot check.
 Study the model only to learn the method. Never put its footage, voice, music, logo or words in the user's video.
@@ -80,7 +80,13 @@ Show the user the table and the five answers in plain words. Keep going unless t
    `python "$KIT/motion/render_edit.py" work/edit.html --footage source/cut.mp4 --out out/test-v01.mp4`
    The moves are ready in `$KIT/motion/motion.js`. `$KIT/styles/show-every-line/example.html` is a whole working edit. Start from a folder in `$KIT/styles/` when one is close.
 6. Match the colour and light of all clips first (exposure, then white balance, then contrast), so cutaways look like one video.
-7. Put each word on screen as it is said. Show all of the speaker's hair. Keep text off the face.
+7. Put each word on screen as it is said. Keep text off the face.
+8. The speaker sits in the middle, with all of the hair and clear space above it. The renderer does this by itself. In a side panel or a circle, the head sits in the middle of that panel. Beside a graphic, it keeps one place: never jump sideways between cuts.
+9. Smooth: leave `--fps` out. The renderer uses twice the rate of the clip (24 gives 48, 30 gives 60). Never put a 24 clip in a 30 video. Clips inside frames are real video (`data-video`), never a row of stills.
+
+Then check it, before anyone sees it:
+`python "$KIT/scripts/framing_check.py" out/test-v01.mp4` (add `--side` when the speaker sits beside a graphic).
+It measures stutter, space above the hair, and the middle. Fix every FAIL and render again. Never show a clip that fails. Then open frames from each shot and look: the tool only sees faces that look at the camera.
 
 Use only real numbers, names and screenshots. If the line needs proof the user did not give, ask for it.
 

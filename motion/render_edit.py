@@ -2,15 +2,17 @@
 """Render an edit: the user's clip with HTML scenes on top, wide or tall.
 
   python render_edit.py work/edit.html --footage source/clip.mp4 --out out/talk-v01.mp4
-  python render_edit.py --strip source/walk.mp4 --out work/assets/walk.jpg     (a strip for M.live)
 
 work/edit.html holds only <style>, the scenes and one <script> that uses motion.js. Its first line sets the job:
   <!--{"size": "wide", "seconds": 9.2, "start": 0}-->
   size     "wide" = 1920x1080 for YouTube, "tall" = 1080x1920 for Reels
   seconds  length of this edit. start = where it begins in the clip. Cut the talk first
-  look     optional, where the crop sits, "50% 20%" by default. Keep all of the hair in the frame
+  look     leave it out: the kit finds the head, puts it in the middle and keeps clear space above the hair.
+           "50% 20%" sets the crop by hand. "none" uses the clip as it is
 The clip is in <div class="cam">. Zoom it with M.push('.cam', ...). Scenes sit over it.
-Pictures go in an assets/ folder beside edit.html. The voice comes from the clip, or from --audio (a finished mix).
+Pictures and other clips go in an assets/ folder beside edit.html. A clip that plays inside a frame:
+  <div class="ph" data-video="walk.mp4" data-on="4.75" data-for="2.17" data-from="0.3"></div>
+  (on screen at second 4.75, for 2.17 seconds, starting 0.3 seconds into the clip) The voice comes from the clip, or from --audio (a finished mix).
 """
 import argparse
 import json
@@ -43,9 +45,26 @@ def gsap():
     return f
 
 
-def strip(clip, out):
-    Path(out).parent.mkdir(parents=True, exist_ok=True)
-    run(["ffmpeg", "-v", "error", "-y", "-i", clip, "-vf", "fps=12,scale=420:-2,tile=6x4", "-frames:v", "1", "-q:v", "4", out])
+def clips(html):
+    """data-video="..." becomes a real clip in the frame. It plays at its own full rate."""
+    n = [0]
+
+    def one(m):
+        n[0] += 1
+        g = dict(re.findall(r'data-(video|on|for|from)="([^"]*)"', m.group(0)))
+        if not all(k in g for k in ("on", "for")):
+            sys.exit('data-video="%s" also needs data-on and data-for' % g["video"])
+        return '%s<video id="in%d" class="clip in" data-start="%s" data-duration="%s" data-media-start="%s" data-track-index="%d" src="assets/%s" muted playsinline></video>' % (
+            m.group(0), n[0], g["on"], g["for"], g.get("from", "0"), 40 + n[0], g["video"])
+    return re.sub(r'<[a-z]+\b[^>]*\bdata-video="[^"]*"[^>]*>', one, html)
+
+
+def smooth_rate(clip):
+    """24 gives 48, 25 gives 50, 30 gives 60. Any other mix repeats frames unevenly, and the eye sees a stutter."""
+    p = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=avg_frame_rate", "-of", "csv=p=0", str(clip)], capture_output=True, text=True)
+    a, _, b = p.stdout.strip().strip(",").partition("/")
+    rate = round(float(a) / float(b or 1)) if a and float(a) else 30
+    return rate * 2 if rate <= 30 else min(rate, 60)
 
 
 def main():
@@ -54,14 +73,11 @@ def main():
     ap.add_argument("--footage")
     ap.add_argument("--audio", help="a finished mix. It must start where the edit starts")
     ap.add_argument("--out", required=True)
-    ap.add_argument("--fps", type=int, default=30)
-    ap.add_argument("--strip", metavar="CLIP", help="make a 24-frame strip of CLIP and stop")
+    ap.add_argument("--fps", type=int, default=0, help="default: twice the rate of the clip, so the footage repeats evenly and the graphics move smoothly")
     a = ap.parse_args()
     for t in ("ffmpeg", "npx"):
         if not shutil.which(t):
             sys.exit("%s is missing. Install it first." % t)
-    if a.strip:
-        return strip(a.strip, a.out)
     if not a.edit or not a.footage:
         ap.error("edit.html and --footage are needed")
     if Path(a.out).exists():
@@ -74,6 +90,8 @@ def main():
     if "<script>" not in body:
         sys.exit("edit.html has no <script>")
     w, h = (1920, 1080) if job.get("size", "wide") == "wide" else (1080, 1920)
+    if not a.fps:
+        a.fps = smooth_rate(a.footage)
     sec, start = float(job["seconds"]), float(job.get("start", 0))
     proj = Path(a.edit).resolve().parent / ".build"
     shutil.rmtree(proj, ignore_errors=True)
@@ -85,7 +103,18 @@ def main():
         shutil.copy(f, proj / "assets" / f.name)
     shutil.copy(gsap(), proj / "assets/gsap.min.js")
     shutil.copy(KIT / "motion/motion.js", proj / "assets/motion.js")
-    run(["ffmpeg", "-v", "error", "-y", "-ss", start, "-t", sec, "-i", a.footage, "-an", "-r", a.fps, "-c:v", "libx264",
+    crop = []
+    if "look" not in job:
+        sys.path.insert(0, str(KIT / "scripts"))
+        from framing_check import crop_for
+        box, note = crop_for(a.footage, w, h, start, sec)
+        if box:
+            crop = ["-vf", box]
+        elif note.startswith("HAIR"):
+            sys.exit(note)
+        if note:
+            print("note: " + note)
+    run(["ffmpeg", "-v", "error", "-y", "-ss", start, "-t", sec, "-i", a.footage, "-an", *crop, "-r", a.fps, "-c:v", "libx264",
          "-preset", "fast", "-crf", "16", "-g", a.fps, "-pix_fmt", "yuv420p", proj / "assets/footage.mp4"])
     head, script = body.split("<script>", 1)
     (proj / "index.html").write_text("""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=%d, height=%d">
@@ -95,17 +124,19 @@ def main():
 #root{position:relative;width:%dpx;height:%dpx;overflow:hidden;background:#000;font-family:Inter,sans-serif}
 .cam,.page,.w{position:absolute;inset:0}.page{overflow:hidden}
 .cam video{position:absolute;inset:0;width:100%%;height:100%%;object-fit:cover;object-position:%s}
+video.in{position:absolute;inset:0;width:100%%;height:100%%;object-fit:cover}
 </style></head><body><div id="root" data-composition-id="main" data-start="0" data-duration="%s" data-width="%d" data-height="%d" data-fps="%d">
 <div class="cam"><video id="clip" class="clip" data-start="0" data-duration="%s" data-track-index="0" src="assets/footage.mp4" muted playsinline></video></div>
 %s<script src="assets/motion.js"></script><script>%s</div></body></html>
-""" % (w, h, w, h, job.get("look", "50% 20%"), sec, w, h, a.fps, sec, head, script))
+""" % (w, h, w, h, ("50% 50%" if job.get("look", "none") == "none" else job["look"]), sec, w, h, a.fps, sec, clips(head), script))
     raw = proj / "raw.mp4"
     run(["npx", "--yes", HF, "render", proj, "-o", raw, "--fps", a.fps, "--quality", "standard", "--quiet"])
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     voice = ["-i", a.audio] if a.audio else ["-ss", start, "-t", sec, "-i", a.footage]
     run(["ffmpeg", "-v", "error", "-y", "-i", raw, *voice, "-map", "0:v", "-map", "1:a?", "-c:v", "libx264", "-preset", "slow",
          "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-t", sec, "-movflags", "+faststart", a.out])
-    print("%s  %dx%d  %.2f s" % (a.out, w, h, sec))
+    print("%s  %dx%d  %.2f s  %d frames a second" % (a.out, w, h, sec, a.fps))
+    print('now check it: python "%s" "%s"' % (KIT / "scripts/framing_check.py", a.out))
 
 
 if __name__ == "__main__":

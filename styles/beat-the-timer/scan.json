@@ -4,15 +4,15 @@
   720,
   1280
  ],
- "fps": 24.0,
+ "fps": 48.0,
  "from": 0,
  "all": {
   "seconds": 9.25,
   "shots": 1,
   "typical_shot": 9.25,
   "longest_shot": 9.25,
-  "still_share": 0.01,
-  "longest_still": 0.04,
+  "still_share": 0.47,
+  "longest_still": 0.27,
   "moves_per_10s": 3.2
  },
  "shots": [
@@ -23,19 +23,19 @@
  ],
  "moves": [
   {
-   "start": 2.54,
+   "start": 2.5,
    "seconds": 0.17,
-   "size": 14.6
+   "size": 8.6
   },
   {
-   "start": 4.75,
-   "seconds": 0.21,
-   "size": 13.3
+   "start": 4.73,
+   "seconds": 0.19,
+   "size": 7.2
   },
   {
-   "start": 6.96,
-   "seconds": 0.29,
-   "size": 16.1
+   "start": 6.9,
+   "seconds": 0.31,
+   "size": 8.9
   }
  ]
 }
