@@ -9,6 +9,7 @@ work/edit.html holds only <style>, the scenes and one <script> that uses motion.
   seconds  length of this edit. start = where it begins in the clip. Cut the talk first
   look     leave it out: the kit finds the head, puts it in the middle and keeps clear space above the hair.
            "50% 20%" sets the crop by hand. "none" uses the clip as it is
+  hold     true = the edit runs on after the clip on purpose, and a full page (an end card) covers the frozen picture
 The clip is in <div class="cam">. Zoom it with M.push('.cam', ...). Scenes sit over it.
 Pictures and other clips go in an assets/ folder beside edit.html. A clip that plays inside a frame:
   <div class="ph" data-video="walk.mp4" data-on="4.75" data-for="2.17" data-from="0.3"></div>
@@ -30,7 +31,8 @@ GSAP = "https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"
 
 
 def run(cmd):
-    p = subprocess.run([str(c) for c in cmd], capture_output=True, text=True)
+    cmd = [shutil.which(cmd[0]) or cmd[0], *cmd[1:]]   # on Windows npx is npx.cmd, which is only found by its full path
+    p = subprocess.run([str(c) for c in cmd], capture_output=True, text=True, encoding="utf-8", errors="replace")
     if p.returncode:
         sys.exit("failed: %s\n%s" % (" ".join(map(str, cmd[:5])), (p.stdout + p.stderr)[-1500:]))
 
@@ -82,7 +84,7 @@ def main():
         ap.error("edit.html and --footage are needed")
     if Path(a.out).exists():
         sys.exit("%s exists. Use the next version number. Old versions are never replaced." % a.out)
-    src = Path(a.edit).read_text()
+    src = Path(a.edit).read_text(encoding="utf-8")
     m = re.match(r"\s*<!--(\{.*?\})-->", src, re.S)
     if not m:
         sys.exit("The first line of edit.html must hold the job, see --help")
@@ -93,6 +95,14 @@ def main():
     if not a.fps:
         a.fps = smooth_rate(a.footage)
     sec, start = float(job["seconds"]), float(job.get("start", 0))
+    # the picture's own length: the sound can run on after it. Some files (webm, mkv) only give the length of the whole file
+    have = ""
+    for part in (["-select_streams", "v:0", "-show_entries", "stream=duration"], ["-show_entries", "format=duration"]):
+        have = subprocess.run(["ffprobe", "-v", "error", *part, "-of", "csv=p=0", a.footage], capture_output=True, text=True).stdout.strip().split("\n")[0].strip(" ,\r")
+        if have and have != "N/A":
+            break
+    if have and have != "N/A" and not job.get("hold") and start + sec > float(have) + 0.25:
+        sys.exit("The picture in the clip is %.2f s long, and this edit asks for %.2f s from second %.2f. Lower \"seconds\" or \"start\" in the first line, or the end freezes. If an end card covers that part, add \"hold\": true." % (float(have), sec, start))
     proj = Path(a.edit).resolve().parent / ".build"
     shutil.rmtree(proj, ignore_errors=True)
     (proj / "assets").mkdir(parents=True)
@@ -128,7 +138,7 @@ video.in{position:absolute;inset:0;width:100%%;height:100%%;object-fit:cover}
 </style></head><body><div id="root" data-composition-id="main" data-start="0" data-duration="%s" data-width="%d" data-height="%d" data-fps="%d">
 <div class="cam"><video id="clip" class="clip" data-start="0" data-duration="%s" data-track-index="0" src="assets/footage.mp4" muted playsinline></video></div>
 %s<script src="assets/motion.js"></script><script>%s</div></body></html>
-""" % (w, h, w, h, ("50% 50%" if job.get("look", "none") == "none" else job["look"]), sec, w, h, a.fps, sec, clips(head), script))
+""" % (w, h, w, h, ("50% 50%" if job.get("look", "none") == "none" else job["look"]), sec, w, h, a.fps, sec, clips(head), script), encoding="utf-8")
     raw = proj / "raw.mp4"
     run(["npx", "--yes", HF, "render", proj, "-o", raw, "--fps", a.fps, "--quality", "standard", "--quiet"])
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)

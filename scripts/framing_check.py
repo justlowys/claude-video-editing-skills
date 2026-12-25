@@ -22,7 +22,7 @@ def look(path, every=0.25, start=0.0, seconds=None, motion=False):
         import cv2
         import numpy as np
     except ImportError:
-        die("opencv-python and numpy are required: pip install opencv-python numpy")
+        die("opencv-python and numpy are required: pip install \"opencv-python<5\" numpy")
     if not hasattr(cv2, "CascadeClassifier"):   # version 5 of opencv has no face finder inside
         die("this needs opencv 4. Run: \"%s\" -m pip install \"opencv-python<5\"" % sys.executable)
     cap = cv2.VideoCapture(str(path))
@@ -117,7 +117,10 @@ def main():
     ap.add_argument("--every", type=float, default=0.25, help="seconds between checks (default 0.25)")
     a = ap.parse_args()
     need_file(a.video)
-    import numpy as np
+    try:
+        import numpy as np
+    except ImportError:
+        die("opencv-python and numpy are required: pip install \"opencv-python<5\" numpy. If the kit's setup made ~/video-styles/.venv, run this with its python.")
     fps, w, h, heads, moved = look(a.video, a.every, motion=not a.find)
     if a.find:
         if not heads:

@@ -28,11 +28,11 @@ if a.bed:
     parts.append("[1:a]volume=%s[bed]" % a.bed_level)
     names.append("[bed]")
 first = 2 if a.bed else 1
-for n, (name, t, vol) in enumerate(json.loads(Path(a.sounds).read_text())):
+for n, (name, t, vol) in enumerate(json.loads(Path(a.sounds).read_text(encoding="utf-8"))):
     f = HERE / (name + ".wav")
     f = f if f.exists() else Path(name)
     if not f.exists():
-        sys.exit("No sound called %s" % name)
+        sys.exit("No sound called %s. The kit has: %s" % (name, ", ".join(sorted(w.stem for w in HERE.glob("*.wav")))))
     inputs += ["-i", str(f)]
     parts.append("[%d:a]volume=%s,adelay=%d:all=1[s%d]" % (n + first, vol, round(t * 1000), n))
     names.append("[s%d]" % n)

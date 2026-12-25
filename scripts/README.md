@@ -5,7 +5,7 @@ Small command-line checks for short-form video edits. Python 3.10+. Every script
 ## Install
 
 ```
-pip install faster-whisper opencv-python numpy pillow playwright && playwright install chromium
+pip install faster-whisper "opencv-python<5" numpy pillow playwright && playwright install chromium
 ```
 
 Also install ffmpeg (includes ffprobe): `brew install ffmpeg` on macOS, `sudo apt install ffmpeg` on Debian or Ubuntu. Whisper models download on first use (default `small.en`, about 250 MB).

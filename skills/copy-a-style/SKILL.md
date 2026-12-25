@@ -14,6 +14,8 @@ For a frame-exact copy of one short Reel, use `copy-a-reel`. For the cut, captio
 
 `KIT` below means the folder of this plugin: `${CLAUDE_PLUGIN_ROOT}`.
 
+In every command here, `python` means `~/video-styles/.venv/bin/python` when that file exists (on Windows `~/video-styles/.venv/Scripts/python.exe` in Git Bash, `%USERPROFILE%\video-styles\.venv\Scripts\python.exe` in the Command Prompt). The kit's packages are installed there. Without it, use `python3` (a Mac has no `python`).
+
 ## 1. Get two files
 
 - **The model:** a video file. For a long video, take the part the user loves, 30 to 120 seconds. Include the opening.
@@ -78,7 +80,11 @@ Show the user the table and the five answers in plain words. Keep going unless t
 4. Keep the user's fonts and colours. With none, pick one clean font and one strong colour.
 5. Build the graphics in one `work/edit.html` and render it over the clip:
    `python "$KIT/motion/render_edit.py" work/edit.html --footage source/cut.mp4 --out out/test-v01.mp4`
-   The moves are ready in `$KIT/motion/motion.js`. `$KIT/styles/show-every-line/example.html` is a whole working edit. Start from a folder in `$KIT/styles/` when one is close.
+   The moves are ready in `$KIT/motion/motion.js`. `$KIT/styles/show-every-line/example.html` is a whole working edit. Start from a folder in `$KIT/styles/` when one is close. Every sample except `show-every-line` has `"look": "none"` in its first line and places the head itself. Keep that line: without it the picture is cropped twice and the face is stretched. Do not crop the clip. Tell the sample where your speaker is, in the settings at the top of its script. Run `python "$KIT/scripts/framing_check.py" source/clip.mp4 --find` and use its two numbers:
+   - `CW` = 720 x the clip's width / its height (1280 for 16:9, 405 for 9:16). `ROOM` = 0. The 140 in the sample is for our own clip and stretches yours.
+   - `HEAD` = `[middle of the face % x CW / 100, height of the middle of the face]`, and `HAIR` = MINUS (highest hair % x 7.2), for a clip scaled to 720 high. Hair at 19.2% is `-138`. Without the minus a black band shows above the speaker. Read the height of the face from one frame. One entry for each sentence.
+   Sound: write `work/sounds.json` as `[["click", 1.74, 0.5], ...]`, one entry for each move, then
+   `python "$KIT/sounds/mix.py" source/cut.mp4 work/sounds.json out/mix-v01.wav` and add `--audio out/mix-v01.wav` to the render. The names are the `.wav` files in `$KIT/sounds/`.
 6. Match the colour and light of all clips first (exposure, then white balance, then contrast), so cutaways look like one video.
 7. Put each word on screen as it is said. Keep text off the face.
 8. The speaker sits in the middle, with all of the hair and clear space above it. The renderer does this by itself. In a side panel or a circle, the head sits in the middle of that panel. Beside a graphic, it keeps one place: never jump sideways between cuts.

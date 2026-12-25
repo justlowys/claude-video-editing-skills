@@ -9,6 +9,8 @@ The goal: the user likes an edit once, and can have it again on any video by say
 
 `KIT` below means the folder of this plugin: `${CLAUDE_PLUGIN_ROOT}`.
 
+In every command here, `python` means `~/video-styles/.venv/bin/python` when that file exists (on Windows `~/video-styles/.venv/Scripts/python.exe` in Git Bash, `%USERPROFILE%\video-styles\.venv\Scripts\python.exe` in the Command Prompt). The kit's packages are installed there. Without it, use `python3` (a Mac has no `python`).
+
 ## Where styles live
 
 - **Ready-made styles:** `$KIT/styles/<name>/`. Read only. An update replaces them.
@@ -16,7 +18,7 @@ The goal: the user likes an edit once, and can have it again on any video by say
 - **Sounds:** `$KIT/sounds/`. The style's `sounds.json` lists what plays and when. `mix.py` lays them under the voice.
 - **The user's own styles:** `~/video-styles/<name>/`. Make the folder on first use. These survive updates.
 
-Both use the same files:
+The user's own styles hold these files. A ready-made style has no `stack.md`, and a few have no `sounds.json`:
 
 | File | What it holds |
 |---|---|
@@ -52,9 +54,12 @@ Test it before you call it saved: use ONLY this folder to build 5 seconds on a n
 1. Look at the footage first. Take a few frames and decide what it is: talking head (one person talks to the camera), podcast or interview (two people talk), screen demo, daily life clips, or no face.
    Then list only the styles whose "Footage" line matches, best match first, with one line each: name, signature, fits. If the user is not sure, pick the one that fits the video and say why.
    If they ask for a style made for other footage, say so in one sentence and offer the nearest one that matches. Build theirs if they still want it.
-2. Read its whole folder. Start from `example.html`. Do not write the motion again from a description.
+2. Read its whole folder. Copy it to `work/` and start from `example.html`. Do not write the motion again from a description. Every sample except `show-every-line` has `"look": "none"` in its first line and places the head itself. Keep that line: without it the picture is cropped twice and the face is stretched. Do not crop the clip. Tell the sample where your speaker is, in the settings at the top of its script. Run `python "$KIT/scripts/framing_check.py" source/clip.mp4 --find` and use its two numbers:
+   - `CW` = 720 x the clip's width / its height (1280 for 16:9, 405 for 9:16). `ROOM` = 0. The 140 in the sample is for our own clip and stretches yours.
+   - `HEAD` = `[middle of the face % x CW / 100, height of the middle of the face]`, and `HAIR` = MINUS (highest hair % x 7.2), for a clip scaled to 720 high. Hair at 19.2% is `-138`. Without the minus a black band shows above the speaker. Read the height of the face from one frame. One entry for each sentence.
 3. Plan one visual for each line, then make a 10-second test.
-4. Compare with the saved `scan.json`:
+4. Check the render before anyone sees it: `python "$KIT/scripts/framing_check.py" out/<file>.mp4`. Add `--side` when the style puts the speaker beside a graphic or in a side panel. Fix every FAIL. One exception: a move written in the style's `STYLE.md` causes it for a moment (a hand over the lens, a card sliding in). Open the frame at the time it prints, check the hair yourself, and tell the user.
+5. Compare with the saved `scan.json`:
    `python "$KIT/scripts/style_scan.py" out/<file>.mp4 --out work/check --against <style>/scan.json`
 
 ## Versions
